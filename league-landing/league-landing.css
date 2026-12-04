@@ -1,5 +1,5 @@
 /* In the Stands — league landing (list + map). Everything is scoped under .its-ll */
-.its-ll { --its-ink:#111; --its-muted:#6b6b6b; --its-red:#c8102e; --its-navy:#13274f; --its-line:#d9d5cc; --its-bg:#f8f6f1;
+.its-ll { --its-ink:#111; --its-muted:#6b6b6b; --its-navy:#13274f; --its-line:#d9d5cc; --its-bg:#f8f6f1;
   color:var(--its-ink); padding:8px 40px 120px; font-family:inherit; }
 .its-ll *, .its-ll *::before, .its-ll *::after { box-sizing:border-box; }
 
@@ -37,7 +37,8 @@
 .its-ll-team { font-size:clamp(32px,4.6vw,64px); font-weight:900; letter-spacing:-.02em; line-height:1.05;
   transition:color .2s, transform .35s cubic-bezier(.2,.7,.2,1); }
 .its-ll-meta { display:flex; flex-direction:column; gap:2px; font-size:14px; line-height:1.3; padding-top:.75em; color:var(--its-muted); white-space:nowrap; }
-.its-ll-row.is-active .its-ll-team, .its-ll-row.is-active .its-ll-meta { color:var(--its-red); }
+.its-ll-row.is-active .its-ll-team { color:var(--its-team, var(--its-ink)); }
+.its-ll-row.is-active .its-ll-meta { color:#000; }
 .its-ll-row.is-active .its-ll-team { transform:translateX(10px); }
 .its-ll-list.is-hovering .its-ll-row:not(.is-active) .its-ll-team { color:#b9b5ad; }
 

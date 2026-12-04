@@ -5,7 +5,8 @@
  * Wrapper carries data-its-league="MLS|MLB|NWSL" and each Collection Item
  * carries CMS-bound attributes: data-its-team, data-its-slug, data-its-stadium,
  * data-its-city, data-its-opened, data-its-division, data-its-lat, data-its-lng.
- * Stadium photos come from photos.json next to this file (keyed by slug).
+ * Stadium photos come from photos.json and hover colours from colors.json, both
+ * next to this file and keyed by slug.
  *
  * The original CMS list stays in the HTML (SEO + no-JS fallback) and is hidden
  * once this script renders.
@@ -116,7 +117,7 @@
     /* ---------------- LIST ---------------- */
     function drawList() {
       listEl.innerHTML = teams.map((t, i) => `
-        <li class="its-ll-row" data-i="${i}">
+        <li class="its-ll-row" data-i="${i}"${t.k ? ` style="--its-team:${esc(t.k)}"` : ''}>
           <a href="${esc(t.href)}">
             <span class="its-ll-team">${esc(t.t)}</span>
             <span class="its-ll-meta"><span>${esc(t.st)}</span>${t.y ? `<span>${t.y}</span>` : ''}</span>
@@ -238,10 +239,12 @@
     // Photos are optional: draw the list right away, then again once photos arrive.
     drawList();
     setView(location.hash === '#map' ? 'map' : 'list', false);
-    fetch(BASE + 'photos.json').then(r => r.ok ? r.json() : {}).then(photos => {
-      teams.forEach(t => { t.p = photos[t.s] || []; });
+    // Photos and team colours (each team's "Team Color #1" in the CMS, see colors.json) are optional too.
+    const getJSON = f => fetch(BASE + f).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    Promise.all([getJSON('photos.json'), getJSON('colors.json')]).then(([photos, colors]) => {
+      teams.forEach(t => { t.p = photos[t.s] || []; t.k = colors[t.s] || ''; });
       drawList();
-    }).catch(() => {});
+    });
   }
 
   const run = () => document.querySelectorAll('[data-its-league]').forEach(init);
