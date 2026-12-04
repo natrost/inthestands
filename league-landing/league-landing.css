@@ -90,6 +90,6 @@
   .its-ll-head .homepage_intro_mission { font-size:15px !important; }
   .its-ll-headbar { width:100%; } .its-ll-headbar .its-ll-bar { padding:0; }
   .its-ll-row > a { flex-wrap:wrap; }
-  .its-ll-meta { flex-basis:100%; flex-direction:row; gap:0 10px; flex-wrap:wrap; padding:0; white-space:normal; }
+  .its-ll-meta { flex-basis:100%; padding:0; white-space:normal; }
   .its-ll-zoom { right:0; }
 }
