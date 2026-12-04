@@ -3,10 +3,6 @@
   color:var(--its-ink); padding:8px 40px 120px; font-family:inherit; }
 .its-ll *, .its-ll *::before, .its-ll *::after { box-sizing:border-box; }
 
-/* Cross-fade to the overview page, with the on-screen photos flying into its carousel (see overview-transition.js) */
-@view-transition { navigation: auto; }
-@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
-
 /* toolbar: count + List/Map toggle */
 .its-ll-bar { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:8px 0 20px; flex-wrap:wrap; }
 .its-ll-count { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--its-muted); }

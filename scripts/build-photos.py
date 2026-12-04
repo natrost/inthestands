@@ -1,7 +1,6 @@
 """Rebuild league-landing/photos.json in the same order as each overview page's carousel.
 
-The overview carousel starts centered on its first image, with the next ones to its right.
-Keeping that order lets the landing hover photos fly straight into matching slides.
+The hover photos then match what the overview carousel shows first.
 Usage: python3 scripts/build-photos.py [base-url]   (default: the webflow.io staging site)
 """
 import json, re, sys, urllib.request, concurrent.futures as cf, pathlib
