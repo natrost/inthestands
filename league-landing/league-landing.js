@@ -107,6 +107,7 @@
             activate(r); listEl.classList.add('is-hovering');
             const room = root.getBoundingClientRect().right - parseFloat(getComputedStyle(root).paddingRight) - r.querySelector('.its-ll-meta').getBoundingClientRect().right - 32;
             const fit = Math.max(1, Math.min(3, Math.floor((room + 8) / 208)));
+            preview.dataset.href = t.href;
             preview.innerHTML = t.p.slice(0, fit).map(u => `<img src="${esc(u)}" alt="">`).join('');
             if (!wasOn) { preview.style.transition = 'none'; move(e); preview.offsetWidth; preview.style.transition = ''; }
             preview.classList.toggle('is-on', t.p.length > 0);
@@ -158,6 +159,7 @@
       const hideCard = () => card.classList.remove('is-on');
       function showCard(d, el) {
         const t = d.t, r = el.querySelector('.ring').getBoundingClientRect(), wrap = mapEl.getBoundingClientRect();
+        card.dataset.href = t.href;
         card.innerHTML = `${t.p[0] ? `<img src="${esc(t.p[0])}" alt="">` : ''}<div><strong>${esc(t.t)}</strong><span>${esc(t.st)}</span><span class="sub">${esc(t.c)}${t.y ? ' · Opened ' + t.y : ''}</span></div>`;
         const x = r.left - wrap.left + r.width / 2, y = r.top - wrap.top, below = y < 240;
         card.style.left = Math.max(0, Math.min(x - 130, wrap.width - 260)) + 'px';
@@ -210,6 +212,34 @@
       drawList();
     }).catch(() => {});
   }
+
+  /* ---------- Photo hand-off to the overview page ----------
+   * Same-origin navigations cross-fade (CSS @view-transition). Right before the page is swapped out,
+   * the photos on screen for the team being opened get view-transition-name its-photo-0..n, and their
+   * asset ids are left in sessionStorage. overview-transition.js on the overview page gives the
+   * matching carousel slides the same names, so the browser flies each photo into its slide.
+   * Browsers without cross-document view transitions (Firefox for now) just navigate as before. */
+  const VT_KEY = 'its-vt';
+  const assetId = src => (src.split('?')[0].split('/').pop() || '').split('_')[0];
+  addEventListener('pageswap', e => {
+    if (!e.viewTransition || !e.activation || !e.activation.entry) return;
+    const to = new URL(e.activation.entry.url);
+    if (to.origin !== location.origin || !/^\/overview\//.test(to.pathname)) return;
+    const same = href => href && new URL(href, location.href).pathname.replace(/\/$/, '') === to.pathname.replace(/\/$/, '');
+    const onScreen = img => { const b = img.getBoundingClientRect(); return img.complete && img.naturalWidth && b.width && b.right > 0 && b.left < innerWidth && b.bottom > 0 && b.top < innerHeight; };
+    let imgs = [];
+    const preview = document.querySelector('.its-ll-preview.is-on'), card = document.querySelector('.its-ll-card.is-on');
+    const row = document.querySelector('.its-ll-row.is-active');
+    if (preview && same(preview.dataset.href)) imgs = [...preview.querySelectorAll('img')];
+    else if (card && same(card.dataset.href)) imgs = [...card.querySelectorAll('img')];
+    else if (row && same(row.querySelector('a').getAttribute('href'))) imgs = [...row.querySelectorAll('.its-ll-strip img')];
+    imgs = imgs.filter(onScreen).slice(0, 6);
+    if (!imgs.length) return;
+    imgs.forEach((img, i) => { img.style.viewTransitionName = 'its-photo-' + i; });
+    try { sessionStorage.setItem(VT_KEY, JSON.stringify({ path: to.pathname, ids: imgs.map(i => assetId(i.currentSrc || i.src)), r: imgs.map(i => +(i.naturalWidth / i.naturalHeight).toFixed(4)), t: Date.now() })); } catch (err) {}
+    // Coming back with the back button restores this page from cache: clear the names so they don't linger.
+    addEventListener('pageshow', () => imgs.forEach(img => { img.style.viewTransitionName = ''; }), { once: true });
+  });
 
   const run = () => document.querySelectorAll('[data-its-league]').forEach(init);
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', run) : run();

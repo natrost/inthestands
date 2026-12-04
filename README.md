@@ -31,3 +31,16 @@ Add `#map` to the URL to open straight to the map.
 
 Commit and push, then put the new commit hash (`git rev-parse HEAD`) in the Webflow custom code URLs.
 Pin by commit hash: jsDelivr caches each hash forever, and it can take a long time to notice new tags.
+
+## Photo transition into the overview page
+
+Clicking a team flies its on-screen photos (hover preview, touch strip, or map card) into the
+matching slides of the overview carousel, using cross-document View Transitions (Chrome/Edge 126+,
+Safari 18.2+; other browsers just navigate). `league-landing.js` names the photos on `pageswap`;
+`overview-transition.js` names the matching slides on `pagereveal`.
+
+Overviews Template custom code:
+- Head: `<link rel="expect" href="#its-vt-ready" blocking="render">`
+- Footer, after the Swiper init script: `<script src="https://cdn.jsdelivr.net/gh/natrost/inthestands@<commit>/league-landing/overview-transition.js"></script><i id="its-vt-ready" hidden></i>`
+
+`scripts/build-photos.py` rebuilds `photos.json` in carousel order (run it after changing stadium images).
