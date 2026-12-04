@@ -19,8 +19,8 @@
   gap:12px 28px; padding:0 40px !important; margin:40px 0 28px !important; }
 .its-ll-head h1 { margin:0; flex:none; }
 .its-ll-head .intro_destop_wrapper { display:flex !important; align-items:flex-end !important; gap:8px !important;
-  width:auto !important; margin:0 !important; padding:0 !important; flex:none; }
-.its-ll-head .homepage_intro_mission { text-align:left !important; font-size:18px !important; line-height:1.25 !important; padding:0 !important; }
+  width:auto !important; margin:0 !important; padding:0 !important; flex:none; overflow:visible !important; }
+.its-ll-head .homepage_intro_mission { display:block !important; text-align:left !important; font-size:18px !important; line-height:1.25 !important; padding:0 !important; }
 .its-ll-head .homepage_intro_mission p, .its-ll-head .emoji p { margin:0; }
 .its-ll-head .emoji { font-size:20px !important; width:auto !important; height:auto !important; line-height:1; }
 .its-ll.its-ll-headbar { padding:0; margin-left:auto; }
