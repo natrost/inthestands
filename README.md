@@ -39,8 +39,9 @@ matching slides of the overview carousel, using cross-document View Transitions 
 Safari 18.2+; other browsers just navigate). `league-landing.js` names the photos on `pageswap`;
 `overview-transition.js` names the matching slides on `pagereveal`.
 
-Overviews Template custom code:
-- Head: `<link rel="expect" href="#its-vt-ready" blocking="render">`
-- Footer, after the Swiper init script: `<script src="https://cdn.jsdelivr.net/gh/natrost/inthestands@<commit>/league-landing/overview-transition.js"></script><i id="its-vt-ready" hidden></i>`
+Site-wide head code (first thing in the block) loads the receiver only on /overview/ pages when a hand-off is waiting:
+```html
+<script>(function(){try{if(!/^\/overview\//.test(location.pathname)||!sessionStorage.getItem('its-vt'))return;document.write('<link rel="expect" href="#its-vt-end" blocking="render"><script src="https://cdn.jsdelivr.net/gh/natrost/inthestands@<commit>/league-landing/overview-transition.js"><\/script>')}catch(e){}})()</script>
+```
 
 `scripts/build-photos.py` rebuilds `photos.json` in carousel order (run it after changing stadium images).
