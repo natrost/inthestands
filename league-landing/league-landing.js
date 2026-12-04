@@ -64,6 +64,21 @@
     wrapper.parentNode.insertBefore(root, wrapper);
     wrapper.style.display = 'none';
 
+    // The page's own heading block (h1 + "Stadium Guides for …") sits just above. Stack the title and
+    // subtitle on the left and move the count + List/Map toggle up beside them, so the list starts higher.
+    const viewBtns = [...root.querySelectorAll('[data-v]')];
+    const head = root.previousElementSibling;
+    if (head && head.querySelector('h1')) {
+      head.classList.add('its-ll-head');
+      const title = document.createElement('div');
+      title.className = 'its-ll-title';
+      title.append(...[...head.children]);
+      const barWrap = document.createElement('div');
+      barWrap.className = 'its-ll its-ll-headbar';
+      barWrap.append(root.querySelector('.its-ll-bar'));
+      head.append(title, barWrap);
+    }
+
     const listEl = root.querySelector('.its-ll-list');
     const mapEl = root.querySelector('.its-ll-map');
     const preview = document.createElement('div');
@@ -72,21 +87,20 @@
 
     let mapDrawn = false;
     function setView(v, push) {
-      root.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === v)));
+      viewBtns.forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === v)));
       listEl.hidden = v !== 'list'; mapEl.hidden = v !== 'map';
       if (push) history.replaceState(null, '', v === 'map' ? '#map' : location.pathname + location.search);
       if (v === 'map' && !mapDrawn) { mapDrawn = true; drawMap().catch(e => { mapEl.innerHTML = '<div class="its-ll-loading">The map could not load.</div>'; console.error(e); }); }
     }
-    root.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => setView(b.dataset.v, true)));
+    viewBtns.forEach(b => b.addEventListener('click', () => setView(b.dataset.v, true)));
 
     /* ---------------- LIST ---------------- */
     function drawList() {
       listEl.innerHTML = teams.map((t, i) => `
         <li class="its-ll-row" data-i="${i}">
           <a href="${esc(t.href)}">
-            <span class="its-ll-num">[${String(i + 1).padStart(2, '0')}]</span>
             <span class="its-ll-team">${esc(t.t)}</span>
-            <span class="its-ll-meta">[${esc(t.st)}${t.y ? ' · ' + t.y : ''}]</span>
+            <span class="its-ll-meta"><span>${esc(t.st)}</span>${t.y ? `<span>${t.y}</span>` : ''}</span>
           </a>
           <div class="its-ll-strip">${t.p.map(u => `<img loading="lazy" src="${esc(u)}" alt="${esc(t.st)}">`).join('')}</div>
         </li>`).join('');
