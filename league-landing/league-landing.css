@@ -1,5 +1,5 @@
 /* In the Stands — league landing (list + map). Everything is scoped under .its-ll */
-.its-ll { --its-ink:#111; --its-muted:#6b6b6b; --its-navy:#13274f; --its-line:#d9d5cc; --its-bg:#f8f6f1;
+.its-ll { --its-ink:#111; --its-muted:#6b6b6b; --its-line:#d9d5cc; --its-bg:#f8f6f1;
   color:var(--its-ink); padding:8px 40px 120px; font-family:inherit; }
 .its-ll *, .its-ll *::before, .its-ll *::after { box-sizing:border-box; }
 
@@ -73,8 +73,6 @@
 .its-ll-map .pin:hover text, .its-ll-map .pin:focus text { fill:var(--its-bg); }
 .its-ll-zoom { position:absolute; right:8px; top:8px; display:flex; flex-direction:column; gap:6px; }
 .its-ll-zoom button { width:34px; height:34px; border:1.5px solid var(--its-ink); background:var(--its-bg); color:var(--its-ink); border-radius:50%; font-size:16px; line-height:1; cursor:pointer; }
-.its-ll-legend { display:flex; gap:20px; font-size:13px; justify-content:center; margin-top:8px; flex-wrap:wrap; }
-.its-ll-legend i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; }
 .its-ll-loading { text-align:center; padding:120px 0; color:var(--its-muted); }
 
 .its-ll-card { position:absolute; width:260px; background:#fff; border-radius:10px; box-shadow:0 14px 40px rgba(0,0,0,.18); overflow:hidden;

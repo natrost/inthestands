@@ -8,7 +8,7 @@ List view + map view for the league landing pages (`/mls`, `/mlb`, `/nwsl`).
 
 - `league-landing.js` / `league-landing.css` — the feature. D3 and the map shapes load only when someone opens the map.
 - `photos.json` — stadium photos per team slug (from the Stadium Images CMS collection).
-- `colors.json` — each team's "Team Color #1" from the Overviews CMS, keyed by slug. The list uses it for the hovered team name. Webflow can't bind a Color field to a custom attribute, so this is a copy: update it when a team colour changes in the CMS.
+- `colors.json` — each team's "Team Color #1" from the Overviews CMS, keyed by slug. The list uses it for the hovered team name and the map for each pin. Webflow can't bind a Color field to a custom attribute, so this is a copy: update it when a team colour changes in the CMS.
 - `test-*.html` — local test pages that mimic the Webflow markup. Run `python3 -m http.server -d league-landing` and open `/test-mls.html`.
 
 ### Webflow setup (per league page)

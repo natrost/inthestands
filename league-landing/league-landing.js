@@ -18,7 +18,7 @@
   const TOPO = 'https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js';
   const US = 'https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json';
   const WORLD = 'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json';
-  const RED = '#c8102e', NAVY = '#13274f';
+  const INK = '#111';
 
   const ABBR = { 'new-york-yankees': 'NYY', 'new-york-mets': 'NYM', 'chicago-cubs': 'CHC', 'chicago-white-sox': 'CWS', 'los-angeles-dodgers': 'LAD', 'los-angeles-angels': 'LAA', 'la-galaxy': 'LA', 'los-angeles-football-club': 'LAFC', 'new-york-city-fc': 'NYC', 'new-york-red-bulls': 'RBNY', 'kansas-city-royals': 'KC', 'sporting-kansas-city': 'SKC', 'kansas-city-current': 'KC', 'san-diego-fc': 'SD', 'san-diego-padres': 'SD', 'san-diego-wave-fc': 'SD', 'san-francisco-giants': 'SF', 'san-jose-earthquakes': 'SJ', 'bay-fc': 'BAY', 'st-louis-cardinals': 'STL', 'st-louis-city-sc': 'STL', 'tampa-bay-rays': 'TB', 'nj-ny-gotham-fc': 'NJNY', 'angel-city-fc': 'ACFC', 'north-carolina-courage': 'NC', 'racing-louisville-fc': 'LOU', 'utah-royals-fc': 'UTA', 'real-salt-lake': 'RSL', 'd-c-united': 'DC', 'washington-spirit': 'WAS', 'washington-nationals': 'WSH', 'cf-montreal': 'MTL', 'new-england-revolution': 'NE', 'fc-cincinnati': 'CIN', 'fc-dallas': 'DAL', 'athletics': 'ATH', 'columbus-crew': 'CLB', 'charlotte-fc': 'CLT', 'nashville-sc': 'NSH', 'inter-miami-cf': 'MIA', 'atlanta-united': 'ATL', 'austin-fc': 'ATX', 'minnesota-united-fc': 'MIN', 'minnesota-twins': 'MIN', 'colorado-rapids': 'COL', 'colorado-rockies': 'COL', 'arizona-diamondbacks': 'ARI', 'cleveland-indians': 'CLE', 'houston-dash': 'HOU', 'chicago-red-stars': 'CHI', 'chicago-fire-fc': 'CHI', 'pittsburgh-pirates': 'PIT', 'philadelphia-phillies': 'PHI', 'philadelphia-union': 'PHI', 'portland-thorns': 'POR', 'portland-timbers': 'POR', 'seattle-reign': 'SEA', 'seattle-sounders-fc': 'SEA', 'seattle-mariners': 'SEA', 'vancouver-whitecaps-fc': 'VAN', 'toronto-fc': 'TOR', 'toronto-blue-jays': 'TOR', 'houston-dynamo-fc': 'HOU', 'houston-astros': 'HOU', 'orlando-city-sc': 'ORL', 'orlando-pride': 'ORL', 'atlanta-braves': 'ATL', 'baltimore-orioles': 'BAL', 'boston-red-sox': 'BOS', 'cincinnati-reds': 'CIN', 'detroit-tigers': 'DET', 'miami-marlins': 'MIA', 'milwaukee-brewers': 'MIL', 'texas-rangers': 'TEX' };
 
@@ -45,10 +45,8 @@
     const teams = readTeams(wrapper);
     if (!teams.length) return;
 
-    const groupOf = t => league === 'MLS' ? (/^east/i.test(t.d) ? 'East' : /^west/i.test(t.d) ? 'West' : '')
-      : league === 'MLB' ? (t.d.split(' ')[0] || '') : '';
-    const colorOf = t => { const g = groupOf(t); return (g === 'West' || g === 'NL') ? NAVY : RED; };
-    const groupLabel = g => ({ East: 'Eastern Conference', West: 'Western Conference', AL: 'American League', NL: 'National League' }[g] || g);
+    // Each team's "Team Color #1" from the CMS (see colors.json), used for the list hover and the map pins.
+    const colorOf = t => t.k || INK;
 
     const root = document.createElement('section');
     root.className = 'its-ll';
@@ -160,6 +158,7 @@
 
     /* ---------------- MAP ---------------- */
     async function drawMap() {
+      await extras; // so the pins have their team colours
       if (!window.d3) await loadScript(D3);
       if (!window.topojson) await loadScript(TOPO);
       const d3 = window.d3;
@@ -170,7 +169,7 @@
 
       mapEl.innerHTML = `<svg role="img" aria-label="Map of ${esc(league)} stadiums"></svg>
         <div class="its-ll-zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset" aria-label="Reset map">⟲</button></div>
-        <div class="its-ll-legend"></div><div class="its-ll-card"></div>`;
+        <div class="its-ll-card"></div>`;
       const W = 1200, H = 720;
       const svg = d3.select(mapEl.querySelector('svg')).attr('viewBox', `0 0 ${W} ${H}`);
       const proj = d3.geoConicEqualArea().parallels([29.5, 45.5]).rotate([96, 0])
@@ -230,21 +229,17 @@
       mapEl.querySelector('[data-z=in]').onclick = () => svg.transition().call(zoom.scaleBy, 1.6);
       mapEl.querySelector('[data-z=out]').onclick = () => svg.transition().call(zoom.scaleBy, 1 / 1.6);
       mapEl.querySelector('[data-z=reset]').onclick = () => svg.transition().call(zoom.transform, d3.zoomIdentity);
-
-      const groups = [...new Set(placed.map(groupOf))].filter(Boolean).sort();
-      mapEl.querySelector('.its-ll-legend').innerHTML = groups.map(g =>
-        `<span><i style="background:${g === 'West' || g === 'NL' ? NAVY : RED}"></i>${groupLabel(g)}</span>`).join('');
     }
 
     // Photos are optional: draw the list right away, then again once photos arrive.
-    drawList();
-    setView(location.hash === '#map' ? 'map' : 'list', false);
-    // Photos and team colours (each team's "Team Color #1" in the CMS, see colors.json) are optional too.
+    // Photos and team colours are optional too: the list redraws once they arrive, the map waits for them.
     const getJSON = f => fetch(BASE + f).then(r => r.ok ? r.json() : {}).catch(() => ({}));
-    Promise.all([getJSON('photos.json'), getJSON('colors.json')]).then(([photos, colors]) => {
+    const extras = Promise.all([getJSON('photos.json'), getJSON('colors.json')]).then(([photos, colors]) => {
       teams.forEach(t => { t.p = photos[t.s] || []; t.k = colors[t.s] || ''; });
       drawList();
     });
+    drawList();
+    setView(location.hash === '#map' ? 'map' : 'list', false);
   }
 
   const run = () => document.querySelectorAll('[data-its-league]').forEach(init);
