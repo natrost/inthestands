@@ -64,19 +64,38 @@
     wrapper.parentNode.insertBefore(root, wrapper);
     wrapper.style.display = 'none';
 
-    // The page's own heading block (h1 + "Stadium Guides for …") sits just above. Stack the title and
-    // subtitle on the left and move the count + List/Map toggle up beside them, so the list starts higher.
+    // The page's own heading block (h1 + "Stadium Guides for …") sits just above. Put the title, the subtitle
+    // (broken after "for") and the count + List/Map toggle on one row, all sitting on the bottom of the title's letters.
     const viewBtns = [...root.querySelectorAll('[data-v]')];
     const head = root.previousElementSibling;
     if (head && head.querySelector('h1')) {
       head.classList.add('its-ll-head');
-      const title = document.createElement('div');
-      title.className = 'its-ll-title';
-      title.append(...[...head.children]);
+      const sub = head.querySelector('.homepage_intro_mission');
+      const subText = sub && (sub.querySelector('p') || sub);
+      if (subText && !subText.querySelector('br')) {
+        const m = subText.textContent.trim().match(/^(.*?\bfor)\s+(.+)$/i);
+        if (m) subText.innerHTML = esc(m[1]) + '<br>' + esc(m[2]);
+      }
       const barWrap = document.createElement('div');
       barWrap.className = 'its-ll its-ll-headbar';
       barWrap.append(root.querySelector('.its-ll-bar'));
-      head.append(title, barWrap);
+      head.append(barWrap);
+      // A text box runs below its letters (line-height + descender room), so bottom-aligning boxes leaves
+      // the big title looking too high. Measure where each text's baseline actually is and pull the box's
+      // bottom up to it, so everything lines up with the bottom of the title's letters.
+      const trim = () => [head.querySelector('h1'), subText, head.querySelector('.emoji')].forEach(el => {
+        if (!el) return;
+        el.style.marginBottom = '';
+        const probe = document.createElement('span');
+        probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+        (el.querySelector('p') || el).appendChild(probe);
+        const gap = el.getBoundingClientRect().bottom - probe.getBoundingClientRect().bottom;
+        probe.remove();
+        el.style.marginBottom = -Math.max(0, gap) + 'px';
+      });
+      trim();
+      if (document.fonts) document.fonts.ready.then(trim);
+      let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(trim, 150); });
     }
 
     const listEl = root.querySelector('.its-ll-list');
