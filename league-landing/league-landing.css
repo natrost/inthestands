@@ -67,10 +67,9 @@
 .its-ll-map .pin { cursor:pointer; outline:none; }
 .its-ll-map .pin line { stroke:var(--c); stroke-width:1; opacity:.6; }
 .its-ll-map .pin .dot { fill:var(--c); }
-.its-ll-map .pin .ring { fill:var(--its-bg); stroke:var(--c); stroke-width:2; transition:fill .15s; }
-.its-ll-map .pin text { font:700 8.5px/1 inherit; font-family:inherit; text-anchor:middle; fill:var(--c); pointer-events:none; }
+.its-ll-map .pin .ring { fill:#181818; stroke:var(--c); stroke-width:2.5; transition:fill .15s; }
+.its-ll-map .pin text { font-family:inherit; font-size:7.5px; font-weight:700; letter-spacing:.02em; text-anchor:middle; fill:#fff; pointer-events:none; }
 .its-ll-map .pin:hover .ring, .its-ll-map .pin:focus .ring { fill:var(--c); }
-.its-ll-map .pin:hover text, .its-ll-map .pin:focus text { fill:var(--its-bg); }
 .its-ll-zoom { position:absolute; right:8px; top:8px; display:flex; flex-direction:column; gap:6px; }
 .its-ll-zoom button { width:34px; height:34px; border:1.5px solid var(--its-ink); background:var(--its-bg); color:var(--its-ink); border-radius:50%; font-size:16px; line-height:1; cursor:pointer; }
 .its-ll-loading { text-align:center; padding:120px 0; color:var(--its-muted); }
