@@ -481,7 +481,9 @@ html.gear26-fading #more > #the_gear{background:transparent;box-shadow:none}
 #supporters .supporter_image_wrapper .image_source{position:absolute;left:8px;bottom:6px;margin:0;z-index:2}
 #supporters .supporters_grid > .supporter_image_wrapper:first-child .image_source{bottom:auto;top:-28px}
 #supporters .slider-component-supporter{order:9}
-#supporters > .advertisement_wrapper{order:10;margin-top:48px}
+/* Webflow's own .advertisement_wrapper style is 79vw wide from 1440px up, which ran past the 910px column and gave the
+   whole page a sideways scroll on wide screens (2026-12-14); keep the ad inside the column */
+#supporters > .advertisement_wrapper{order:10;margin-top:48px;width:auto;max-width:100%;box-sizing:border-box}
 html.atg26-dark #AT_THE_GAME #supporters{border-top-color:rgba(255,255,255,.25)}
 html.atg26-dark #supporters .div-block-112,html.atg26-dark #supporters .subsections_wrapper.visitors,html.atg26-dark #supporters .side_by_side_wrapper,html.atg26-dark #supporters > .subsections_wrapper.static:not(:has(.div-block-113)),html.atg26-dark #supporters > .subsections_wrapper.static:has(.div-block-113) > .supporters_section_description{border-top-color:rgba(255,255,255,.18)}
 @media (min-width:992px) and (max-width:1279px){
