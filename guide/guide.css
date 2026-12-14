@@ -1,0 +1,369 @@
+/* In the Stands — stadium guide (/overview/*) styles. Served from jsDelivr pinned to a commit; see README.
+   Was the "ov26 page code" and "Supporters" HtmlEmbeds on the guide template. */
+
+/* ov26 page layout (2026-12). Most of the look now lives in Webflow classes (Style panel): section titles (ov26_h2),
+   subsection titles (ov26_h4), hero, subnav, intro, Essentials, Entry policy, flyover. What stays here: things the footer
+   scripts build, rules scoped to one section by id, and the scroll photo + features carousel. */
+.overview_text p{font-size:inherit;line-height:inherit;font-weight:inherit;color:inherit;max-width:none}
+.overview_text p:last-child{margin-bottom:0}
+/* the footer script still adds a "Read more" button; the Figma shows the whole intro, so it is hidden */
+.ov26_more{display:none}
+.hero26_eyebrow .hero26_text,.hero26_stat .hero26_text{font:inherit;color:inherit}
+/* Essentials (Figma 616:398, 2026-12-10): no more cards. Title on the left, one list on the right: each row is
+   icon + label, then the answer + note, with a thin line between rows. "More →" sits at the right end of the row.
+   These override the card styles on the ess26_* classes in the Style panel. */
+#essentials.ess26{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,910px);column-gap:48px;align-items:start}
+#essentials > .w-embed{position:absolute}
+#essentials .ess26_title{grid-column:1;margin:0;white-space:nowrap}
+#essentials .ess26_grid{grid-column:2;display:flex;flex-direction:column;gap:0;margin-top:37px}
+#essentials .ess26_card{display:grid;width:100%;box-sizing:border-box;grid-template-columns:200px minmax(0,1fr) auto;column-gap:80px;align-items:center;padding:32px 0;border:0;border-top:1px solid rgba(255,255,255,.2);border-radius:0;background:none;min-height:0}
+#essentials .ess26_card:first-child{border-top:0;padding-top:0}
+#essentials .ess26_card:last-child{padding-bottom:0}
+#essentials .ess26_eyebrow{margin:0;align-items:center;gap:8px}
+#essentials .ess26_label{margin:0;font:900 14px/1 greycliff-cf,sans-serif;text-transform:uppercase}
+#essentials .ess26_text{display:flex;flex-direction:column;gap:8px;margin:0}
+#essentials .ess26_answer{margin:0;font:700 16px/1 greycliff-cf,sans-serif}
+#essentials .ess26_note{margin:0;font:500 16px/1.1 greycliff-cf,sans-serif}
+#essentials .ess26_go{display:inline-block;margin:0;padding:0;font:700 14px/1 greycliff-cf,sans-serif;color:#fff;opacity:.7;text-decoration:none;white-space:nowrap;transition:opacity .2s}
+#essentials .ess26_go:hover{opacity:1}
+@media (min-width:992px) and (max-width:1279px){#essentials .ess26_card{grid-template-columns:170px minmax(0,1fr) auto;column-gap:32px}}
+@media (max-width:991px){
+#essentials.ess26{grid-template-columns:minmax(0,1fr);row-gap:24px}
+#essentials .ess26_grid{grid-column:1;margin-top:0}
+#essentials .ess26_card{grid-template-columns:180px minmax(0,1fr) auto;column-gap:40px}
+}
+@media (max-width:767px){
+/* phones: label row on top (More on its right), answer + note under it */
+#essentials .ess26_card{grid-template-columns:minmax(0,1fr) auto;row-gap:12px;column-gap:16px;padding:20px 0}
+#essentials .ess26_eyebrow{grid-column:1;grid-row:1}
+#essentials .ess26_text{grid-column:1 / -1;grid-row:2}
+#essentials .ess26_go{grid-column:2;grid-row:1}
+#essentials .ess26_icon{width:40px;height:40px;padding:9px}
+}
+/* subnav (Figma 76:1792): dark pill, white uppercase links; the ticket button takes the team colour (script below) */
+/* 2026-12-10: the subnav grows with the scroll photo: while the photo is still the inset card it's the rounded pill
+   (same side insets as the photo, 8px down); as the photo grows to the full window, the bar goes full width at the very
+   top. The scroll photo script sets --sn-k (1 = inset, 0 = full) and --sn-x (side inset). Without it: full width. */
+.subnav26_scope .subnav26{top:calc(8px * var(--sn-k,0));margin-left:var(--sn-x,0px);margin-right:var(--sn-x,0px);border-radius:calc(60px * var(--sn-k,0));padding-left:32px;padding-right:32px}
+@media (max-width:767px){.subnav26_scope .subnav26{padding-left:16px;padding-right:16px}}
+.subnav26.is-stuck{background-color:#181818;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+/* 2026-12-10: the top header scrolls with the page too. Undoes the head code's "pinned nav curtain" (nav fixed behind
+   the page, hero pushed down 92px). The MLB/MLS/NWSL menu hangs off the header instead of the window. */
+@media (min-width:992px){
+.nav_wrapper{position:relative !important;z-index:600 !important}
+.hero26.bleed26{margin-top:0 !important}
+.nav26_bar .subheader_dropdown_wrapper{position:static}
+.nav26_bar .header_dropdown.w--open{position:absolute !important}
+}
+.subnav26 .subnav26_links a,.subnav26_jump_btn{color:#fff}
+/* active section: 6px dot whose top sits 8px below the link text (text box = 1em centred in the link) */
+.subnav26 .subnav26_links .subnav26_link{position:relative}
+.subnav26 .subnav26_links .subnav26_link.w--current::after{content:"";position:absolute;left:50%;top:calc(50% + .5em + 8px);width:6px;height:6px;margin-left:-3px;border-radius:50%;background:currentColor;pointer-events:none}
+/* phones: the subnav is just the current section's name + the dropdown; no "Jump to", team/stadium or ticket button
+   in the bar. The ticket button is copied to the foot of the dropdown (script at the bottom of this embed). */
+@media (max-width:767px){
+.subnav26 .subnav26_team,.subnav26 > .subnav26_btn{display:none}
+.subnav26_jump_btn .k{display:none}
+.subnav26_jump_btn{min-height:40px;font-size:16px}
+.subnav26_jump_btn .c{text-transform:uppercase}
+.subnav26_jump_menu .subnav26_btn{display:flex;flex-direction:row;justify-content:center;align-items:center;gap:4px;width:100%;margin-top:8px;padding:12px 16px;border-radius:999px;border-top:0;opacity:1;text-decoration:none}
+.subnav26_jump_menu .subnav26_btn .hero26_text{margin:0;color:#fff}
+}
+@media (min-width:768px){.subnav26_jump_menu .subnav26_btn{display:none}}
+/* marquee "home of the …" at 120px (Figma 85:7); the ticker embed's own CSS sets 64px */
+.hero26_ticker .hero26_tk_item{font-size:120px;line-height:120px;letter-spacing:4px}
+@media (max-width:991px){.hero26_ticker .hero26_tk_item{font-size:80px;line-height:80px}}
+@media (max-width:767px){.hero26_ticker .hero26_tk_item{font-size:56px;line-height:56px;letter-spacing:2px}}
+/* hero arrows: rounded chevron ends like the Figma "On Dark" arrow */
+.hero26_arrow_icon path{stroke-linecap:round}
+.subnav26 .subnav26_btn .hero26_text{color:#fff}
+/* Getting There, Family (2026-12-10): same list layout as Essentials, no cards. Section title on the left (scrolls with
+   the page), subsections down the right as rows: small uppercase label on the left, the content beside it, a thin line
+   between rows. */
+#GETTING_THERE.section_wrapper,#FAMILY.section_wrapper{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,910px);column-gap:48px;align-items:start}
+#GETTING_THERE > .section_heading,#FAMILY > .section_heading{grid-column:1;margin:0}
+#GETTING_THERE > .section_content,#FAMILY > .section_content{grid-column:2;min-width:0;margin-top:37px}
+#GETTING_THERE .main_content,#FAMILY .main_content{display:flex;flex-direction:column;gap:0}
+#GETTING_THERE .getting_there_content_wrapper,#FAMILY .getting_there_content_wrapper{position:relative;display:block;width:100%;box-sizing:border-box;margin:0;padding:32px 0 32px 280px;border:0;border-top:1px solid rgba(24,24,24,.15);border-radius:0;background:none;min-width:0}
+#GETTING_THERE .getting_there_content_wrapper:first-child,#FAMILY .getting_there_content_wrapper:first-child{border-top:0;padding-top:0}
+#GETTING_THERE .getting_there_content_wrapper:last-child,#FAMILY .getting_there_content_wrapper:last-child{padding-bottom:0}
+#GETTING_THERE .subsections_wrapper,#FAMILY .subsections_wrapper{position:absolute;left:0;top:32px;width:200px;font:900 14px/1.3 greycliff-cf,sans-serif;letter-spacing:0;text-transform:uppercase;color:#181818;padding:0;margin:0}
+#GETTING_THERE .getting_there_content_wrapper:first-child .subsections_wrapper,#FAMILY .getting_there_content_wrapper:first-child .subsections_wrapper{top:0}
+#GETTING_THERE .subsections_wrapper br,#FAMILY .subsections_wrapper br{display:none}
+/* the content's own top/bottom margins (rich text paragraphs, the driving block) would push it off the label line */
+#GETTING_THERE .getting_there_content_wrapper .w-richtext > :first-child,#FAMILY .getting_there_content_wrapper .w-richtext > :first-child{margin-top:0}
+#GETTING_THERE .getting_there_content_wrapper .w-richtext > :last-child,#FAMILY .getting_there_content_wrapper .w-richtext > :last-child{margin-bottom:0}
+#GETTING_THERE .getting_there_content_wrapper > :last-child,#FAMILY .getting_there_content_wrapper > :last-child{margin-bottom:0}
+@media (min-width:992px) and (max-width:1279px){
+#GETTING_THERE .getting_there_content_wrapper,#FAMILY .getting_there_content_wrapper{padding-left:212px}
+#GETTING_THERE .subsections_wrapper,#FAMILY .subsections_wrapper{width:180px}
+}
+@media (max-width:991px){
+#GETTING_THERE.section_wrapper,#FAMILY.section_wrapper{grid-template-columns:minmax(0,1fr);row-gap:24px}
+#GETTING_THERE > .section_content,#FAMILY > .section_content{grid-column:1;margin-top:0}
+#GETTING_THERE .getting_there_content_wrapper,#FAMILY .getting_there_content_wrapper{padding-left:220px}
+#GETTING_THERE .subsections_wrapper,#FAMILY .subsections_wrapper{width:180px}
+}
+@media (max-width:767px){
+#GETTING_THERE .getting_there_content_wrapper,#FAMILY .getting_there_content_wrapper{padding:24px 0}
+#GETTING_THERE .subsections_wrapper,#FAMILY .subsections_wrapper{position:static;width:auto;margin:0 0 12px}
+}
+/* At the Game (2026-12-10): same list layout as Getting There. Title on the left (scrolls with the page, not sticky); down the right:
+   the flyover, Entry Policy rows, Seating rows, Featured food tiles (white). The "What makes … unique" carousel runs
+   full width under it all. The wrappers
+   (.section_content, .main_content, .ov26_atg) are flattened so every block sits in the section's own grid. */
+#AT_THE_GAME.section_wrapper{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,910px);column-gap:48px;row-gap:0;align-items:start}
+#AT_THE_GAME > .section_content,#AT_THE_GAME .main_content,#AT_THE_GAME .ov26_atg{display:contents}
+#AT_THE_GAME > *,#AT_THE_GAME .main_content > *,#AT_THE_GAME .ov26_atg > *{grid-column:1 / -1;order:6;min-width:0}
+#AT_THE_GAME > .section_heading{grid-column:1;grid-row:1 / span 4;order:0;margin:0}
+#AT_THE_GAME #the_ballpark{grid-column:2;order:1;margin:37px 0 0;padding:0 0 48px}
+#AT_THE_GAME #entry_policy{grid-column:2;order:2}
+#AT_THE_GAME #seating{grid-column:2;order:3}
+#AT_THE_GAME #featured_food_and_drink{grid-column:2;order:4}
+#AT_THE_GAME #ballpark_features{grid-column:1 / -1;order:5;margin-top:48px}
+#AT_THE_GAME #entry_policy,#AT_THE_GAME #seating,#AT_THE_GAME #featured_food_and_drink,#AT_THE_GAME #ballpark_features{display:block;width:auto;margin-left:0;margin-right:0;padding:48px 0 0;border:0;border-top:1px solid rgba(24,24,24,.15);border-radius:0;background:none}
+#AT_THE_GAME #featured_food_and_drink{padding-bottom:0}
+/* width 0 + min-width 100%: the carousel is window-wide; this keeps it from pushing the grid columns open */
+#AT_THE_GAME #ballpark_features{width:0;min-width:100%}
+#AT_THE_GAME #entry_policy > h3,#AT_THE_GAME #seating > h3,#AT_THE_GAME #featured_food_and_drink > h3{margin:0 0 24px}
+/* Entry Policy + Seating rows: label on the left (icon + name for entry policy), text beside it, thin line between */
+#AT_THE_GAME .entry_policy_wrapper,#AT_THE_GAME .seating_detail_wrapper{display:flex;flex-direction:column;gap:0;width:100%;margin:0;padding:0}
+#AT_THE_GAME .entry_policy_details,#AT_THE_GAME .seating_details{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:80px;row-gap:8px;align-items:start;width:100%;margin:0;padding:24px 0;border:0;border-top:1px solid rgba(24,24,24,.1);border-radius:0;background:none;max-width:none}
+#AT_THE_GAME .entry_policy_details:first-child,#AT_THE_GAME .seating_details:first-child{border-top:0;padding-top:0}
+#AT_THE_GAME .entry_policy_details{align-items:center}
+#AT_THE_GAME .entry_policy_details > .entry_policy_icon_wrapper{grid-column:1;grid-row:1;margin:0}
+#AT_THE_GAME .entry_policy_details > .allowed_in_description{grid-column:2;grid-row:1;margin:0}
+#AT_THE_GAME .seating_details > h4{grid-column:1;grid-row:1 / span 2;margin:0}
+#AT_THE_GAME .seating_details > .bold-text{grid-column:2;grid-row:1;margin:0}
+#AT_THE_GAME .seating_details > .allowed_in_description{grid-column:2;grid-row:2;margin:0}
+#AT_THE_GAME .entry_policy_details .w-richtext > :first-child,#AT_THE_GAME .seating_details .w-richtext > :first-child{margin-top:0}
+#AT_THE_GAME .entry_policy_details .w-richtext > :last-child,#AT_THE_GAME .seating_details .w-richtext > :last-child{margin-bottom:0}
+#AT_THE_GAME .entry_policy_wrapper > a{align-self:flex-start;margin-top:24px}
+/* Featured food: tiles stay, on white */
+#AT_THE_GAME .ov26_food_item{background:#fff}
+@media (min-width:992px) and (max-width:1279px){
+#AT_THE_GAME .entry_policy_details,#AT_THE_GAME .seating_details{grid-template-columns:180px minmax(0,1fr);column-gap:32px}
+}
+@media (max-width:991px){
+#AT_THE_GAME.section_wrapper{grid-template-columns:minmax(0,1fr);row-gap:0}
+#AT_THE_GAME > .section_heading{grid-column:1;grid-row:auto;margin-bottom:24px}
+#AT_THE_GAME #the_ballpark,#AT_THE_GAME #entry_policy,#AT_THE_GAME #seating,#AT_THE_GAME #featured_food_and_drink{grid-column:1}
+#AT_THE_GAME #the_ballpark{margin-top:0}
+#AT_THE_GAME .entry_policy_details,#AT_THE_GAME .seating_details{grid-template-columns:180px minmax(0,1fr);column-gap:40px}
+}
+@media (max-width:767px){
+#AT_THE_GAME #the_ballpark{padding-bottom:32px}
+#AT_THE_GAME #entry_policy,#AT_THE_GAME #seating,#AT_THE_GAME #featured_food_and_drink,#AT_THE_GAME #ballpark_features{padding-top:32px}
+#AT_THE_GAME #ballpark_features{margin-top:32px}
+#AT_THE_GAME .entry_policy_details,#AT_THE_GAME .seating_details{grid-template-columns:minmax(0,1fr);row-gap:12px;padding:20px 0}
+#AT_THE_GAME .entry_policy_details > *,#AT_THE_GAME .seating_details > *{grid-column:1 !important;grid-row:auto !important}
+#AT_THE_GAME .seating_details{row-gap:8px}
+}
+/* Title on top, content centred (2026-12-10): Essentials, Getting There, At the Game and Family put the section title
+   on its own row at the left, 80px above the content (40px on phones); the list / content sits in a centred column up
+   to 910px wide. The "What makes … unique" carousel stays full width. Overrides the two-column grids above. */
+#essentials.ess26,#GETTING_THERE.section_wrapper,#FAMILY.section_wrapper,#AT_THE_GAME.section_wrapper{grid-template-columns:minmax(0,1fr);row-gap:0}
+/* these three sections carried an old 32px right padding (16px left on phones) that pushed the centred column off centre */
+#GETTING_THERE.section_wrapper,#FAMILY.section_wrapper,#AT_THE_GAME.section_wrapper{padding-left:0;padding-right:0}
+#essentials .ess26_title,#GETTING_THERE > .section_heading,#FAMILY > .section_heading,#AT_THE_GAME > .section_heading{grid-column:1;grid-row:auto;margin:0 0 80px}
+#essentials .ess26_grid,#GETTING_THERE > .section_content,#FAMILY > .section_content{grid-column:1;justify-self:center;width:100%;max-width:910px;margin-top:0}
+#AT_THE_GAME #the_ballpark,#AT_THE_GAME #entry_policy,#AT_THE_GAME #seating,#AT_THE_GAME #featured_food_and_drink{grid-column:1;justify-self:center;width:100%;max-width:910px;box-sizing:border-box}
+#AT_THE_GAME #the_ballpark{margin-top:0}
+@media (max-width:767px){
+#essentials .ess26_title,#GETTING_THERE > .section_heading,#FAMILY > .section_heading,#AT_THE_GAME > .section_heading{margin-bottom:40px}
+}
+/* row labels: same small uppercase label as Getting There at every size (the class gets much bigger on phones) */
+#AT_THE_GAME .entry_policy_titles{font:900 14px/1.3 greycliff-cf,sans-serif;letter-spacing:0;text-transform:uppercase;margin:0}
+/* row icons (2026-12-10): Getting There, Family and Seating labels get the same 48px line icon in a ring as Essentials
+   and Entry Policy. The "Row icons" script at the bottom of this embed adds them by label name. */
+.ov26_lic{flex:0 0 auto;display:block;width:48px;height:48px;padding:11px;box-sizing:border-box;border:2px solid #EBE8E4;border-radius:200px;color:#181818;overflow:visible}
+#GETTING_THERE .subsections_wrapper.has-ic,#FAMILY .subsections_wrapper.has-ic,#AT_THE_GAME .seating_details > h4.has-ic{display:flex;align-items:center;gap:12px}
+@media (max-width:767px){.ov26_lic{width:40px;height:40px;padding:9px}}
+#AT_THE_GAME .the_ballpark,#AT_THE_GAME .flyover{margin:0;padding:0;min-width:0}
+/* Featured food & drinks: small cards (width capped so the phone's sideways row stays inside its card) */
+#featured_food_and_drink .ov26_food{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;width:100%;max-width:100%;min-width:0}
+#featured_food_and_drink .ov26_food::before,#featured_food_and_drink .ov26_food::after{display:none;content:none}
+.ov26_food_item{padding:16px;border-radius:16px;background:#F1ECE3}
+.ov26_food_item h4{margin:0 0 6px;font-size:22px}
+.ov26_food_item p{margin:0;font-size:14px;line-height:1.45}
+/* Team Gear: one row of four; Other Ballparks: one sideways-scrolling row */
+#the_gear .collection-list-11{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#the_gear .collection-item-11,#the_gear .gear_image_wrapper{width:auto;height:auto}
+#the_gear .teamgear_image{width:100%;height:auto}
+.full_width_image_wrapper .full_width_image_bg{height:420px}
+#OTHER_BALLPARK .other_ballparks{padding:0;margin:0}
+#OTHER_BALLPARK .collection-list-5{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;padding-bottom:8px}
+#OTHER_BALLPARK .collection-item-8{flex:0 0 260px}
+@media (max-width:767px){
+#featured_food_and_drink .ov26_food{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.ov26_food_item{flex:0 0 75%;scroll-snap-align:start}
+#the_gear .collection-list-11{display:flex;overflow-x:auto}
+#the_gear .collection-item-11{flex:0 0 45%}
+#OTHER_BALLPARK .collection-item-8{flex-basis:220px}
+.full_width_image_wrapper .full_width_image_bg{height:260px}
+}
+/* space between sections (2026-12-10): 120px between every block in the main column (sections and the ad slots
+   between them), 80px on phones. Getting There keeps 0: the photo zone above it already ends with 160px. !important
+   because the sections and ad slots carry their own Webflow margins (64/80/96px). */
+.main_content_wrapper.full26 > *{margin-top:0 !important;margin-bottom:0 !important}
+.main_content_wrapper.full26 > * + *{margin-top:120px !important}
+.main_content_wrapper.full26 > #GETTING_THERE{margin-top:0 !important}
+@media (max-width:767px){.main_content_wrapper.full26 > * + *{margin-top:80px !important}}
+/* gap between the opened/capacity row and the photo card (the head script turns it into --hero26-top) */
+.hero26.bleed26{--hero26-gap:117px}
+@media (max-width:991px){.hero26.bleed26{--hero26-gap:56px}}
+@media (max-width:767px){.hero26.bleed26{--hero26-gap:36px}.subnav26_jump_menu{background:#181818;border-radius:0 0 24px 24px;box-shadow:0 12px 24px rgba(0,0,0,.25)}.subnav26_jump_menu a{color:#fff;border-top-color:rgba(255,255,255,.12)}}
+
+/* Scroll photo (Figma 76:3): the hero card's photo grows to fill the window as you scroll, the intro and Essentials
+   scroll over it in white, then it fades to sand as Getting There comes in. The script below builds .bg26 inside the
+   hero and adds html.bg26-on; without it the intro and Essentials sit on the dark "Photo zone" box (bg26_zone class). */
+.bg26{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;pointer-events:none;clip-path:inset(100% 0 0 0);will-change:clip-path;contain:strict}
+.bg26 img{position:absolute;top:0;left:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.bg26_dim{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.8)}
+.bg26_sand{position:absolute;top:0;left:0;right:0;bottom:0;background:var(--sand,#faf7f2);opacity:0}
+html.bg26-on .hero26.bleed26{position:relative;z-index:2;background-color:var(--sand,#faf7f2)}
+html.bg26-on .hero26_card .hero26_bg,html.bg26-on .hero26_card .hero26_overlay{visibility:hidden}
+html.bg26-on .subnav26_scope{position:relative;z-index:2;background:transparent}
+html.bg26-on .bg26_zone{background-color:transparent}
+html.bg26-on #GETTING_THERE{opacity:var(--bg26-q,1)}
+/* 2026-12-11: Essentials' white text, icons and lines turn dark once the photo is more than half faded to sand (the
+   scroll photo script adds html.ess26-light), with a short crossfade. */
+#essentials *{transition:color .35s,border-color .35s}
+html.ess26-light #essentials *{color:#181818 !important}
+html.ess26-light #essentials .ess26_card{border-top-color:rgba(24,24,24,.15) !important}
+
+/* At the Game team colour (2026-12-10): the sand behind the page fades to team colour 1 (the eyebrow dot) as At the Game
+   comes in after Places, and back to sand before Family. Built by the "At the Game team colour" script as .bg26_team in
+   the scroll photo layer. On a dark team colour, html.atg26-dark switches the section to white text and light lines;
+   the food tiles and the white link button keep dark text. */
+.bg26_team{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0}
+#AT_THE_GAME,#AT_THE_GAME *{transition:color .35s,border-color .35s}
+html.atg26-dark #AT_THE_GAME *:not(.ov26_food_item):not(.ov26_food_item *):not(.external_link):not(.external_link *){color:#fff}
+/* 2026-12-11: Family sits on the team colour too */
+#FAMILY,#FAMILY *{transition:color .35s,border-color .35s}
+html.atg26-dark #FAMILY *:not(.external_link):not(.external_link *){color:#fff}
+html.atg26-dark #FAMILY .getting_there_content_wrapper{border-top-color:rgba(255,255,255,.18)}
+html.atg26-dark #FAMILY .ov26_lic{border-color:rgba(255,255,255,.3)}
+html.atg26-dark #FAMILY .section_heading{border-color:rgba(255,255,255,.4)!important}
+html.atg26-dark #AT_THE_GAME .entry_policy_details,html.atg26-dark #AT_THE_GAME .seating_details{border-top-color:rgba(255,255,255,.18)}
+html.atg26-dark #AT_THE_GAME #entry_policy,html.atg26-dark #AT_THE_GAME #seating,html.atg26-dark #AT_THE_GAME #featured_food_and_drink,html.atg26-dark #AT_THE_GAME #ballpark_features{border-top-color:rgba(255,255,255,.25)}
+html.atg26-dark #AT_THE_GAME .ov26_lic,html.atg26-dark #AT_THE_GAME .icon_wrapper,html.atg26-dark #AT_THE_GAME .sf26_btn{border-color:rgba(255,255,255,.3)}
+html.atg26-dark #AT_THE_GAME .sf26_btn:hover{border-color:#fff}
+html.atg26-dark #AT_THE_GAME .at_the_game_icon{filter:brightness(0) invert(1)}
+/* 2026-12-11: the team colour now runs on through Family and fades to white as the Team Gear band comes in (the
+   "At the Game team colour" script), so At the Game keeps the normal 120px gap before Family. */
+.bg26_white{position:absolute;top:0;left:0;right:0;bottom:0;background:#fff;opacity:0}
+
+/* More (2026-12-10): Team Gear, Other Ballparks and Blog (and the ad between them) are grouped into one #more block
+   by the "More" script, so the subnav can jump to them and mark "More" as current. No heading on the page. Same
+   120px / 80px gaps as the rest of the column. */
+.more26{display:flex;flex-direction:column;gap:120px}
+.more26 > *{margin-top:0 !important;margin-bottom:0 !important}
+/* Team Gear + ITS apparel on white (2026-12-11): a white band the full width of the window (box-shadow + clip-path
+   paint past the column without widening the page), 120px inside top and bottom, 120px between the two blocks
+   (80px on phones). The 120px outside comes from the .more26 gap and the section spacing. */
+#more > #the_gear{position:relative;background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax);padding-top:120px;padding-bottom:120px;display:flex;flex-direction:column;gap:120px}
+#more > #the_gear > *{margin-top:0 !important;margin-bottom:0 !important}
+@media (max-width:767px){#more > #the_gear{padding-top:80px;padding-bottom:80px;gap:80px}}
+/* 2026-12-14: no hard white edges. Where the fade layer exists ("At the Game team colour" script adds
+   html.gear26-fading), the band is see-through and its white comes from bg26_white: the whole screen fades from the
+   team colour to white as the band comes in, and from white back to sand as it leaves. Without the script the band
+   keeps its own solid white. */
+html.gear26-fading #more > #the_gear{background:transparent;box-shadow:none}
+/* 2026-12-13 phones: the Fanatics line reads as one sentence (its three parts were a row of narrow columns), and the
+   ITS apparel text stops sticking (stacked above the products, it slid over the photos) */
+@media (max-width:767px){
+#the_gear .external_link.on_sand{display:block}
+#the_gear .external_link.on_sand > .affiliate_callout_text{display:inline;margin:0}
+#the_gear .external_link.on_sand > .affiliate_callout_text + .affiliate_callout_text::before{content:" "}
+#the_gear .its_wrapper{position:static}
+}
+@media (max-width:767px){.more26{gap:80px}}
+
+/* Special features carousel (Figma 622:1592), built by the script below from the hidden features list; the old Webflow
+   slider is hidden. The carousel runs edge to edge of the window. Only the photos move: the active photo sits in the
+   middle, the ones either side are smaller and faded. The title + text stay in one place on the left and swap when the
+   photo changes. Positions are set by the script from the content column (desktop: photo 350px in, text 117px in). */
+.sf26{position:relative;overflow:hidden}
+.sf26_stage{position:relative}
+.sf26_slide{position:absolute;top:0;left:0;transform-origin:0 0;border-radius:8px;overflow:hidden;opacity:.2;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .55s;will-change:transform}
+.sf26_slide.is-active{opacity:1}
+.sf26_slide.no-anim{transition:none}
+.sf26_slide:not(.is-active){cursor:pointer}
+.sf26_stage{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.sf26_stage.is-drag,.sf26_stage.is-drag .sf26_slide{cursor:grabbing}
+.sf26_slide img{-webkit-user-drag:none;pointer-events:none}
+.sf26_slide a,.sf26_slide img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0;margin:0}
+.sf26_text{position:absolute;z-index:3;top:-16px;width:210px;transition:opacity .2s}
+.sf26_text.is-out{opacity:0}
+.sf26_title{width:max-content;max-width:760px;margin:20px 0 0;font:400 64px/72px "Rook Supply Treadstone Rounded",sans-serif;letter-spacing:4px;text-transform:uppercase;color:#181818}
+.sf26_desc,.sf26_desc p{margin:0;font:400 16px/22px greycliff-cf,sans-serif;color:#181818}
+.sf26_desc p + p{margin-top:12px}
+.sf26_nav{display:flex;justify-content:center;gap:12px;margin-top:19px}
+.sf26_btn{display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:2px solid #EBE8E4;border-radius:50%;background:transparent;color:#181818;cursor:pointer;transition:border-color .2s}
+.sf26_btn:hover{border-color:#181818}
+#ballpark_features.sf26-on .div-block-124,#ballpark_features.sf26-on .w-slider{display:none}
+@media (min-width:992px){#ballpark_features.sf26-on h3{margin-bottom:0;padding-left:var(--sf-tx,117px)}}
+@media (max-width:991px){
+.sf26_text{position:static;width:auto;max-width:560px;margin-top:20px}
+.sf26_title{width:auto;max-width:100%;font-size:40px;line-height:1;margin-bottom:12px}
+.sf26_nav{margin-top:24px}
+}
+@media (max-width:767px){.sf26_title{font-size:32px}}
+
+/* Supporters (2026-12-14): restyled to match the other At the Game subsections (Entry Policy, Seating). One centred
+   column (910px), a thin line above, the title in the same 32px heading, then rows: small uppercase label on the left,
+   the text beside it, thin lines between. Order: Supporters sections, Visitors sections, the general notes, Tailgate,
+   March to the Match, Chants/Songs, then the photos (one wide photo + a row of four). The Webflow wrappers are
+   flattened (display:contents) so the rows can be put in that order. */
+#AT_THE_GAME #supporters{grid-column:1 / -1;justify-self:center;width:100%;max-width:910px;box-sizing:border-box;margin:48px 0 0;padding:48px 0 0;border-top:1px solid rgba(24,24,24,.15);display:flex;flex-direction:column}
+#supporters > .section_heading{order:0;margin:0 0 24px}
+#supporters > .section_heading .ov26_h2{font:900 32px/32px greycliff-cf,sans-serif;letter-spacing:0;text-transform:none;margin:0}
+#supporters .div-block-105,#supporters .div-block-105 > .subsections_wrapper.march,#supporters > .subsections_wrapper.static,#supporters .div-block-113{display:contents}
+#supporters .div-block-105 > .subsections_wrapper.tailgate{display:none}
+#supporters .div-block-112,#supporters .subsections_wrapper.visitors,#supporters .side_by_side_wrapper,#supporters > .subsections_wrapper.static:not(:has(.div-block-113)){display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:80px;align-content:start;width:100%;max-width:none;box-sizing:border-box;margin:0;padding:24px 0;border:0;border-top:1px solid rgba(24,24,24,.1);border-radius:0;background:none}
+#supporters .div-block-112{order:1;border-top:0;padding-top:0}
+#supporters .subsections_wrapper.visitors{order:2}
+#supporters > .subsections_wrapper.static:has(.div-block-113) > .supporters_section_description{order:3;display:block;width:100%;box-sizing:border-box;margin:0;padding:24px 0 24px 280px;border-top:1px solid rgba(24,24,24,.1)}
+#supporters .side_by_side_wrapper:first-child{order:4}
+#supporters .side_by_side_wrapper:last-child{order:5}
+#supporters > .subsections_wrapper.static:not(:has(.div-block-113)){order:6}
+#supporters .section_subhead{grid-column:1;grid-row:1 / span 3;margin:0;font:900 14px/1.3 greycliff-cf,sans-serif;letter-spacing:0;text-transform:uppercase}
+#supporters .supporters_sections{grid-column:2;display:block;margin:0;padding:0;font:700 16px/20px greycliff-cf,sans-serif;letter-spacing:0;text-align:left}
+#supporters .supporters_section_description{grid-column:2;display:block;width:auto;max-width:none;margin:0;font:500 16px/1.5 greycliff-cf,sans-serif}
+#supporters .supporters_sections + .supporters_section_description{margin-top:8px}
+#supporters .supporters_section_description p{max-width:none;margin:0 0 12px;font:inherit}
+#supporters .supporters_section_description > :last-child,#supporters .supporters_section_description p:last-child{margin-bottom:0}
+/* photos */
+#supporters > .subsections_wrapper.static > a.supporter-lightbox{order:7;display:block;width:100%;aspect-ratio:16/9;margin:32px 0 0;border-radius:8px;overflow:hidden}
+#supporters .supporters_image{display:block;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0}
+#supporters .supporters_grid{order:8;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto;gap:12px;margin:12px 0 0;width:100%}
+#supporters .supporters_grid > .supporter_image_wrapper{display:block;position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;grid-area:auto;margin:0}
+/* the first cell only carries the wide photo's source label; it stays a zero-height row so the label sits on that photo */
+#supporters .supporters_grid > .supporter_image_wrapper:first-child{grid-column:1 / -1;aspect-ratio:auto;height:0;overflow:visible}
+#supporters .supporters_grid > .supporter_image_wrapper:first-child + .supporter_image_wrapper{grid-column:1}
+#supporters .supporter_image_wrapper > a.supporter-lightbox{display:block;width:100%;height:100%}
+#supporters .supporter_image_wrapper .image_source{position:absolute;left:8px;bottom:6px;margin:0;z-index:2}
+#supporters .supporters_grid > .supporter_image_wrapper:first-child .image_source{bottom:auto;top:-28px}
+#supporters .slider-component-supporter{order:9}
+#supporters > .advertisement_wrapper{order:10;margin-top:48px}
+html.atg26-dark #AT_THE_GAME #supporters{border-top-color:rgba(255,255,255,.25)}
+html.atg26-dark #supporters .div-block-112,html.atg26-dark #supporters .subsections_wrapper.visitors,html.atg26-dark #supporters .side_by_side_wrapper,html.atg26-dark #supporters > .subsections_wrapper.static:not(:has(.div-block-113)),html.atg26-dark #supporters > .subsections_wrapper.static:has(.div-block-113) > .supporters_section_description{border-top-color:rgba(255,255,255,.18)}
+@media (min-width:992px) and (max-width:1279px){
+#supporters .div-block-112,#supporters .subsections_wrapper.visitors,#supporters .side_by_side_wrapper,#supporters > .subsections_wrapper.static:not(:has(.div-block-113)){grid-template-columns:180px minmax(0,1fr);column-gap:32px}
+#supporters > .subsections_wrapper.static:has(.div-block-113) > .supporters_section_description{padding-left:212px}
+}
+@media (max-width:991px){
+#supporters .div-block-112,#supporters .subsections_wrapper.visitors,#supporters .side_by_side_wrapper,#supporters > .subsections_wrapper.static:not(:has(.div-block-113)){grid-template-columns:180px minmax(0,1fr);column-gap:40px}
+#supporters > .subsections_wrapper.static:has(.div-block-113) > .supporters_section_description{padding-left:220px}
+}
+@media (max-width:767px){
+#AT_THE_GAME #supporters{margin-top:32px;padding-top:32px}
+#supporters .div-block-112,#supporters .subsections_wrapper.visitors,#supporters .side_by_side_wrapper,#supporters > .subsections_wrapper.static:not(:has(.div-block-113)){grid-template-columns:minmax(0,1fr);row-gap:8px;padding:20px 0}
+#supporters .div-block-112{padding-top:0}
+#supporters .section_subhead,#supporters .supporters_sections,#supporters .supporters_section_description{grid-column:1;grid-row:auto}
+#supporters .section_subhead{margin-bottom:4px}
+#supporters .supporters_sections + .supporters_section_description{margin-top:0}
+#supporters > .subsections_wrapper.static:has(.div-block-113) > .supporters_section_description{padding:20px 0}
+#supporters .supporters_grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+}
