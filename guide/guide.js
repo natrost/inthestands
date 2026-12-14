@@ -1,7 +1,262 @@
-/* In the Stands — stadium guide (/overview/*) scripts. Served from jsDelivr pinned to a commit; see README.
-   Was the "ov26 page code" and "Supporters" HtmlEmbeds on the guide template. Loaded with a plain (not defer)
-   <script src> in the same embed spot, so it still runs while the page is read, before Webflow's own script.
-   Each part is wrapped in try/catch so one failing part doesn't stop the rest (as separate <script> tags did). */
+/* In the Stands — stadium guide (/overview/*) scripts that run as the page is read. Served from jsDelivr pinned to a
+   commit; see README. Loaded by a plain (not defer) <script src> in the "ov26 page code" embed, before Webflow's own
+   script. Each part is wrapped in try/catch so one failing part doesn't stop the rest (as separate tags did).
+   guide-end.js has the parts that run at the very end of the page. */
+
+/* ========== was: template head code (these wait for DOMContentLoaded) ========== */
+
+try {
+/* Around the park: a place's details open in a panel over the map (desktop) or full screen (below 992px)
+   instead of going to its bar / hotel page. The section itself is built by the footer script; this runs after it.
+   Address, kind of bar, photo credit and "suggested by" come from the place's own page, fetched when it opens.
+   That page is still linked at the bottom of the panel, and cmd/ctrl-click still opens it in a new tab.
+   Places of interest have no page: their address, category and photo credit ride along on the card (data-addr etc.). */
+document.addEventListener('DOMContentLoaded', function () {
+  var sec = document.getElementById('nearby');
+  if (!sec) return;
+  var mapwrap = sec.querySelector('.nb26_mapwrap'), list = sec.querySelector('.nb26_list');
+  var mq = window.matchMedia('(max-width:991px)');
+  var cache = {}, current = null, opener = null, pushed = false;
+
+  // filter chips use the same words as the site (the footer script already does; kept as a safety net)
+  var CHIP = { eat: 'Bars & Restaurants', hotel: 'Lodging', see: 'Places of interest' };
+  sec.querySelectorAll('.nb26_chip[data-f]').forEach(function (b) {
+    var label = CHIP[b.dataset.f], t = b.lastChild;
+    if (label && t && t.nodeType === 3) t.textContent = t.textContent.replace(/^\D+/, label + ' ');
+  });
+
+  function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function txt(root, sel) { var e = root.querySelector(sel); return e ? e.textContent.trim() : ''; }
+  var SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="';
+  var PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+
+  // everything shown up front comes from the card itself
+  function data(card) {
+    var name = card.querySelector('.nb26_name'), thumb = card.querySelector('.nb26_thumb'), type = card.querySelector('.nb26_type svg');
+    // matching quotes, so file names with brackets in them, like "photo (1).jpg", stay whole
+    var img = thumb && !thumb.classList.contains('is-empty') && (thumb.style.backgroundImage.match(/url\((['"]?)(.*?)\1\)/) || [])[2];
+    return {
+      card: card, type: card.dataset.type, name: name.textContent.trim(), detail: name.getAttribute('href'), img: img || '',
+      icon: type ? type.outerHTML : '', dist: txt(card, '.nb26_dist'), desc: txt(card, '.nb26_desc'),
+      addr: card.dataset.addr || '', cat: card.dataset.cat || '', credit: card.dataset.credit || '',
+      links: [].map.call(card.querySelectorAll('.nb26_links a'), function (a) { return { label: a.textContent.replace('↗', '').trim(), href: a.getAttribute('href') }; })
+    };
+  }
+  function extra(p) {
+    if (!p.detail || p.detail.charAt(0) === '#') return Promise.resolve(null);
+    return cache[p.detail] || (cache[p.detail] = fetch(p.detail, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) {
+      if (!h) return null;
+      var d = new DOMParser().parseFromString(h, 'text/html');
+      function t(sel) { var e = d.querySelector(sel); return e && !e.closest('.w-condition-invisible') && !e.classList.contains('w-dyn-bind-empty') ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }
+      return { address: t('.address'), kind: t('.type_of_food'), credit: t('.image_source'), by: t('.suggested_by_wrapper') };
+    }).catch(function () { delete cache[p.detail]; return null; }));
+  }
+
+  var sheet = document.createElement('div');
+  sheet.className = 'nb26_sheet';
+  sheet.setAttribute('role', 'dialog');
+  sheet.setAttribute('aria-labelledby', 'nb26-sheet-title');
+  sheet.tabIndex = -1;
+  sheet.innerHTML = '<div class="nb26_sheet_bar"><button type="button" class="nb26_sheet_btn" data-close aria-label="Close">' + SVG + 'M6 6l12 12M18 6L6 18"/></svg></button>' +
+    '<span class="nb26_sheet_nav"><button type="button" class="nb26_sheet_btn" data-step="-1" aria-label="Previous place">' + SVG + 'M15 5l-7 7 7 7"/></svg></button>' +
+    '<button type="button" class="nb26_sheet_btn" data-step="1" aria-label="Next place">' + SVG + 'M9 5l7 7-7 7"/></svg></button></span></div><div class="nb26_sheet_inner"></div>';
+  var inner = sheet.querySelector('.nb26_sheet_inner');
+
+  // over the map on desktop; on smaller screens it lives in <body> so it can cover the whole screen
+  function place() {
+    var host = mq.matches ? document.body : mapwrap;
+    if (sheet.parentNode !== host) host.appendChild(sheet);
+    sheet.setAttribute('aria-modal', String(mq.matches));
+    document.documentElement.classList.toggle('nb26-lock', !!(current && mq.matches));
+  }
+  place();
+  if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
+
+  function showAddr(p, address) {
+    var a = inner.querySelector('.nb26_sheet_addr');
+    a.innerHTML = PIN + '<span>' + esc(address) + '</span><a href="https://www.google.com/maps/dir/?api=1&amp;destination=' + encodeURIComponent(p.name + ', ' + address) + '" target="_blank" rel="noopener">Directions ↗</a>';
+    a.hidden = false;
+  }
+  function fill(p) {
+    var kind = p.type === 'eat' ? 'Bar &amp; restaurant' : p.type === 'hotel' ? 'Hotel' : esc(p.cat || 'Place of interest');
+    inner.innerHTML =
+      (p.img ? '<div class="nb26_sheet_img" style="background-image:url(\'' + esc(p.img) + '\')"><span class="nb26_sheet_credit"></span></div>'
+        : '<div class="nb26_sheet_img is-empty" data-type="' + p.type + '">' + p.icon + '<span class="nb26_sheet_credit"></span></div>') +
+      '<div class="nb26_sheet_body" data-type="' + p.type + '">' +
+      '<div class="nb26_type">' + p.icon + '<span class="nb26_sheet_kind">' + kind + '</span></div>' +
+      '<h3 class="nb26_sheet_title" id="nb26-sheet-title">' + esc(p.name) + '</h3>' +
+      (p.dist ? '<div class="nb26_dist">' + esc(p.dist) + '</div>' : '') +
+      '<div class="nb26_sheet_addr" hidden></div>' +
+      (p.desc ? '<p class="nb26_sheet_desc">' + esc(p.desc) + '</p>' : '') +
+      (p.links.length ? '<div class="nb26_sheet_ctas">' + p.links.map(function (l, i) {
+        return '<a class="nb26_sheet_cta' + (i ? '' : ' is-primary') + '" href="' + esc(l.href) + '" target="_blank" rel="noopener' + (p.type === 'see' ? '' : ' sponsored') + '">' + esc(l.label) + ' ↗</a>';
+      }).join('') + '</div>' : '') +
+      '<div class="nb26_sheet_foot"><span class="nb26_sheet_by"></span>' +
+      (p.detail && p.detail.charAt(0) !== '#' ? '<a class="nb26_sheet_full" href="' + esc(p.detail) + '">Open full page</a>' : '') + '</div></div>';
+    sheet.scrollTop = 0;
+    if (p.addr) showAddr(p, p.addr);
+    if (p.credit) inner.querySelector('.nb26_sheet_credit').textContent = 'Photo: ' + p.credit;
+    extra(p).then(function (x) {
+      if (!x || current !== p) return;
+      if (x.address) showAddr(p, x.address);
+      if (x.kind && p.type === 'eat') inner.querySelector('.nb26_sheet_kind').textContent = x.kind;
+      if (x.credit) inner.querySelector('.nb26_sheet_credit').textContent = 'Photo: ' + x.credit;
+      if (x.by && x.by !== 'Suggested by') inner.querySelector('.nb26_sheet_by').textContent = x.by;
+    });
+  }
+
+  function open(card) {
+    var p = data(card), was = current;
+    current = p;
+    opener = card.querySelector('.nb26_name');
+    // highlight its card and pin (the footer script's own hover handler does this)
+    card.dispatchEvent(new MouseEvent('mouseenter'));
+    fill(p);
+    place();
+    sec.classList.add('nb26--detail');
+    if (!was) {
+      void sheet.offsetWidth; // so the slide-in transition runs
+      sheet.classList.add('is-open');
+      // full screen: the phone's back button closes it
+      if (mq.matches) { try { history.pushState({ nb26: 1 }, ''); pushed = true; } catch (e) {} }
+    }
+    sheet.querySelector('[data-close]').focus({ preventScroll: true });
+  }
+  function close(fromBack) {
+    if (!current) return;
+    current = null;
+    sheet.classList.remove('is-open');
+    sec.classList.remove('nb26--detail');
+    place();
+    if (pushed && !fromBack) history.back();
+    pushed = false;
+    if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
+  }
+  function step(d) {
+    var cards = [].filter.call(list.querySelectorAll('.nb26_card'), function (c) { return c.style.display !== 'none'; });
+    if (!cards.length || !current) return;
+    var i = cards.indexOf(current.card), next = cards[(i + d + cards.length) % cards.length];
+    open(next);
+    if (!mq.matches) next.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  list.addEventListener('click', function (e) {
+    var a = e.target.closest('.nb26_name, .nb26_thumb');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    e.preventDefault();
+    open(a.closest('.nb26_card'));
+  });
+  sheet.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.hasAttribute('data-close')) close(); else if (b.dataset.step) step(+b.dataset.step);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && current) close(); });
+  window.addEventListener('popstate', function () { if (current && pushed) { pushed = false; close(true); } });
+});
+} catch (e) { console.error(e); }
+
+try {
+/* Subnav links: scroll so the section's title lands just below the sticky subnav instead of under it
+   (Webflow's own anchor scroll puts the section at the very top of the window). */
+document.addEventListener('DOMContentLoaded', function () {
+  var bar = document.querySelector('.subnav26');
+  if (!bar) return;
+  bar.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    var id = a && a.getAttribute('href').slice(1);
+    var target = id && document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    e.stopPropagation(); // keeps Webflow's own anchor scroll from running as well
+    function gap() { return target.getBoundingClientRect().top - bar.getBoundingClientRect().height - 16; }
+    window.scrollTo({ top: Math.max(0, window.pageYOffset + gap()), behavior: 'smooth' });
+    if (history.replaceState) history.replaceState(history.state, '', '#' + id);
+    // images above can finish loading mid-scroll and push the section down; once the scroll stops, nudge it into place once
+    // (skipped if the person starts scrolling themselves)
+    var last = -1, n = 0, stop = false;
+    function cancel() { stop = true; }
+    ['wheel', 'touchstart', 'keydown'].forEach(function (t) { window.addEventListener(t, cancel, { once: true, passive: true }); });
+    (function settle() {
+      setTimeout(function () {
+        if (stop || ++n > 20) return;
+        if (window.pageYOffset !== last) { last = window.pageYOffset; return settle(); }
+        var off = gap();
+        if (Math.abs(off) > 3) window.scrollTo({ top: Math.max(0, window.pageYOffset + off), behavior: 'smooth' });
+      }, 200);
+    })();
+  });
+});
+} catch (e) { console.error(e); }
+
+try {
+/* Around the park: measure the subnav and chips so the sticky chips and map line up under it (see the CSS above),
+   and after a chip is picked deep in the list, bring the top of the now shorter list back into view. */
+document.addEventListener('DOMContentLoaded', function () {
+  var nb = document.querySelector('.nb26'), ch = nb && nb.querySelector('.nb26_chips'), sub = document.querySelector('.subnav26');
+  if (!ch) return;
+  function set() {
+    nb.style.setProperty('--nb26-sub', (sub ? Math.round(sub.getBoundingClientRect().height) : 0) + 'px');
+    nb.style.setProperty('--nb26-chips', Math.round(ch.getBoundingClientRect().height) + 'px');
+  }
+  set();
+  if (window.ResizeObserver) { var ro = new ResizeObserver(set); ro.observe(ch); if (sub) ro.observe(sub); }
+  window.addEventListener('resize', set);
+  ch.addEventListener('click', function (e) {
+    var g = nb.querySelector('.nb26_grid');
+    if (!g || !e.target.closest('.nb26_chip')) return;
+    setTimeout(function () {
+      var top = ch.getBoundingClientRect().bottom + 8, gt = g.getBoundingClientRect().top;
+      if (gt < top - 4) window.scrollBy({ top: gt - top, behavior: 'smooth' });
+    }, 0);
+  });
+});
+} catch (e) { console.error(e); }
+
+try {
+document.addEventListener('DOMContentLoaded', function () {
+  var sub = document.querySelector('.subnav26'), links = sub && sub.querySelector('.subnav26_links');
+  if (!links) return;
+  var src = links.querySelectorAll('a');
+  var w = document.createElement('div');
+  w.className = 'subnav26_jump';
+  w.innerHTML = '<button type="button" class="subnav26_jump_btn" aria-expanded="false" aria-controls="subnav26-jump-menu"><span class="k">Jump to</span><span class="c">Sections</span>' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>' +
+    '<nav class="subnav26_jump_menu" id="subnav26-jump-menu" aria-label="Sections" hidden></nav>';
+  var btn = w.querySelector('button'), menu = w.querySelector('nav'), cur = w.querySelector('.c');
+  [].forEach.call(src, function (a) { var c = a.cloneNode(true); c.classList.remove('w--current'); menu.appendChild(c); });
+  links.parentNode.insertBefore(w, links.nextSibling);
+  function sync() {
+    var on = links.querySelector('a.w--current');
+    cur.textContent = on ? on.textContent : 'Sections';
+    [].forEach.call(menu.children, function (m, i) { m.classList.toggle('is-current', src[i] === on); });
+  }
+  sync();
+  new MutationObserver(sync).observe(links, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  function show(o) { btn.setAttribute('aria-expanded', String(o)); menu.hidden = !o; }
+  btn.addEventListener('click', function () { show(menu.hidden); });
+  menu.addEventListener('click', function () { show(false); });
+  document.addEventListener('click', function (e) { if (!w.contains(e.target)) show(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { show(false); btn.focus(); } });
+});
+} catch (e) { console.error(e); }
+
+try {
+document.addEventListener('DOMContentLoaded', function () {
+  var h = document.querySelector('.hero26.bleed26'), c = h && h.querySelector('.hero26_content');
+  if (!c) return;
+  function set() {
+    // where the photo card starts: just below the opened/capacity row plus --hero26-gap (long stadium names wrap)
+    var gap = parseFloat(getComputedStyle(h).getPropertyValue('--hero26-gap')) || 96;
+    h.style.setProperty('--hero26-top', Math.round(c.getBoundingClientRect().bottom - h.getBoundingClientRect().top + gap) + 'px');
+  }
+  set();
+  window.addEventListener('resize', set);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
+});
+} catch (e) { console.error(e); }
+
+/* ========== was: "ov26 page code" embed ========== */
 
 try {
 /* More (2026-12-10): wraps everything from Team Gear to the Blog in <div id="more"> and adds "More" to the end of the
@@ -351,6 +606,8 @@ document.addEventListener('DOMContentLoaded', function () {
   new MutationObserver(fix).observe(links, { subtree: true, attributes: true, attributeFilter: ['class'] });
 });
 } catch (e) { console.error(e); }
+
+/* ========== was: "Supporters" embed ========== */
 
 try {
 /* Supporters (2026-12-14): drops the empty last paragraph (a zero-width space) Webflow leaves in some of the rich

@@ -1,5 +1,138 @@
 /* In the Stands — stadium guide (/overview/*) styles. Served from jsDelivr pinned to a commit; see README.
-   Was the "ov26 page code" and "Supporters" HtmlEmbeds on the guide template. */
+   Loaded as the last line of the guide template's head custom code. Order matters (later rules win ties), and it
+   matches where each part used to be: template head code, then the "ov26 page code" and "Supporters" embeds,
+   then the template footer code. */
+
+/* ========== was: template head code ========== */
+
+@media (min-width:992px){
+/* Pinned nav: the main nav stays put underneath, and the hero scrolls up over it */
+.nav_wrapper{position:fixed;top:0;left:0;right:0;z-index:1;background-color:var(--sand,#faf7f2)}
+/* while a mega menu is open, the nav comes back on top so the menu isn't hidden behind the photo */
+.nav_wrapper:has(.w--open){z-index:600}
+.hero26.bleed26{background-color:var(--sand,#faf7f2)}
+.subnav26_scope{background-color:var(--sand,#faf7f2)}
+.footer_wrapper{position:relative;z-index:2;background-color:var(--sand,#faf7f2)}
+}
+
+/* Around the park (map + list). The old Bars and Lodging sections hide only once the script has built this one */
+.nb26-on #BARS-RESTAURANTS,.nb26-on #LODGING{display:none}
+.nb26{width:100%;margin:24px 0 80px;scroll-margin-top:80px;--eat:#d9480f;--hotel:#1c5d99;--ink:#181818;--line:#ebe8e4}
+.nb26_head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px;flex-wrap:wrap}
+.nb26_title{font-family:"Rook Supply Treadstone Rounded",sans-serif;font-size:64px;line-height:1;letter-spacing:4px;text-transform:uppercase;margin:0;color:var(--ink)}
+.nb26_chips{display:flex;gap:8px;flex-wrap:wrap}
+.nb26_chip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:100px;border:1px solid var(--line);background:transparent;font:700 14px greycliff-cf,sans-serif;color:var(--ink);cursor:pointer}
+.nb26_chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.nb26_chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.nb26_chip i.is-eat{background:var(--eat)}.nb26_chip i.is-hotel{background:var(--hotel)}
+.nb26_grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.nb26--nomap .nb26_grid{grid-template-columns:1fr}.nb26--nomap .nb26_mapwrap{display:none}
+.nb26_list{display:flex;flex-direction:column;gap:16px;min-width:0}
+.nb26_list .overview_overview{margin:0 0 8px}
+.nb26_status{font:500 14px greycliff-cf,sans-serif;color:#6b6b6b;display:flex;gap:10px;align-items:center}
+.nb26_status button{background:none;border:0;padding:0;font:700 14px greycliff-cf,sans-serif;text-decoration:underline;cursor:pointer;color:var(--ink)}
+.nb26_card{display:grid;grid-template-columns:132px 1fr;gap:20px;padding:16px;border:1px solid var(--line);border-radius:24px;transition:border-color .2s,box-shadow .2s;scroll-margin-top:90px}
+.nb26_card.is-active{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.nb26_thumb{display:block;width:132px;height:132px;border-radius:16px;background:#ddd center/cover no-repeat}
+.nb26_thumb.is-empty{display:flex;align-items:center;justify-content:center;background:#efe9df}
+.nb26_thumb.is-empty svg{width:36px;height:36px;opacity:.55}
+.nb26_card[data-type=eat] .nb26_thumb.is-empty{color:var(--eat)}.nb26_card[data-type=hotel] .nb26_thumb.is-empty{color:var(--hotel)}
+.nb26_body{display:flex;flex-direction:column;gap:6px;min-width:0;font-family:greycliff-cf,sans-serif}
+.nb26_type{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.nb26_type svg{width:16px;height:16px}
+.nb26_card[data-type=eat] .nb26_type{color:var(--eat)}.nb26_card[data-type=hotel] .nb26_type{color:var(--hotel)}
+.nb26_name{font-size:20px;font-weight:900;line-height:1.15;color:var(--ink);text-decoration:none}
+.nb26_name:hover{text-decoration:underline}
+.nb26_dist{font-size:14px;font-weight:500;color:#6b6b6b}
+.nb26_desc{font-size:15px;line-height:1.4;color:#333;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.nb26_links{display:flex;gap:16px;margin-top:4px;flex-wrap:wrap}
+.nb26_links a{font-size:14px;font-weight:700;color:var(--ink)}
+.nb26_mapwrap{position:sticky;top:73px;height:calc(100vh - 89px);border-radius:24px;overflow:hidden;background:#e9e5dc}
+/* .nb26 prefix: the map library's own stylesheet loads later and would otherwise reset this to position:relative (zero height) */
+.nb26 .nb26_map{position:absolute;inset:0}
+.nb26_redo{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:2;height:40px;padding:0 18px;border-radius:100px;border:0;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18);font:700 14px greycliff-cf,sans-serif;cursor:pointer;display:none;color:var(--ink)}
+.nb26_redo.show{display:block}
+.nb26_pin{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer;transition:transform .15s}
+.nb26_pin svg{width:18px;height:18px}
+.nb26_pin[data-type=eat]{background:var(--eat)}.nb26_pin[data-type=hotel]{background:var(--hotel)}
+.nb26_pin[data-type=stadium]{background:var(--ink);width:42px;height:42px}.nb26_pin[data-type=stadium] svg{width:22px;height:22px}
+.nb26_pin.is-active{transform:scale(1.35);box-shadow:0 0 0 4px rgba(24,24,24,.25),0 2px 8px rgba(0,0,0,.4);z-index:5}
+.nb26_pin.is-dim{opacity:.35}
+.nb26 .maplibregl-popup-content{font:700 13px greycliff-cf,sans-serif;padding:6px 10px;border-radius:10px}
+.nb26_after:not(:empty){margin-top:32px}
+/* Places of interest (third kind of place; the hidden CMS list it's read from stays hidden) */
+.nb26,.nb26_sheet{--see:#2f7d4a}
+#PLACES-OF-INTEREST{display:none}
+.nb26_chip i.is-see,.nb26_pin[data-type=see]{background:var(--see)}
+.nb26_card[data-type=see] .nb26_type,.nb26_card[data-type=see] .nb26_thumb.is-empty,.nb26_sheet_img[data-type=see],.nb26_sheet_body[data-type=see] .nb26_type{color:var(--see)}
+@media (max-width:991px){.nb26_grid{grid-template-columns:1fr}.nb26_mapwrap{order:-1;top:100px;height:42vh;z-index:3}.nb26_title{font-size:44px}}
+@media (max-width:767px){.nb26_mapwrap{top:97px}}
+@media (max-width:479px){.nb26_card{grid-template-columns:92px 1fr;gap:14px;padding:12px}.nb26_thumb{width:92px;height:92px;border-radius:12px}.nb26_name{font-size:17px}.nb26_title{font-size:36px;letter-spacing:2px}}
+/* Filter chips stay pinned under the subnav while the list scrolls; the map sticks just below them.
+   The head wrapper steps aside (display:contents) so the chips can stick for the whole section.
+   --nb26-sub / --nb26-chips are measured by the script at the end of this block.
+   On phones the chips stay on one row and swipe sideways, so they don't take two rows of screen. */
+.nb26 .nb26_head{display:contents}
+.nb26 .nb26_title{margin-bottom:12px}
+.nb26 .nb26_chips{position:sticky;top:var(--nb26-sub,96px);z-index:6;background:#FAF7F1;padding:12px 0;margin-bottom:12px;box-shadow:0 1px 0 #EBE8E4}
+.nb26 .nb26_mapwrap{top:calc(var(--nb26-sub,96px) + var(--nb26-chips,64px))}
+@media (min-width:992px){.nb26 .nb26_mapwrap{height:calc(100vh - var(--nb26-sub,96px) - var(--nb26-chips,64px) - 16px)}}
+@media (max-width:767px){.nb26 .nb26_chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.nb26 .nb26_chips::-webkit-scrollbar{display:none}.nb26 .nb26_chip{flex:none}}
+/* "Show all" under the closest few places (footer script) */
+.nb26_more{align-self:flex-start;height:44px;padding:0 20px;border-radius:100px;border:1px solid var(--ink);background:transparent;font:700 15px greycliff-cf,sans-serif;color:var(--ink);cursor:pointer}
+.nb26_more[hidden]{display:none}
+
+/* Place details: a panel over the map on desktop, full screen below 992px (moved to <body> there by the script).
+   z-index 10 so it sits above the map's active pin (z 5) */
+.nb26_sheet{--eat:#d9480f;--hotel:#1c5d99;--ink:#181818;--line:#ebe8e4;position:absolute;inset:0;z-index:10;background:#fff;color:var(--ink);font-family:greycliff-cf,sans-serif;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transform:translateY(16px);transition:opacity .22s,transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
+.nb26_sheet.is-open{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.nb26_sheet:focus{outline:none}
+.nb26_sheet_bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;padding:16px;margin-bottom:-72px;pointer-events:none}
+.nb26_sheet_bar button{pointer-events:auto}
+.nb26_sheet_nav{display:flex;gap:8px}
+.nb26_sheet_btn{width:40px;height:40px;border-radius:50%;border:0;padding:0;background:#fff;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.nb26_sheet_btn svg{width:18px;height:18px}
+.nb26_sheet_img{position:relative;height:42%;min-height:240px;max-height:380px;background:#ddd center/cover no-repeat}
+.nb26_sheet_img.is-empty{display:flex;align-items:center;justify-content:center;background:#efe9df;height:200px;min-height:0}
+.nb26_sheet_img.is-empty svg{width:56px;height:56px;opacity:.55}
+.nb26_sheet_img[data-type=eat]{color:var(--eat)}.nb26_sheet_img[data-type=hotel]{color:var(--hotel)}
+.nb26_sheet_credit{position:absolute;left:12px;bottom:10px;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:100px}
+.nb26_sheet_credit:empty{display:none}
+.nb26_sheet_body{display:flex;flex-direction:column;gap:10px;padding:24px 28px 32px}
+.nb26_sheet_body[data-type=eat] .nb26_type{color:var(--eat)}.nb26_sheet_body[data-type=hotel] .nb26_type{color:var(--hotel)}
+.nb26_sheet_title{font-family:greycliff-cf,sans-serif;font-size:32px;font-weight:900;line-height:1.1;letter-spacing:0;text-transform:none;margin:0;color:var(--ink)}
+.nb26_sheet_addr{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:15px;color:#333}
+.nb26_sheet_addr[hidden]{display:none}
+.nb26_sheet_addr svg{width:18px;height:18px;flex:none}
+.nb26_sheet_addr a{font-weight:700;color:var(--ink)}
+.nb26_sheet_desc{font-size:16px;line-height:1.55;color:#333;margin:6px 0 4px}
+.nb26_sheet_ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.nb26_sheet_cta{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:100px;border:1px solid var(--ink);font-size:15px;font-weight:700;color:var(--ink);text-decoration:none}
+.nb26_sheet_cta.is-primary{background:var(--ink);color:#fff}
+.nb26_sheet_foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:#6b6b6b}
+.nb26_sheet_foot:not(:has(*:not(:empty))){display:none}
+.nb26_sheet_full{font-weight:700;color:var(--ink)}
+.nb26--detail .nb26_redo{visibility:hidden}
+html.nb26-lock,html.nb26-lock body{overflow:hidden}
+@media (max-width:991px){.nb26_sheet{position:fixed;z-index:2000;transform:translateY(32px)}.nb26_sheet_bar{padding-top:max(16px,env(safe-area-inset-top))}.nb26_sheet_img{height:46vh;max-height:none}}
+@media (max-width:479px){.nb26_sheet_body{padding:20px 20px 48px}.nb26_sheet_title{font-size:26px}}
+
+/* Subnav on phones (under 768px): the section links don't fit on one line, so they become a "Jump to" dropdown.
+   The menu holds copies of the subnav links, so the scroll-offset script above handles them too.
+   The button shows the section you're in (Webflow marks the current link with w--current as you scroll). */
+.subnav26_jump{display:none;order:3}
+.subnav26_jump_btn{display:flex;align-items:center;gap:8px;width:100%;min-height:32px;background:none;border:0;padding:0;color:#fff;font:700 14px greycliff-cf,sans-serif;cursor:pointer;text-align:left}
+.subnav26_jump_btn .k{opacity:.6;font-weight:500}
+.subnav26_jump_btn svg{width:16px;height:16px;margin-left:auto;transition:transform .2s}
+.subnav26_jump_btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.subnav26_jump_menu{position:absolute;left:0;right:0;top:100%;z-index:50;display:flex;flex-direction:column;padding:4px 16px 16px;background:#121212;box-shadow:0 12px 24px rgba(0,0,0,.25)}
+.subnav26_jump_menu[hidden]{display:none}
+.subnav26_jump_menu a{display:block;padding:12px 0;border-top:1px solid rgba(255,255,255,.12);opacity:.75}
+.subnav26_jump_menu a:first-child{border-top:0}
+.subnav26_jump_menu a.is-current{opacity:1}
+@media (max-width:767px){.subnav26 .subnav26_links{display:none}.subnav26_jump{display:block;flex:1 1 100%}}
+
+/* ========== was: "ov26 page code" embed ========== */
 
 /* ov26 page layout (2026-12). Most of the look now lives in Webflow classes (Style panel): section titles (ov26_h2),
    subsection titles (ov26_h4), hero, subnav, intro, Essentials, Entry policy, flyover. What stays here: things the footer
@@ -311,6 +444,8 @@ html.gear26-fading #more > #the_gear{background:transparent;box-shadow:none}
 }
 @media (max-width:767px){.sf26_title{font-size:32px}}
 
+/* ========== was: "Supporters" embed ========== */
+
 /* Supporters (2026-12-14): restyled to match the other At the Game subsections (Entry Policy, Seating). One centred
    column (910px), a thin line above, the title in the same 32px heading, then rows: small uppercase label on the left,
    the text beside it, thin lines between. Order: Supporters sections, Visitors sections, the general notes, Tailgate,
@@ -367,3 +502,69 @@ html.atg26-dark #supporters .div-block-112,html.atg26-dark #supporters .subsecti
 #supporters > .subsections_wrapper.static:has(.div-block-113) > .supporters_section_description{padding:20px 0}
 #supporters .supporters_grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 }
+
+/* ========== was: template footer code ========== */
+
+/* Other Ballparks carousel (2026-12): photo cards in one row that runs the full width of the window, snap scrolling,
+   prev/next arrows beside the heading (hidden on phones, where you swipe). These rules come after the head's "ov26"
+   Other Ballparks rules and override them. The script below sets --ob26-l / --ob26-r to the page column's edges,
+   so the first card lines up with the heading while the row bleeds out to both sides.
+   width:auto matters: Webflow gives the list a fixed width on phones, which would stop it short of the right edge. */
+#OTHER_BALLPARK .section_heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.ob26_nav{display:flex;gap:8px}
+.ob26_btn{width:44px;height:44px;border-radius:50%;border:1px solid #181818;background:transparent;color:#181818;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:opacity .2s,background-color .2s,color .2s}
+.ob26_btn:hover:not(:disabled){background:#181818;color:#fff}
+.ob26_btn:disabled{opacity:.25;cursor:default}
+.ob26_btn svg{width:18px;height:18px}
+#OTHER_BALLPARK .collection-list-wrapper-10{overflow:visible}
+#OTHER_BALLPARK .collection-list-5{display:flex;gap:16px;width:auto;max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:0 var(--ob26-r,0px) 0 var(--ob26-l,0px);margin:0 calc(-1 * var(--ob26-r,0px)) 0 calc(-1 * var(--ob26-l,0px));scroll-padding-left:var(--ob26-l,0px)}
+#OTHER_BALLPARK .collection-list-5::-webkit-scrollbar{display:none}
+#OTHER_BALLPARK .collection-item-8{flex:0 0 calc((100% - 48px) / 4.15);scroll-snap-align:start;min-width:0}
+#OTHER_BALLPARK .div-block-64{display:flex;flex-direction:column-reverse;justify-content:flex-end;height:100%;margin:0;padding:0;border:1px solid #EBE8E4;border-radius:24px;overflow:hidden;background:transparent;text-decoration:none;color:#181818}
+#OTHER_BALLPARK .thumbnail_nearby{position:relative;display:block;width:100%;height:auto;aspect-ratio:4/3;margin:0;background-size:cover;background-position:center;border-radius:0;float:none}
+#OTHER_BALLPARK .thumbnail_nearby .image_source{position:absolute;left:10px;bottom:8px;top:auto;right:auto;width:auto;height:auto;margin:0;max-width:calc(100% - 20px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:10px;line-height:1.4;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:100px}
+#OTHER_BALLPARK .thumbnail_nearby .image_source.w-dyn-bind-empty{display:none}
+#OTHER_BALLPARK .text_wrapper_nearby{padding:16px 20px 20px;margin:0;width:auto}
+#OTHER_BALLPARK .listing_title.other{font-size:22px;line-height:1.15;text-decoration:none}
+#OTHER_BALLPARK .div-block-64:hover .listing_title.other{text-decoration:underline}
+@media (max-width:991px){#OTHER_BALLPARK .collection-item-8{flex-basis:calc((100% - 16px) / 2.2)}}
+@media (max-width:767px){#OTHER_BALLPARK .collection-item-8{flex-basis:78%}.ob26_nav{display:none}}
+
+/* Repeated copy (2026-12): Getting There's airport name + miles/minutes rows repeat the Essentials card, so only the
+   heading and the route note show. Tailgating's unclassed price line repeats Parking; its notes stay. */
+#GETTING_THERE .primary_airport_wrapper > .div-block-138,#GETTING_THERE .primary_airport_wrapper > .div-block-137{display:none}
+#GETTING_THERE .getting_there_title_item.vert:has(> .w-richtext) > div:not([class]){display:none}
+
+/* Photo credits (2026-12): each credit reads "Source", bottom-right on the photo, white text with a difference blend
+   (so it reads on light and dark photos) and no background. Hovering (or tapping, or tabbing to) it shows the full
+   credit above it on black; the tooltip opens leftward. The script below swaps the CMS caption text for the button.
+   The blend only sees the photo if nothing between the label and the slide makes its own layer, hence z-index:auto and
+   opacity:1 on .image_source (Webflow gives the hero credit z-index 480 and opacity .8). The blend is on the label only,
+   so the black tooltip isn't blended. */
+.image_source.src26{overflow:visible!important;white-space:nowrap;z-index:auto!important;opacity:1!important}
+.src26_btn{all:unset;position:relative;display:inline-block;cursor:help;font:inherit;font-size:11px;line-height:1.4;letter-spacing:.02em;color:#fff;pointer-events:auto}
+.src26_lbl{mix-blend-mode:difference;color:#fff;text-decoration:underline dotted;text-underline-offset:2px}
+.src26_btn:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:2px}
+.src26_tip{position:absolute;bottom:calc(100% + 8px);right:0;z-index:20;width:max-content;max-width:260px;white-space:normal;text-align:left;background:#000;color:#fff;font-size:12px;line-height:1.35;letter-spacing:0;text-decoration:none;padding:7px 10px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
+.src26_tip::after{content:"";position:absolute;top:100%;right:14px;border:5px solid transparent;border-top-color:#000}
+.src26_btn:hover .src26_tip,.src26_btn:focus-visible .src26_tip,.src26_btn.is-open .src26_tip{opacity:1;visibility:visible;transform:none}
+#OTHER_BALLPARK .thumbnail_nearby .image_source.src26{left:auto;right:12px;bottom:10px;background:transparent;padding:0;max-width:none;overflow:visible;font-size:11px}
+
+/* Places (2026-12-09): heading "Places"; on desktop the sticky chips cover the list column only and the map rises
+   beside them; the active card is white; the active pin shows the place's photo (same size as the list thumbnail);
+   the ballpark is a pointed map pin. */
+.nb26_card.is-active{background:#fff}
+@media (min-width:992px){
+.nb26 .nb26_chips{width:calc(50% - 16px);box-sizing:border-box}
+.nb26 .nb26_mapwrap{top:calc(var(--nb26-sub,96px) + 16px);height:calc(100vh - var(--nb26-sub,96px) - 32px);margin-top:calc(-1 * var(--nb26-chips,64px) - 12px)}
+}
+/* active pin with a photo: one white card, photo on top and the place's name underneath, sitting above the spot
+   with a small pointer (the script lifts the marker by half the card's height plus the pointer) */
+.nb26 .nb26_pin.has-img{width:160px;height:auto;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;border-radius:14px;border:3px solid #fff;background:#fff;box-shadow:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35));transition:none}
+.nb26 .nb26_pin.has-img::after{content:"";position:absolute;left:50%;top:calc(100% + 3px);margin-left:-9px;border-style:solid;border-width:9px 9px 0;border-color:#fff transparent transparent}
+.nb26_pinimg{display:block;width:100%;height:110px;border-radius:11px 11px 0 0;background-size:cover;background-position:center}
+.nb26_pincap{display:block;padding:7px 8px 5px;color:#181818;font-size:13px;line-height:1.25;font-weight:600;text-align:left;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.nb26_pin.is-active{z-index:5}
+@media (max-width:479px){.nb26 .nb26_pin.has-img{width:124px}.nb26_pinimg{height:80px}.nb26_pincap{font-size:12px}}
+.nb26 .nb26_stadiumpin{width:44px;height:58px;border:0;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:4}
+.nb26 .nb26_stadiumpin svg{width:44px;height:58px;display:block}

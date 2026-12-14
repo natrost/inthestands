@@ -30,15 +30,19 @@ Add `#map` to the URL to open straight to the map.
 
 ## guide/
 
-Stadium guide pages (`/overview/*`, the Overviews CMS template).
+Stadium guide pages (`/overview/*`, the Overviews CMS template). All of the template's own code is here; Webflow only
+loads it (plus Swiper from its CDN).
 
-- `guide.css` — page styles. Loaded from the template's **head** custom code (last line), so it applies before the page paints.
-- `guide.js` — page scripts. Loaded from the "ov26 page code" HtmlEmbed on the template with a plain `<script src>` (no `defer`):
-  the "More" group has to be built while the page is read, before Webflow's own script runs.
+- `guide.css` — all the page styles. Last line of the template's **head** custom code, so it applies before the page paints.
+- `guide.js` — scripts that run while the page is read. A plain `<script src>` (no `defer`) in the "ov26 page code"
+  HtmlEmbed: the "More" group has to be built before Webflow's own script runs.
+- `guide-end.js` — scripts that run at the very end of the page (Places map + list, features carousel, Other Ballparks,
+  photo credits). In the template's **footer** custom code, right after the Swiper script it needs.
 
-Template head custom code (last line):
+Template head custom code:
 
 ```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css"/>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/natrost/inthestands@COMMIT/guide/guide.css">
 ```
 
@@ -48,7 +52,14 @@ Template head custom code (last line):
 <script src="https://cdn.jsdelivr.net/gh/natrost/inthestands@COMMIT/guide/guide.js"></script>
 ```
 
-The template's other head and footer custom code (Places map, subnav, Other Ballparks, photo credits) is still in Webflow.
+Template footer custom code:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/natrost/inthestands@COMMIT/guide/guide-end.js"></script>
+```
+
+A few small style blocks still sit in other Webflow embeds on the template (nav, hero ticker, Essentials cards, upcoming games).
 
 ## home/
 
@@ -61,7 +72,8 @@ Homepage (`/`).
 
 ### Releasing a change
 
-Commit and push, then put the new commit hash (`git rev-parse HEAD`) in the Webflow custom code URLs, then publish to the
+Commit and push, then put the new commit hash (`git rev-parse HEAD`) in every Webflow URL for that folder (for guide/: head,
+embed and footer), then publish to the
 webflow.io staging site first and check it there before publishing to inthestands.co.
 Pin by commit hash: jsDelivr caches each hash forever, and it can take a long time to notice new tags.
 
