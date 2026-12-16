@@ -549,3 +549,22 @@ try {
   });
 })();
 } catch (e) { console.error(e); }
+
+/* Subnav: the team + stadium name links back to the top of the page.
+   Webflow can't turn the existing div into a link, so swap it for an <a> with the same class. */
+try {
+(function () {
+  var d = document.querySelector('div.subnav26_team');
+  if (!d) return;
+  var a = document.createElement('a');
+  a.href = '#Top';
+  a.className = d.className;
+  a.title = 'Back to top';
+  while (d.firstChild) a.appendChild(d.firstChild);
+  d.parentNode.replaceChild(a, d);
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+} catch (e) { console.error(e); }

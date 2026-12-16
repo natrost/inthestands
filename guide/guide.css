@@ -570,3 +570,8 @@ html.atg26-dark #supporters .div-block-112,html.atg26-dark #supporters .subsecti
 @media (max-width:479px){.nb26 .nb26_pin.has-img{width:124px}.nb26_pinimg{height:80px}.nb26_pincap{font-size:12px}}
 .nb26 .nb26_stadiumpin{width:44px;height:58px;border:0;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));z-index:4}
 .nb26 .nb26_stadiumpin svg{width:44px;height:58px;display:block}
+
+/* Subnav team + stadium name is a "Back to top" link (guide-end.js turns the div into an <a>).
+   Don't set color here: it would override .subnav26_team's own text color. */
+a.subnav26_team{text-decoration:none;cursor:pointer}
+a.subnav26_team:hover .subnav26_name{text-decoration:underline;text-underline-offset:3px}
