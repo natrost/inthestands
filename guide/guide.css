@@ -64,9 +64,9 @@
 #PLACES-OF-INTEREST{display:none}
 .nb26_chip i.is-see,.nb26_pin[data-type=see]{background:var(--see)}
 .nb26_card[data-type=see] .nb26_type,.nb26_card[data-type=see] .nb26_thumb.is-empty,.nb26_sheet_img[data-type=see],.nb26_sheet_body[data-type=see] .nb26_type{color:var(--see)}
-@media (max-width:991px){.nb26_grid{grid-template-columns:1fr}.nb26_mapwrap{order:-1;top:100px;height:42vh;z-index:3}.nb26_title{font-size:44px}}
+@media (max-width:991px){.nb26_grid{grid-template-columns:1fr}.nb26_mapwrap{order:-1;top:100px;height:42vh;z-index:3}}
 @media (max-width:767px){.nb26_mapwrap{top:97px}}
-@media (max-width:479px){.nb26_card{grid-template-columns:92px 1fr;gap:14px;padding:12px}.nb26_thumb{width:92px;height:92px;border-radius:12px}.nb26_name{font-size:17px}.nb26_title{font-size:36px;letter-spacing:2px}}
+@media (max-width:479px){.nb26_card{grid-template-columns:92px 1fr;gap:14px;padding:12px}.nb26_thumb{width:92px;height:92px;border-radius:12px}.nb26_name{font-size:17px}}
 /* Filter chips stay pinned under the subnav while the list scrolls; the map sticks just below them.
    The head wrapper steps aside (display:contents) so the chips can stick for the whole section.
    --nb26-sub / --nb26-chips are measured by the script at the end of this block.
@@ -153,8 +153,8 @@ html.nb26-lock,html.nb26-lock body{overflow:hidden}
 #essentials .ess26_icon{flex:none}
 #essentials .ess26_label{margin:0;font:700 16px/1.25 greycliff-cf,sans-serif;text-transform:none}
 #essentials .ess26_text{display:flex;flex-direction:column;gap:6px;margin:0}
-#essentials .ess26_answer{margin:0;font:700 18px/1.3 greycliff-cf,sans-serif}
-#essentials .ess26_note{margin:0;font:500 16px/1.45 greycliff-cf,sans-serif}
+#essentials .ess26_answer{margin:0}
+#essentials .ess26_note{margin:0}
 #essentials .ess26_toggle{grid-column:3;grid-row:1;width:44px;height:44px;padding:0;background:transparent;color:inherit;border:1px solid currentColor;border-radius:50%;cursor:pointer;font:400 24px/1 sans-serif}
 #essentials .ess26_toggle:before{content:"+"}
 #essentials .ess26_toggle[aria-expanded=true]:before{content:"−"}
@@ -168,7 +168,7 @@ html.nb26-lock,html.nb26-lock body{overflow:hidden}
 #essentials .ess26_icon{width:32px;height:32px;padding:6px}
 #essentials .ess26_text,#essentials .ess26_detail{grid-column:1/-1;margin:0}
 #essentials .ess26_toggle{grid-column:2}
-#essentials .ess26_answer{font-size:17px}
+
 }
 /* subnav (Figma 76:1792): dark pill, white uppercase links; the ticket button takes the team colour (script below) */
 /* 2026-12-10: the subnav grows with the scroll photo: while the photo is still the inset card it's the rounded pill
