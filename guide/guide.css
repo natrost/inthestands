@@ -10,7 +10,6 @@
 .nav_wrapper{position:fixed;top:0;left:0;right:0;z-index:1;background-color:var(--sand,#faf7f2)}
 /* while a mega menu is open, the nav comes back on top so the menu isn't hidden behind the photo */
 .nav_wrapper:has(.w--open){z-index:600}
-.hero26.bleed26{background-color:var(--sand,#faf7f2)}
 .subnav26_scope{background-color:var(--sand,#faf7f2)}
 .footer_wrapper{position:relative;z-index:2;background-color:var(--sand,#faf7f2)}
 }
@@ -321,19 +320,34 @@ html.nb26-lock,html.nb26-lock body{overflow:hidden}
 .main_content_wrapper.full26 > * + *{margin-top:120px !important}
 .main_content_wrapper.full26 > #GETTING_THERE{margin-top:0 !important}
 @media (max-width:767px){.main_content_wrapper.full26 > * + *{margin-top:80px !important}}
-/* gap between the opened/capacity row and the photo card (the head script turns it into --hero26-top) */
-.hero26.bleed26{--hero26-gap:117px}
-@media (max-width:991px){.hero26.bleed26{--hero26-gap:56px}}
-@media (max-width:767px){.hero26.bleed26{--hero26-gap:36px}.subnav26_jump_menu{background:var(--dark_gray,#181818);border-radius:0 0 24px 24px;box-shadow:0 12px 24px rgba(0,0,0,.25)}.subnav26_jump_menu a{color:#fff;border-top-color:rgba(255,255,255,.12)}}
-
-/* Scroll photo (Figma 76:3): the hero card's photo grows to fill the window as you scroll, the intro and Essentials
-   scroll over it in white, then it fades to sand as Getting There comes in. The script below builds .bg26 inside the
-   hero and adds html.bg26-on; without it the intro and Essentials sit on the dark "Photo zone" box (bg26_zone class). */
-.bg26{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;pointer-events:none;clip-path:inset(100% 0 0 0);will-change:clip-path;contain:strict}
-.bg26 img{position:absolute;top:0;left:0;width:100%;height:100%;max-width:none;object-fit:cover}
-.bg26_dim{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.8)}
+/* Full-bleed hero (Figma 783:1003). Native Hero classes own layout, colors, spacing and breakpoints.
+   The page-scoped header uses the same fixed photo, without altering the shared header component. */
+@media (min-width:992px){
+  body:has(> .hero26.bleed26) > .nav_wrapper{background-color:#172c3c}
+  html.bg26-on body:has(> .hero26.bleed26) > .nav_wrapper{background-color:transparent}
+  body:has(> .hero26.bleed26) > .nav_wrapper:after{content:"";position:absolute;bottom:0;left:32px;right:32px;border-bottom:1px solid rgba(255,255,255,.85);pointer-events:none}
+  .nav26_bar .nav26_logo_img,.nav26_bar .nav26_emoji,.nav26_bar .icon_external,.nav26_bar .nav26_search_button{filter:brightness(0) invert(1)}
+  .nav26_bar .nav26_league_text,.nav26_bar .nav26_count,.nav26_bar .nav26_extra,.nav26_bar .nav26_search_input{color:#fff}
+  .nav26_bar .nav26_search_input::placeholder{color:#fff;opacity:1}
+  .nav26_bar .nav26_search{border-color:rgba(255,255,255,.7)}
+}
+/* Color 1 stays bound to the actual eyebrow divider. Color 2 is the existing stats dot.
+   Use the already-bound Color 1 as the first dot in the visual pair; no hard-coded team colors. */
+.hero26_details>.hero26_dot{position:relative;justify-self:center;margin-left:32px}
+.hero26_details>.hero26_dot:before{content:"";position:absolute;left:-32px;top:0;width:100%;height:100%;border-radius:50%;background:var(--hero26-primary,transparent)}
+@media (max-width:767px){
+  .hero26_details>.hero26_dot{width:10px;height:10px;margin-left:16px}
+  .hero26_details>.hero26_dot:before{left:-16px}
+  .subnav26_jump_menu{background:var(--dark_gray,#181818);border-radius:0 0 24px 24px;box-shadow:0 12px 24px rgba(0,0,0,.25)}
+  .subnav26_jump_menu a{color:#fff;border-top-color:rgba(255,255,255,.12)}
+}
+/* The fixed image is now full-bleed from the outset; gently sharpen as the hero leaves the viewport.
+   Keep the existing sand, team-color, and white fades farther down the guide. */
+.bg26{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;pointer-events:none;contain:strict;background:#172c3c}
+.bg26 img{position:absolute;top:0;left:0;width:100%;height:100%;max-width:none;object-fit:cover;filter:blur(var(--bg26-blur,22px));transform:scale(var(--bg26-scale,1.07))}
+.bg26_dim{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,var(--bg26-dim,.46))}
 .bg26_sand{position:absolute;top:0;left:0;right:0;bottom:0;background:var(--sand,#faf7f2);opacity:0}
-html.bg26-on .hero26.bleed26{position:relative;z-index:2;background-color:var(--sand,#faf7f2)}
+html.bg26-on .hero26.bleed26{position:relative;z-index:2;background-color:transparent}
 html.bg26-on .hero26_card .hero26_bg,html.bg26-on .hero26_card .hero26_overlay{visibility:hidden}
 html.bg26-on .subnav26_scope{position:relative;z-index:2;background:transparent}
 html.bg26-on .bg26_zone{background-color:transparent}
