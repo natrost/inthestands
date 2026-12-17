@@ -609,3 +609,123 @@ try {
   });
 })();
 } catch (e) { console.error(e); }
+
+try {
+/* Family cards (2026-12-17): turns the Family rows into cards. Each rich-text paragraph becomes a card; a bold lead
+   ("Nursing:") becomes its title and picks its icon. "Tip:"-style leads become a sand callout. Ticketing's
+   "Kids free:" moves up to a pill above the rows. Webflow content is moved, not copied, so links keep working.
+   Nothing changes if the section isn't there. Styles: "Family cards". */
+(function () {
+  var sec = document.getElementById('FAMILY');
+  if (!sec || sec.classList.contains('fam26')) return;
+  var stack = sec.querySelector('.ov26_row_stack') || sec.querySelector('.main_content');
+  if (!stack) return;
+  var P = {
+    star: '<path d="m8 1.75 1.9 3.85 4.25.6-3.08 3 .73 4.23L8 11.43l-3.8 2 .73-4.23-3.08-3 4.25-.6Z"/>',
+    bottle: '<path d="M6.25 1.75h3.5M6.75 1.75v1.5L5.5 5v8a1.25 1.25 0 0 0 1.25 1.25h2.5A1.25 1.25 0 0 0 10.5 13V5L9.25 3.25v-1.5M5.5 7.5h2M5.5 10h2"/>',
+    baby: '<circle cx="8" cy="5" r="3.25"/><path d="M6.75 4.75h.01M9.25 4.75h.01M7 6.25c.6.4 1.4.4 2 0M3.5 14.25c.4-2.6 2.2-4 4.5-4s4.1 1.4 4.5 4"/>',
+    stroller: '<path d="M2.25 3.25h1.5l2 6.75h6.5l1.25-4.5H5"/><path d="M8.5 5.5V2.25a4.5 4.5 0 0 1 4.5 3.25"/><circle cx="6" cy="12.75" r="1.25"/><circle cx="11.5" cy="12.75" r="1.25"/>',
+    ear: '<path d="M2.75 9.5V8a5.25 5.25 0 0 1 10.5 0v1.5"/><rect x="1.75" y="9" width="3" height="4.5" rx="1"/><rect x="11.25" y="9" width="3" height="4.5" rx="1"/>',
+    aid: '<rect x="1.75" y="3.75" width="12.5" height="9.5" rx="1.5"/><path d="M5.75 3.75V2.5h4.5v1.25M8 6.25v4.5M5.75 8.5h4.5"/>',
+    bag: '<path d="M3 5.25h10l-.75 9h-8.5ZM5.75 5.25V4a2.25 2.25 0 0 1 4.5 0v1.25"/>',
+    car: '<path d="M2.25 9.25 3.5 5.5a1.5 1.5 0 0 1 1.4-1h6.2a1.5 1.5 0 0 1 1.4 1l1.25 3.75v3.25a.75.75 0 0 1-.75.75h-1a.75.75 0 0 1-.75-.75v-.75h-6.5v.75a.75.75 0 0 1-.75.75H3a.75.75 0 0 1-.75-.75ZM2.25 9.25h11.5"/>',
+    card: '<rect x="1.75" y="3.5" width="12.5" height="9" rx="1.5"/><path d="M1.75 6.5h12.5M4.25 10h2.5"/>',
+    train: '<rect x="3.5" y="1.75" width="9" height="9.5" rx="2"/><path d="M3.5 7h9M5.5 11.25 4 14.25M10.5 11.25l1.5 3"/>',
+    sun: '<circle cx="8" cy="8" r="2.75"/><path d="M8 1.25v1.5M8 13.25v1.5M1.25 8h1.5M13.25 8h1.5M3.2 3.2l1.05 1.05M11.75 11.75l1.05 1.05M3.2 12.8l1.05-1.05M11.75 4.25l1.05-1.05"/>',
+    food: '<path d="M3.5 1.75v3a1.5 1.5 0 0 0 3 0v-3M5 1.75v12.5M11.75 14.25V1.75c-1.6.8-2.5 2.6-2.5 5.25 0 1.9.9 2.75 2.5 2.75"/>',
+    ticket: '<path d="M1.75 6.5V5h12.5v1.5a1.75 1.75 0 0 0 0 3.5v1.5H1.75V10a1.75 1.75 0 0 0 0-3.5Z"/><path d="M10 5v1.25M10 8.25v1M10 11.25v.25"/>',
+    tag: '<path d="M1.75 8.25v-5.5a1 1 0 0 1 1-1h5.5l6 6-6.5 6.5Z"/><circle cx="5" cy="5" r=".75"/>',
+    seat: '<path d="M4.5 8.5V3.25a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5V8.5"/><path d="M2.75 8.5h10.5v2.25H2.75zM4 10.75v3.5M12 10.75v3.5"/>',
+    id: '<rect x="1.75" y="3.5" width="12.5" height="9" rx="1.5"/><circle cx="5.75" cy="7.25" r="1.25"/><path d="M3.75 10.5c.4-1 1.1-1.5 2-1.5s1.6.5 2 1.5M9.5 6.75h2.75M9.5 9h2"/>',
+    bulb: '<path d="M6 11.5h4M6.5 14h3M8 1.75a4.25 4.25 0 0 0-2.5 7.7c.4.3.5.7.5 1.05v1h4v-1c0-.35.1-.75.5-1.05A4.25 4.25 0 0 0 8 1.75Z"/>',
+    info: '<circle cx="8" cy="8" r="6.25"/><path d="M8 7.25v3.75M8 5h.01"/>'
+  };
+  var RULES = [
+    [/nurs|lactat|feed/, 'bottle'], [/chang|diaper/, 'baby'], [/stroll|wagon/, 'stroller'], [/sensory|quiet|noise/, 'ear'],
+    [/first aid|medical/, 'aid'], [/bag/, 'bag'], [/park/, 'car'], [/pay|cash/, 'card'], [/transit|getting there|train/, 'train'],
+    [/sun|cool|heat|shade/, 'sun'], [/food|snack|eat/, 'food'], [/kids free|ticket|box office/, 'ticket'],
+    [/deal|value|price|discount/, 'tag'], [/seat|booster/, 'seat'], [/child id|wristband|\bid\b/, 'id']
+  ];
+  var TIP = /^(tip|pro tip|important|note|seating tip|heads up|bag policy warning)$/i;
+  function svg(name) {
+    return '<svg class="ov26_lic fam26_ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      P[name].replace(/<(path|circle|rect)/g, '<$1 vector-effect="non-scaling-stroke"') + '</svg>';
+  }
+  function pick(title, fallback) {
+    var t = (title || '').toLowerCase();
+    for (var i = 0; i < RULES.length; i++) if (RULES[i][0].test(t)) return RULES[i][1];
+    return fallback;
+  }
+  function shown(el) { return !!(el && el.getClientRects().length); }
+  // Split a paragraph into { title, node }: a leading <strong> ending in ":" is the title, the rest stays in the node.
+  function split(p) {
+    var first = p.firstChild;
+    while (first && first.nodeType === 3 && !first.textContent.trim()) first = first.nextSibling;
+    if (!first || first.nodeType !== 1 || !/^(STRONG|B)$/.test(first.tagName)) return { title: null, node: p };
+    var t = first.textContent.trim();
+    if (!/:$/.test(t)) return { title: null, node: p };
+    p.removeChild(first);
+    var n = p.firstChild;
+    while (n && n.nodeType === 3) { n.textContent = n.textContent.replace(/^[\s:]+/, ''); if (n.textContent) break; var x = n; n = n.nextSibling; p.removeChild(x); }
+    return { title: t.replace(/:$/, '').trim(), node: p };
+  }
+  function cardEl(item, fallbackIcon) {
+    var c = document.createElement('div'); c.className = item.title ? 'fam26_card' : 'fam26_card fam26_plain';
+    var html = item.title ? svg(pick(item.title, fallbackIcon)) : '';
+    if (item.title) html += '<h4 class="fam26_title">' + item.title.replace(/[<&]/g, function (ch) { return ch === '<' ? '&lt;' : '&amp;'; }) + '</h4>';
+    c.innerHTML = html;
+    var body = document.createElement('div'); body.className = 'fam26_body';
+    body.appendChild(item.node); c.appendChild(body);
+    return c;
+  }
+  function tipEl(item) {
+    var c = document.createElement('div'); c.className = 'fam26_tip';
+    c.innerHTML = svg('bulb');
+    var body = document.createElement('div'); body.className = 'fam26_body';
+    var lead = document.createElement('strong'); lead.textContent = item.title + ' ';
+    item.node.insertBefore(lead, item.node.firstChild);
+    body.appendChild(item.node); c.appendChild(body);
+    return c;
+  }
+  var pill = null;
+  var rows = [].slice.call(stack.querySelectorAll('.getting_there_content_wrapper'));
+  rows.forEach(function (row) {
+    if (!shown(row)) return;
+    var labelEl = row.querySelector('.subsections_wrapper');
+    var label = ((labelEl && labelEl.textContent) || '').toLowerCase();
+    var items = [];
+    [].forEach.call(row.querySelectorAll('.w-richtext'), function (rt) {
+      if (!shown(rt)) return;
+      [].slice.call(rt.children).forEach(function (el) {
+        if (!(el.textContent || '').replace(/[\s‍]/g, '')) return;
+        items.push(el.tagName === 'P' ? split(el) : { title: null, node: el });
+      });
+    });
+    if (!items.length) return;
+    var fallback = /attraction|activit/.test(label) ? 'star' : /food/.test(label) ? 'food' : /ticket/.test(label) ? 'ticket' : 'info';
+    var grid = document.createElement('div'); grid.className = 'fam26_grid';
+    var tips = [];
+    items.forEach(function (it) {
+      if (!pill && it.title && /^kids( are)? free$/i.test(it.title)) {
+        pill = document.createElement('div'); pill.className = 'fam26_pill';
+        pill.innerHTML = svg('ticket') + '<span class="fam26_pill_txt"><strong>Kids free</strong> </span>';
+        var span = pill.querySelector('.fam26_pill_txt');
+        while (it.node.firstChild) span.appendChild(it.node.firstChild);
+        return;
+      }
+      if (it.title && TIP.test(it.title)) { tips.push(tipEl(it)); return; }
+      grid.appendChild(cardEl(it, fallback));
+    });
+    var n = grid.children.length;
+    grid.setAttribute('data-count', n);
+    if (!n && !tips.length) { row.classList.add('fam26_empty'); return; }
+    [].forEach.call(row.children, function (ch) { if (ch !== labelEl) ch.classList.add('fam26_src'); });
+    if (n) row.appendChild(grid);
+    tips.forEach(function (t) { row.appendChild(t); });
+    row.classList.add('fam26_row');
+  });
+  if (!stack.querySelector('.fam26_row') && !pill) return;
+  if (pill) stack.insertBefore(pill, stack.firstChild);
+  sec.classList.add('fam26');
+})();
+} catch (e) { console.error(e); }

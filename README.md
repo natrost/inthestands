@@ -96,6 +96,14 @@ A few small style blocks still sit in other Webflow embeds on the template (nav,
 - Desktop QA on Cubs at 1363px: 32px nav inset/radius initially, partial inset during scroll, 0px inset/radius/top when sticky, blur 22px at hero and Essentials; confirmed title and opened/capacity row align with the 32px inset nav. Phone/tablet visual QA pending.
 - Rollback this iteration: restore both CSS and JS to the initial full-bleed pin above; restore native left/right padding on `hero26_content` to 5.2% and `hero26_details` to 8%. Preserve the footer and other page code.
 
+### Family cards — staging, 2026-12-17
+
+- Staging pins: `guide.css` and `guide-end.js` both at the commit that added this entry; unchanged `guide.js` `1d4c2d0070492ce59c655bc2b144ffb14076b220`. No production publish or merge.
+- Family rows become cards, built by the "Family cards" script at the end of `guide-end.js`; styles under "Family cards" at the end of `guide.css`. Each rich-text paragraph is a card. A bold lead ending in ":" ("Nursing:") becomes the title and picks a line icon; paragraphs without one are plain cards with no icon. "Tip:", "Important:", "Note:" and similar leads become a sand callout. Ticketing's "Kids free:" moves to a pill at the top of the section; a row left empty is hidden. CMS content is moved into the cards, not copied, so links keep working. No CMS or Designer changes.
+- Cards are a 7% wash of the text colour, so they read on light and dark team colours. `html.atg26-dark #FAMILY *{color:#fff}` would turn the sand callout white, so its colour rule carries extra specificity; keep that if either rule changes.
+- QA: all 76 guides loaded at 1440px. 74 converted with no CMS text left behind (372 cards, 40 callouts, 34 Kids free pills); Athletics and San Francisco Giants have no Family content and are unchanged. Checked visually on Cubs (dark blue), Pirates (gold, dark text), Nashville SC and Columbus Crew, plus Cubs at 375px (one column, no horizontal overflow).
+- Rollback: point `guide.css` and `guide-end.js` back to the previous pins in the entry above. Nothing else changed.
+
 ## home/
 
 Homepage (`/`).

@@ -572,3 +572,37 @@ a.subnav26_team .subnav26_name{position:relative;align-self:flex-start}
 a.subnav26_team .subnav26_name::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right center;transition:transform .3s ease}
 a.subnav26_team:hover .subnav26_name::after,a.subnav26_team:focus-visible .subnav26_name::after{transform:scaleX(1);transform-origin:left center}
 @media (prefers-reduced-motion:reduce){a.subnav26_team .subnav26_name::after{transition:none}}
+
+/* Family cards (2026-12-17): styles for the "Family cards" script, which only runs its changes once it adds .fam26.
+   Cards are a light wash of the text colour, so they read on both the light and dark team colours. */
+#FAMILY.fam26 .fam26_src,#FAMILY.fam26 .fam26_empty{display:none}
+#FAMILY.fam26 .ov26_row_stack{gap:48px}
+#FAMILY.fam26 .getting_there_content_wrapper.fam26_row{display:flex;flex-direction:column;gap:16px;padding:0;border-top:0;position:static}
+#FAMILY.fam26 .fam26_row > .subsections_wrapper{position:static;width:auto;top:auto;margin:0 0 4px}
+#FAMILY.fam26 .fam26_grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+#FAMILY.fam26 .fam26_grid[data-count="1"]{grid-template-columns:minmax(0,1fr)}
+#FAMILY.fam26 .fam26_grid[data-count="2"],#FAMILY.fam26 .fam26_grid[data-count="4"]{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+#FAMILY.fam26 .fam26_card{display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:24px;background:color-mix(in srgb,currentColor 7%,transparent);border:1px solid color-mix(in srgb,currentColor 14%,transparent);min-width:0}
+#FAMILY.fam26 .fam26_ic{width:40px;height:40px;padding:9px}
+#FAMILY.fam26 .fam26_title{margin:4px 0 0;font-family:greycliff-cf,sans-serif;font-size:20px;font-weight:900;line-height:1.15;letter-spacing:0;text-transform:none}
+#FAMILY.fam26 .fam26_body > *{margin:0;font-size:16px;line-height:1.5}
+#FAMILY.fam26 .fam26_body strong{font-weight:800}
+#FAMILY.fam26 .fam26_tip{display:flex;align-items:flex-start;gap:16px;padding:20px 24px;border-radius:24px;background:var(--sand,#faf7f2)}
+#FAMILY.fam26 .fam26_tip .fam26_ic{border-color:var(--darkest-sand,#ebe8e4)}
+#FAMILY.fam26 .fam26_tip .fam26_body{align-self:center}
+html #FAMILY.fam26 .fam26_tip.fam26_tip.fam26_tip,html #FAMILY.fam26 .fam26_tip.fam26_tip.fam26_tip *{color:var(--dark_gray,#181818)}
+#FAMILY.fam26 .fam26_pill{display:flex;width:fit-content;max-width:100%;box-sizing:border-box;align-items:center;gap:12px;margin:0;padding:8px 20px 8px 8px;border-radius:999px;background:var(--dark_gray,#181818);font-size:16px;line-height:1.35}
+#FAMILY.fam26 .fam26_pill.fam26_pill,#FAMILY.fam26 .fam26_pill.fam26_pill *{color:#fff}
+#FAMILY.fam26 .fam26_pill .fam26_ic{width:36px;height:36px;padding:8px;border-color:rgba(255,255,255,.3)}
+#FAMILY.fam26 .fam26_pill strong{font-weight:900;margin-right:4px}
+html.atg26-dark #FAMILY.fam26 .fam26_pill{background:#fff}
+html.atg26-dark #FAMILY.fam26 .fam26_pill.fam26_pill,html.atg26-dark #FAMILY.fam26 .fam26_pill.fam26_pill *{color:var(--dark_gray,#181818)}
+html.atg26-dark #FAMILY.fam26 .fam26_pill .fam26_ic{border-color:var(--darkest-sand,#ebe8e4)}
+html.atg26-dark #FAMILY.fam26 .fam26_card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
+@media (max-width:767px){
+#FAMILY.fam26 .fam26_grid,#FAMILY.fam26 .fam26_grid[data-count]{grid-template-columns:minmax(0,1fr);gap:12px}
+#FAMILY.fam26 .fam26_card{padding:20px;border-radius:20px}
+#FAMILY.fam26 .fam26_tip{padding:16px 20px;border-radius:20px}
+#FAMILY.fam26 .fam26_pill{border-radius:24px}
+#FAMILY.fam26 .ov26_row_stack{gap:40px}
+}
