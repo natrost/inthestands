@@ -539,7 +539,7 @@ try {
 
 try {
 /* Row icons (2026-12-10): adds a line icon (same set and style as Essentials) in front of each row label in Getting
-   There, Family and Seating, picked by the label's words. A label with no match gets no icon. Styles: "row icons". */
+   There, Family and Seating, assigned by data-guide-icon in Webflow Designer. Styles: "row icons". */
 (function () {
   var P = {
     plane: '<path d="M8 1.5c.55 0 .9.5.9 1.15v3.6l5.1 3.05v1.4l-5.1-1.45v2.95l1.45 1.15v.9L8 13.6l-2.35.65v-.9L7.1 12.2V9.25L2 10.7V9.3l5.1-3.050v-3.6C7.1 2 7.45 1.5 8 1.5Z"/>',
@@ -558,21 +558,12 @@ try {
     cloud: '<path d="M4.5 12.5a2.75 2.75 0 0 1-.4-5.47A4 4 0 0 1 11.8 6a3.25 3.25 0 0 1 .2 6.5Z"/>',
     food: '<path d="M3.5 1.75v3a1.5 1.5 0 0 0 3 0v-3M5 1.75v12.5M11.75 14.25V1.75c-1.6.8-2.5 2.6-2.5 5.25 0 1.9.9 2.75 2.5 2.75"/>'
   };
-  var RULES = [
-    [/airport|fly/, 'plane'], [/access/, 'access'], [/driv|park/, 'car'], [/transit|train|subway|metro|bus/, 'train'],
-    [/rideshare|uber|lyft|taxi/, 'phone'], [/walk|bike/, 'bike'], [/attraction|activit/, 'star'], [/family|kid/, 'heart'],
-    [/ticket/, 'ticket'], [/best seat/, 'seat'], [/value|cheap|budget/, 'tag'], [/avoid/, 'avoid'], [/sun|shade/, 'sun'],
-    [/weather|rain|cold/, 'cloud'], [/food|dining|snack|concession/, 'food']
-  ];
-  function icon(label) {
-    var t = label.toLowerCase();
-    for (var i = 0; i < RULES.length; i++) if (RULES[i][0].test(t)) return P[RULES[i][1]];
-    return null;
-  }
-  var labels = document.querySelectorAll('#GETTING_THERE .subsections_wrapper, #FAMILY .subsections_wrapper, #AT_THE_GAME .seating_details > h4');
+  var labels = document.querySelectorAll('[data-guide-icon]');
   [].forEach.call(labels, function (el) {
     if (el.querySelector('.ov26_lic')) return;
-    var p = icon(el.textContent || ''); if (!p) return;
+    var key = el.getAttribute('data-guide-icon');
+    if (!Object.prototype.hasOwnProperty.call(P, key)) return;
+    var p = P[key];
     el.insertAdjacentHTML('afterbegin', '<svg class="ov26_lic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p.replace(/\/>/g, ' vector-effect="non-scaling-stroke"/>') + '</svg>');
     el.classList.add('has-ic');
   });
