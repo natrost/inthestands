@@ -1,5 +1,5 @@
 /* In the Stands — homepage scripts. Served from jsDelivr pinned to a commit; see README.
-   The page markup stays in the Webflow HtmlEmbed on Home (copy in home/markup.html). */
+   Edit content and structure on Home in Webflow Designer. */
 
 (function(){
 var root=document.getElementById('hp26');if(!root)return;
@@ -31,7 +31,7 @@ var MO=document.querySelector('.responsive_nav_open');function menuSync(){H.clas
 if(MO&&window.MutationObserver)new MutationObserver(menuSync).observe(MO,{attributes:true,attributeFilter:['style','class']});
 root.querySelectorAll('.hp26_col').forEach(function(c){
   var list=POOL[c.getAttribute('data-lg')]||[];if(!list.length)return;
-  var pick=list[Math.floor(Math.random()*list.length)],img=c.querySelector('img');
+  var pick=list[Math.floor(Math.random()*list.length)],img=c.querySelector('img');if(img&&img.getAttribute('src')&&!img.src.includes('placeholder')){img.classList.add('is-in');return}if(!img){img=new Image();c.prepend(img)}
   img.onload=function(){img.classList.add('is-in')};img.alt=pick[1];img.src='https://cdn.prod.website-files.com/'+pick[0];
   if(img.complete)img.classList.add('is-in');
 });
@@ -41,7 +41,28 @@ var LL={'arizona-diamondbacks':[33.4455,-112.0667],'athletics':[38.5806,-121.513
 'atlanta-united':[33.7553,-84.4006],'austin-fc':[30.388,-97.7194],'cf-montreal':[45.563,-73.5525],'charlotte-fc':[35.2258,-80.8528],'chicago-fire-fc':[41.8623,-87.6167],'colorado-rapids':[39.8056,-104.8919],'columbus-crew':[39.9686,-83.017],'d-c-united':[38.8684,-77.0128],'fc-cincinnati':[39.1112,-84.5222],'fc-dallas':[33.1543,-96.8353],'houston-dynamo-fc':[29.7522,-95.3524],'inter-miami-cf':[25.793,-80.251],'la-galaxy':[33.8644,-118.2611],'los-angeles-football-club':[34.0128,-118.2841],'minnesota-united-fc':[44.9531,-93.165],'nashville-sc':[36.1302,-86.7659],'new-england-revolution':[42.0909,-71.2643],'new-york-city-fc':[40.8296,-73.9262],'new-york-red-bulls':[40.7368,-74.1503],'orlando-city-sc':[28.5411,-81.3893],'philadelphia-union':[39.8328,-75.3789],'portland-timbers':[45.5215,-122.6917],'real-salt-lake':[40.5829,-111.8932],'san-diego-fc':[32.7838,-117.1225],'san-jose-earthquakes':[37.3513,-121.925],'seattle-sounders-fc':[47.5952,-122.3316],'sporting-kansas-city':[39.1218,-94.8231],'st-louis-city-sc':[38.631,-90.2106],'toronto-fc':[43.6332,-79.4186],'vancouver-whitecaps-fc':[49.2768,-123.1119],
 'angel-city-fc':[34.0128,-118.2841],'bay-fc':[37.3513,-121.925],'chicago-red-stars':[42.0657,-87.6924],'houston-dash':[29.7522,-95.3524],'kansas-city-current':[39.1077,-94.5862],'nj-ny-gotham-fc':[40.7368,-74.1503],'north-carolina-courage':[35.786,-78.757],'orlando-pride':[28.5411,-81.3893],'portland-thorns':[45.5215,-122.6917],'racing-louisville-fc':[38.2612,-85.734],'san-diego-wave-fc':[32.7838,-117.1225],'seattle-reign':[47.5952,-122.3316],'utah-royals-fc':[40.5829,-111.8932],'washington-spirit':[38.8684,-77.0128]};
 var hint=document.getElementById('hp26-hint'),mapEl=document.getElementById('hp26-map');
-var lgSel='MLB',topic='';
+// City aliases from Overviews. Refresh when a venue moves.
+var cities={"denver-summit-fc":"Centennial, CO","boston-legacy-fc":"Pawtucket, RI","athletics":"West Sacramento, CA","san-diego-fc":"San Diego, CA","vancouver-whitecaps-fc":"Vancouver, BC","toronto-fc":"Toronto, ON","st-louis-city-sc":"St. Louis, MO","sporting-kansas-city":"Kansas City, KS","seattle-sounders-fc":"Seattle, WA","real-salt-lake":"Sandy, UT","san-jose-earthquakes":"San Jose, CA","portland-timbers":"Portland, OR","new-england-revolution":"Foxborough, MA","orlando-city-sc":"Orlando, FL","philadelphia-union":"Chester, PA","new-york-red-bulls":"Harrison, NJ","new-york-city-fc":"Bronx, NY","minnesota-united-fc":"Saint Paul, MN","nashville-sc":"Nashville, TN","houston-dynamo-fc":"Houston, TX","los-angeles-football-club":"Los Angeles, CA","la-galaxy":"Carson, CA","fc-cincinnati":"Cincinnati, OH","fc-dallas":"Frisco, TX","inter-miami-cf":"Miami, FL","columbus-crew":"Columbus, OH","colorado-rapids":"Commerce City, CO","d-c-united":"Washington, DC","chicago-fire-fc":"Chicago, IL","cf-montreal":"Montreal, QC","charlotte-fc":"Charlotte, NC","austin-fc":"Austin, TX","atlanta-united":"Atlanta, GA","orlando-pride":"Orlando, FL","washington-spirit":"Washington, DC","utah-royals-fc":"Sandy, UT","seattle-reign":"Seattle, WA","san-diego-wave-fc":"San Diego, CA","portland-thorns":"Portland, OR","racing-louisville-fc":"Louisville, KY","north-carolina-courage":"Cary, NC","bay-fc":"San Jose, CA","kansas-city-current":"Kansas City, MO","angel-city-fc":"Los Angeles, CA","houston-dash":"Houston, TX","chicago-red-stars":"Evanston, IL","nj-ny-gotham-fc":"Harrison, NJ","washington-nationals":"Washington, D.C.","toronto-blue-jays":"Toronto, Ontario","texas-rangers":"Arlington, Texas","tampa-bay-rays":"St. Petersburg, Florida","st-louis-cardinals":"St. Louis, Missouri","seattle-mariners":"Seattle, Washington","san-francisco-giants":"San Francisco, California","pittsburgh-pirates":"Pittsburgh, Pennsylvania","philadelphia-phillies":"Philadelphia, Pennsylvania","new-york-yankees":"Bronx, New York","new-york-mets":"Queens, New York","minnesota-twins":"Minneapolis, Minnesota","milwaukee-brewers":"Milwaukee, Wisconsin","miami-marlins":"Miami, Florida","los-angeles-dodgers":"Los Angeles, California","los-angeles-angels":"Anaheim, California","kansas-city-royals":"Kansas City, Missouri","houston-astros":"Houston, Texas","detroit-tigers":"Detroit, Michigan","colorado-rockies":"Denver, Colorado","cleveland-indians":"Cleveland, Ohio","cincinnati-reds":"Cincinnati, Ohio","chicago-white-sox":"Chicago, Illinois","atlanta-braves":"Cumberland, Georgia","arizona-diamondbacks":"Phoenix, Arizona","boston-red-sox":"Boston, Massachusetts","baltimore-orioles":"Baltimore, Maryland","san-diego-padres":"San Diego, California","chicago-cubs":"Chicago, Illinois"};
+var leagues=['MLB','MLS','NWSL'], selected=new Set(['MLB']), topic='', query='', listMode=matchMedia('(max-width:767px)').matches;
+var search=root.querySelector('.hp26_search'), chips=root.querySelector('.hp26_chips');
+search.innerHTML='<form role="search"><input type="search" placeholder="Stadium, team or city" aria-label="Stadium, team or city" autocomplete="off" aria-controls="home-suggest"><button type="submit">Find a guide →</button></form><div id="home-suggest" hidden></div>';
+var input=search.querySelector('input'), results=search.lastElementChild;
+chips.innerHTML=leagues.map(function(l){return '<button class="hp26_chip" data-lg="'+l+'" aria-pressed="'+selected.has(l)+'">'+l+' <span></span></button>'}).join('');
+root.querySelector('.hp26_nav').innerHTML='<button class="hp26_btn" data-dir="-1" aria-label="Previous standout">←</button><button class="hp26_btn" data-dir="1" aria-label="Next standout">→</button>';
+chips.parentElement.insertAdjacentHTML('afterend','<div class="hp26_tools"><input type="search" placeholder="Filter by team, city or stadium" aria-label="Filter guides"><button aria-pressed="false">Map</button><button aria-pressed="false">List</button></div><div class="hp26_status" role="status"></div>');
+var tools=root.querySelector('.hp26_tools'), filter=tools.querySelector('input'), views=tools.querySelectorAll('button'), status=root.querySelector('.hp26_status');
+var list=document.createElement('div');list.className='hp26_list hp26_wrap';mapEl.after(list);
+function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function matches(t,q){return norm([t.name,t.field,cities[slug(t)],t.lg,slug(t),ABBR[slug(t)]].join(' ')).includes(norm(q))}
+function links(ts){return ts.map(function(t){return '<a href="'+esc(href(t))+'"><b>'+esc(t.name)+'</b><span>'+esc(t.field)+' · '+esc(t.lg)+'</span></a>'}).join('')}
+function suggest(){
+ var q=input.value.trim(), found=teams.filter(function(t){return matches(t,q)});
+ results.hidden=!q;results.innerHTML=found.length?links(found.slice(0,5)):'<p>No matches. Try a city or team.</p>';
+}
+input.oninput=suggest;input.onfocus=suggest;
+search.onkeydown=function(e){if(e.key==='Escape'){input.focus();results.hidden=true}if(e.key==='ArrowDown'&&results.querySelector('a')){e.preventDefault();results.hidden=false;results.querySelector('a').focus()}};
+search.onfocusout=function(e){if(!search.contains(e.relatedTarget))results.hidden=true};
+search.querySelector('form').onsubmit=function(e){e.preventDefault();var q=input.value.trim(),found=teams.filter(function(t){return matches(t,q)});if(q&&found.length===1){location.href=href(found[0]);return}results.hidden=true;selected=new Set(leagues);filter.value=query=q;listMode=true;render();filter.focus();document.getElementById('find').scrollIntoView()};
 var LLB='https://cdn.jsdelivr.net/gh/natrost/inthestands@1666156e94f238af2e57f95b3c360b33f4019540/league-landing/';
 var ABBR={'new-york-yankees':'NYY','new-york-mets':'NYM','chicago-cubs':'CHC','chicago-white-sox':'CWS','los-angeles-dodgers':'LAD','los-angeles-angels':'LAA','la-galaxy':'LA','los-angeles-football-club':'LAFC','new-york-city-fc':'NYC','new-york-red-bulls':'RBNY','kansas-city-royals':'KC','sporting-kansas-city':'SKC','kansas-city-current':'KC','san-diego-fc':'SD','san-diego-padres':'SD','san-diego-wave-fc':'SD','san-francisco-giants':'SF','san-jose-earthquakes':'SJ','bay-fc':'BAY','st-louis-cardinals':'STL','st-louis-city-sc':'STL','tampa-bay-rays':'TB','nj-ny-gotham-fc':'NJNY','angel-city-fc':'ACFC','north-carolina-courage':'NC','racing-louisville-fc':'LOU','utah-royals-fc':'UTA','real-salt-lake':'RSL','d-c-united':'DC','washington-spirit':'WAS','washington-nationals':'WSH','cf-montreal':'MTL','new-england-revolution':'NE','fc-cincinnati':'CIN','fc-dallas':'DAL','athletics':'ATH','columbus-crew':'CLB','charlotte-fc':'CLT','nashville-sc':'NSH','inter-miami-cf':'MIA','atlanta-united':'ATL','austin-fc':'ATX','minnesota-united-fc':'MIN','minnesota-twins':'MIN','colorado-rapids':'COL','colorado-rockies':'COL','arizona-diamondbacks':'ARI','cleveland-indians':'CLE','houston-dash':'HOU','chicago-red-stars':'CHI','chicago-fire-fc':'CHI','pittsburgh-pirates':'PIT','philadelphia-phillies':'PHI','philadelphia-union':'PHI','portland-thorns':'POR','portland-timbers':'POR','seattle-reign':'SEA','seattle-sounders-fc':'SEA','seattle-mariners':'SEA','vancouver-whitecaps-fc':'VAN','toronto-fc':'TOR','toronto-blue-jays':'TOR','houston-dynamo-fc':'HOU','houston-astros':'HOU','orlando-city-sc':'ORL','orlando-pride':'ORL','atlanta-braves':'ATL','baltimore-orioles':'BAL','boston-red-sox':'BOS','cincinnati-reds':'CIN','detroit-tigers':'DET','miami-marlins':'MIA','milwaukee-brewers':'MIL','texas-rangers':'TEX'};
 root.querySelectorAll('.hp26_chip').forEach(function(b){var n=teams.filter(function(t){return t.lg===b.getAttribute('data-lg')}).length;if(n)b.querySelector('span').textContent=n});
@@ -62,8 +83,8 @@ function prep(){
 }
 /* same drawing as the league pages' map view (league-landing.js), for one league at a time */
 function drawMap(g){
-  var placed=teams.filter(function(t){return t.lg===lgSel&&LL[slug(t)]});
-  mapEl.innerHTML='<svg role="img" aria-label="Map of '+esc(lgSel)+' stadiums"></svg><div class="hp26_zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset" aria-label="Reset map">⟲</button></div><div class="hp26_card"></div>';
+  var placed=teams.filter(function(t){return selected.has(t.lg)&&matches(t,query)&&LL[slug(t)]});
+  mapEl.innerHTML='<svg role="group" aria-label="Map of '+esc(Array.from(selected).join(', '))+' stadiums"></svg><div class="hp26_zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset" aria-label="Reset map">⟲</button></div><div class="hp26_card"></div>';
   var W=1200,Hh=720,svg=d3.select(mapEl.querySelector('svg')).attr('viewBox','0 0 '+W+' '+Hh);
   var proj=d3.geoConicEqualArea().parallels([29.5,45.5]).rotate([96,0]).fitExtent([[30,30],[W-30,Hh-30]],{type:'FeatureCollection',features:g.states.concat([{type:'Feature',geometry:{type:'MultiPoint',coordinates:placed.map(function(t){var l=LL[slug(t)];return[l[1],l[0]]})}}])});
   var path=d3.geoPath(proj);
@@ -102,36 +123,31 @@ function drawMap(g){
   mapEl.querySelector('[data-z=out]').onclick=function(){svg.transition().call(zoom.scaleBy,1/1.6)};
   mapEl.querySelector('[data-z=reset]').onclick=function(){svg.transition().call(zoom.transform,d3.zoomIdentity)};
 }
-function render(){prep().then(drawMap).catch(function(e){mapEl.innerHTML='<div class="hp26_loading">The map could not load.</div>';console.error(e)})}
-root.querySelectorAll('.hp26_chip').forEach(function(b){b.addEventListener('click',function(){
-  lgSel=b.getAttribute('data-lg');root.querySelectorAll('.hp26_chip').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});render();
-})});
-root.querySelectorAll('.hp26_pr').forEach(function(r){r.setAttribute('href','#find');r.addEventListener('click',function(e){
-  e.preventDefault();topic=r.getAttribute('data-topic');hint.setAttribute('data-label',r.getAttribute('data-label'));hint.textContent='Pick a stadium for '+r.getAttribute('data-label')+'.';
-  document.getElementById('find').scrollIntoView({behavior:'smooth'});
-})});
-/* the map loads when it gets near the screen */
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();render()}},{rootMargin:'600px 0px'});io.observe(mapEl)}else render();
-
-/* featured stadium: a random MLB or MLS team on every load (2026-12-14; was always the Cubs), read from its guide */
-var FP=teams.filter(function(t){return t.lg==='MLB'||t.lg==='MLS'}),FT=FP.length?FP[Math.floor(Math.random()*FP.length)]:null;
-var FEAT=FT?FT.href:'/overview/chicago-cubs',teamCol=(FT&&FT.cols[0])||'#0e3386';
-function featShow(){document.getElementById('hp26-feat').classList.remove('is-loading')}
+var version=0;
+function render(){
+ var key=++version, found=teams.filter(function(t){return selected.has(t.lg)&&matches(t,query)}).sort(function(a,b){return a.name.localeCompare(b.name)});
+ chips.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(selected.has(b.dataset.lg)))});
+ views[0].setAttribute('aria-pressed',String(!listMode));views[1].setAttribute('aria-pressed',String(listMode));
+ status.textContent=found.length?found.length+' guide'+(found.length===1?'':'s'):'No matches. Try another league or search.';
+ list.hidden=!listMode;mapEl.hidden=listMode||!found.length;
+ list.innerHTML=listMode?links(found):'';
+ if(!mapEl.hidden)prep().then(function(g){if(version===key)drawMap(g)}).catch(function(){if(version===key){listMode=true;render();status.textContent='Map unavailable. Showing matching guides.'}});
+}
+views.forEach(function(b,i){b.onclick=function(){listMode=!!i;render()}});
+filter.oninput=function(){query=filter.value;render()};
+chips.querySelectorAll('button').forEach(function(b){b.onclick=function(){
+ var l=b.dataset.lg;if(selected.has(l)){if(selected.size===1)return;selected.delete(l)}else selected.add(l);render()
+}});
+root.querySelectorAll('.hp26_pr').forEach(function(r){r.onclick=function(e){
+ e.preventDefault();topic=r.dataset.topic;if(topic==='LODGING'||topic==='BARS-RESTAURANTS')topic='nearby';
+ hint.textContent='Choose a guide for '+r.dataset.label+'. ';hint.dataset.label=r.dataset.label;
+ var reset=document.createElement('button');reset.textContent='Clear topic';reset.onclick=function(){topic='';hint.textContent='Choose one or more leagues to explore.';render()};hint.appendChild(reset);
+ selected=new Set(leagues);query=filter.value='';listMode=true;render();document.getElementById('find').scrollIntoView()
+}});
+render();
+var featured=root.querySelector('#hp26-flink'), ft=teams.find(function(t){return featured&&t.href===featured.getAttribute('href')});
+var teamCol=ft&&ft.cols[0]||'#0e3386';
 function parse(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){return new DOMParser().parseFromString(t,'text/html')})}
-parse(FEAT).then(function(d){
-  var dot=d.querySelector('.hero26_eyebrow .hero26_dot');if(dot&&dot.style.backgroundColor){teamCol=dot.style.backgroundColor;setTeam()}
-  var ps=d.querySelectorAll('.hero26_eyebrow > .hero26_text');if(ps.length)document.getElementById('hp26-fcity').textContent=ps[ps.length-1].textContent;
-  var h=d.querySelector('.hero26_title');if(h)document.getElementById('hp26-fname').textContent=h.textContent;
-  var img=d.querySelector('.hero26_card img');if(img){var fi=document.getElementById('hp26-fimg');fi.src=img.getAttribute('src');fi.alt=h?h.textContent:''}
-  var rows=[];d.querySelectorAll('#essentials .ess26_card').forEach(function(c){
-    var a=c.querySelector('.ess26_answer');if(!a||!a.textContent.trim()||rows.length>=5)return;
-    var n=c.querySelector('.ess26_note'),l=c.querySelector('.ess26_label');
-    rows.push('<div class="hp26_ess"><span class="hp26_ess_l">'+esc(l&&l.textContent)+'</span><span class="hp26_ess_a">'+esc(a.textContent)+(n&&n.textContent.trim()?'<span class="hp26_ess_n">'+esc(n.textContent)+'</span>':'')+'</span></div>');
-  });
-  document.getElementById('hp26-fess').innerHTML=rows.join('');
-  document.getElementById('hp26-flink').setAttribute('href',FEAT);featShow();
-}).catch(function(){teamCol='#0e3386';setTeam();featShow()});
-
 /* unique carousel: ten special features, picked at random from all the guides on every load, in a loop */
 var track=document.getElementById('hp26-track');
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
@@ -160,7 +176,7 @@ Promise.all(POOLT.map(function(tm){var s=slug(tm);return parse('/overview/'+s).t
   /* moves on by one card every 5 seconds, and stops while the pointer or a finger is on it */
   var paused=false;track.addEventListener('mouseenter',function(){paused=true});track.addEventListener('mouseleave',function(){paused=false});
   track.addEventListener('touchstart',function(){paused=true},{passive:true});track.addEventListener('focusin',function(){paused=true});track.addEventListener('focusout',function(){paused=false});
-  setInterval(function(){if(!paused&&!document.hidden)step(1)},5000);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(function(){if(!paused&&!document.hidden)step(1)},5000);
   measure();
 });
 function step(dir){var c=track.querySelector('.hp26_uqc');var w=c?c.getBoundingClientRect().width+24:384;track.scrollBy({left:w*dir,behavior:'smooth'})}
