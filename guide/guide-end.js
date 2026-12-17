@@ -470,7 +470,7 @@ try {
   // Designer owns headings and questions. Match card behavior by data-essential.
   var topics = {
     transport: ['transit', 'Public transit details'],
-    tickets: [],
+    tickets: ['AT_THE_GAME', 'At the game'],
     arrival: ['entry_policy', 'Entry policies'],
     bags: ['entry_policy', 'Full bag policy'],
     food: ['entry_policy', 'Food and drink rules'],
@@ -493,33 +493,20 @@ try {
       if (!Object.prototype.hasOwnProperty.call(topics, key)) return;
       var topic = topics[key], target = topic[0] && document.getElementById(topic[0]);
       var note = card.querySelector('.ess26_note');
-      var panel = document.createElement('div');
-      panel.className = 'ess26_detail';
-      panel.id = 'ess26-detail-' + index;
-      if (note && !note.matches('.w-dyn-bind-empty,.w-condition-invisible') && note.textContent.trim() &&
-          note.textContent.trim() !== answer.textContent.trim()) panel.appendChild(note);
-      else if (note) note.hidden = true;
-      if (target && target.offsetParent) {
+      if (note && (note.matches('.w-dyn-bind-empty,.w-condition-invisible') ||
+          !note.textContent.trim() || note.textContent.trim() === answer.textContent.trim())) note.hidden = true;
+      // The question, answer and any brief supporting note remain visible in native Webflow.
+      // A single semantic link covers the card and jumps to its relevant guide section.
+      var eyebrow = card.querySelector('.ess26_eyebrow');
+      if (eyebrow && target && target.offsetParent) {
         var link = document.createElement('a');
         link.className = 'ess26_go';
         link.href = '#' + topic[0];
-        link.textContent = topic[1] + ' →';
+        link.textContent = topic[1];
+        link.setAttribute('aria-label', (label && label.textContent.trim() || 'Essentials') + ' — ' + topic[1]);
         link.addEventListener('click', go);
-        panel.appendChild(link);
+        eyebrow.appendChild(link);
       }
-      if (!panel.childElementCount) return;
-      var toggle = document.createElement('button');
-      toggle.type = 'button';
-      toggle.className = 'ess26_toggle';
-      toggle.setAttribute('aria-label', label && label.textContent.trim() || 'Show details');
-      toggle.setAttribute('aria-controls', panel.id);
-      toggle.setAttribute('aria-expanded', 'false');
-      panel.hidden = true;
-      toggle.addEventListener('click', function () {
-        panel.hidden = !panel.hidden;
-        toggle.setAttribute('aria-expanded', String(!panel.hidden));
-      });
-      card.append(toggle, panel);
     });
     if (!shown) essentials.hidden = true;
   }
