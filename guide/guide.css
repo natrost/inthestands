@@ -254,7 +254,12 @@ html.nb26-lock,html.nb26-lock body{overflow:hidden}
 /* width 0 + min-width 100%: the carousel is window-wide; this keeps it from pushing the grid columns open */
 #AT_THE_GAME #ballpark_features{width:0;min-width:100%}
 #AT_THE_GAME #entry_policy > h3,#AT_THE_GAME #seating > h3,#AT_THE_GAME #featured_food_and_drink > h3{margin:0 0 24px}
-/* Entry Policy + Seating rows now use native ov26_guide_row/ov26_row_stack and scoped child placements. Keep structural first-child/rich-text rules here. */
+/* Entry Policy + Seating use native ov26_guide_row and ov26_row_stack for layout and styling. Keep structural/child placement rules: legacy Webflow #w-node-* IDs otherwise override class-level placement. */
+#AT_THE_GAME .entry_policy_details > .entry_policy_icon_wrapper{grid-column:1;grid-row:1;margin:0}
+#AT_THE_GAME .entry_policy_details > .allowed_in_description{grid-column:2;grid-row:1;margin:0}
+#AT_THE_GAME .seating_details > h4{grid-column:1;grid-row:1 / span 2;margin:0}
+#AT_THE_GAME .seating_details > .bold-text{grid-column:2;grid-row:1;margin:0}
+#AT_THE_GAME .seating_details > .allowed_in_description{grid-column:2;grid-row:2;margin:0}
 #AT_THE_GAME .entry_policy_details:first-child,#AT_THE_GAME .seating_details:first-child{border-top:0;padding-top:0}
 #AT_THE_GAME .entry_policy_details .w-richtext > :first-child,#AT_THE_GAME .seating_details .w-richtext > :first-child{margin-top:0}
 #AT_THE_GAME .entry_policy_details .w-richtext > :last-child,#AT_THE_GAME .seating_details .w-richtext > :last-child{margin-bottom:0}
@@ -274,6 +279,7 @@ html.nb26-lock,html.nb26-lock body{overflow:hidden}
 #AT_THE_GAME #the_ballpark{padding-bottom:32px}
 #AT_THE_GAME #entry_policy,#AT_THE_GAME #seating,#AT_THE_GAME #featured_food_and_drink,#AT_THE_GAME #ballpark_features{padding-top:32px}
 #AT_THE_GAME #ballpark_features{margin-top:32px}
+#AT_THE_GAME .entry_policy_details > *,#AT_THE_GAME .seating_details > *{grid-column:1 !important;grid-row:auto !important}
 }
 /* Title on top, content centred (2026-12-10): Essentials, Getting There, At the Game and Family put the section title
    on its own row at the left, 80px above the content (40px on phones); the list / content sits in a centred column up
