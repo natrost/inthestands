@@ -301,12 +301,14 @@ html.nb26-lock,html.nb26-lock body{overflow:hidden}
 #essentials.ess26,#GETTING_THERE.section_wrapper,#FAMILY.section_wrapper,#AT_THE_GAME.section_wrapper{grid-template-columns:minmax(0,1fr);row-gap:0}
 /* these three sections carried an old 32px right padding (16px left on phones) that pushed the centred column off centre */
 #GETTING_THERE.section_wrapper,#FAMILY.section_wrapper,#AT_THE_GAME.section_wrapper{padding-left:0;padding-right:0}
-#essentials .ess26_title,#GETTING_THERE > .section_heading,#FAMILY > .section_heading,#AT_THE_GAME > .section_heading{grid-column:1;grid-row:auto;margin:0 0 80px}
-#essentials .ess26_grid,#GETTING_THERE > .section_content,#FAMILY > .section_content{grid-column:1;justify-self:center;width:100%;max-width:910px;margin-top:0}
+#essentials .ess26_title{grid-column:1;grid-row:auto}
+#GETTING_THERE > .section_heading,#FAMILY > .section_heading,#AT_THE_GAME > .section_heading{grid-column:1;grid-row:auto;margin:0 0 80px}
+#essentials .ess26_grid{grid-column:1}
+#GETTING_THERE > .section_content,#FAMILY > .section_content{grid-column:1;justify-self:center;width:100%;max-width:910px;margin-top:0}
 #AT_THE_GAME #the_ballpark,#AT_THE_GAME #entry_policy,#AT_THE_GAME #seating,#AT_THE_GAME #featured_food_and_drink{grid-column:1;justify-self:center;width:100%;max-width:910px;box-sizing:border-box}
 #AT_THE_GAME #the_ballpark{margin-top:0}
 @media (max-width:767px){
-#essentials .ess26_title,#GETTING_THERE > .section_heading,#FAMILY > .section_heading,#AT_THE_GAME > .section_heading{margin-bottom:40px}
+#GETTING_THERE > .section_heading,#FAMILY > .section_heading,#AT_THE_GAME > .section_heading{margin-bottom:40px}
 }
 /* row labels: same small uppercase label as Getting There at every size (the class gets much bigger on phones) */
 #AT_THE_GAME .entry_policy_titles{font:900 var(--guide-label-size,14px)/1.3 greycliff-cf,sans-serif;letter-spacing:0;text-transform:uppercase;margin:0}
