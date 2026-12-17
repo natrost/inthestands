@@ -15,26 +15,37 @@ html.hp26-page,html.hp26-page body{background:var(--sand,#faf7f2)}
 .hp26_kicker{margin:0;font:500 16px/20px greycliff-cf,sans-serif;letter-spacing:.5px}
 .hp26_arrow{display:inline-flex;align-items:center;gap:8px;font:500 16px/20px greycliff-cf,sans-serif;border-bottom:1px solid currentColor;padding-bottom:2px}
 
-/* hero (Figma 95:203): three full-height photo columns, one per league, a random stadium photo each on every load
-   under a 70% black overlay (Figma: 80%, eased so the photos read on screen); "Crafted for / GAMEDAYS" across them; a circle per league that links to its page */
-/* 2026-12-14: Figma 95:203 update: no longer full screen. A card 8px under the nav, 32px in from the sides, 24px corners,
-   1376x777 at 1440 (kept to that shape, capped so it fits the window; height is set directly, since aspect-ratio + min-height forced a minimum width wider than a phone); text and circles scale with --u (1.376px on the 1376x777 Figma card; from width or height, whichever is tighter) */
-.hp26_hx{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:8px 32px 0;height:max(520px,min((100vw - 64px) * .5647,100svh - 124px));border-radius:var(--large-radius,24px);background:var(--dark_gray,#181818);overflow:hidden;color:#fff;container-type:size;isolation:isolate;--u:min(.1cqw,.1771cqh)}
-.hp26_col{position:relative;overflow:hidden}
+/* Full-bleed hero (Figma 784:1437). Native hp26_hx class owns the base dimensions.
+   Three randomized stadium images remain independent of hero content and league links. */
+.hp26_hx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));container-type:size;isolation:isolate;z-index:5;--u:min(.069444cqw,.114cqh,1.25px)}
+.hp26_col{width:auto;min-width:0}
 .hp26_col img{position:absolute;top:0;left:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity .6s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .hp26_col img.is-in{opacity:1}
-.hp26_col::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);transition:background .4s}
-.hp26_col:hover::after{background:rgba(0,0,0,.55)}
-.hp26_col:hover img{transform:scale(1.04)}
-.hp26_circle{position:absolute;z-index:3;left:50%;bottom:5%;width:calc(139.5 * var(--u));height:calc(139.5 * var(--u));margin-left:calc(-69.75 * var(--u));border:1px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 calc(34.9 * var(--u))/1 "Rook Supply Treadstone Rounded",sans-serif;text-transform:uppercase;color:#fff;transition:background .25s,color .25s}
+.hp26_col::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.8);transition:background .4s}
+@media(hover:hover){.hp26_col:hover::after{background:rgba(0,0,0,.65)}.hp26_col:hover img{transform:scale(1.04)}}
+.hp26_circle{position:absolute;z-index:3;left:50%;bottom:7%;width:calc(160 * var(--u));height:calc(160 * var(--u));transform:translateX(-50%);border:1px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 calc(36 * var(--u))/1 "Rook Supply Treadstone Rounded",sans-serif;text-transform:uppercase;color:#fff;transition:background .25s,color .25s}
+.hp26_circle::before{content:"";position:absolute;left:50%;top:calc(50% - 26 * var(--u));transform:translateX(-50%);width:calc(12 * var(--u));height:calc(12 * var(--u));background:var(--its-soccer-icon) center/contain no-repeat;filter:brightness(0) invert(1)}
+.hp26_col[data-lg="MLB"] .hp26_circle::before{background-image:var(--its-baseball-icon)}
+.hp26_circle[data-count]::after{content:attr(data-count);align-self:center;position:relative;margin-left:2px;transform:translateY(-.9em);font:500 calc(12 * var(--u))/1 greycliff-cf,sans-serif}
 .hp26_circle:hover,.hp26_circle:focus-visible{background:#fff;color:var(--dark_gray,#181818)}
-.hp26_htext{position:absolute;z-index:2;left:0;right:0;top:4%;text-align:center;pointer-events:none}
-.hp26_hpre{margin:0;font:400 calc(96 * var(--u))/1 Thepicnicclub,"Picnic Club",serif;letter-spacing:0}
+.hp26_circle:hover::before,.hp26_circle:focus-visible::before{filter:brightness(0)}
+.hp26_htext{z-index:2;pointer-events:none}
+.hp26_hpre{margin:0;font:400 calc(95.51 * var(--u))/1 Thepicnicclub,"Picnic Club",serif;letter-spacing:0}
 .hp26_hpre em{font-style:italic}
-.hp26_hh1{margin:0;margin-top:-.2em;font:400 calc(174 * var(--u))/1 "Rook Supply Treadstone Rounded",sans-serif;text-transform:uppercase;text-align:center}
+.hp26_hh1{margin:0;margin-top:-.12em;font:400 calc(173.694 * var(--u))/1 "Rook Supply Treadstone Rounded",sans-serif;text-transform:uppercase;text-align:center}
 
-/* 2026-12-14: the transparent white nav over the hero was removed; the card sits below the normal sand nav (Figma 642:216) */
-
+/* White nav floats above Home only; the shared Webflow nav and dropdowns stay intact. */
+@media(min-width:992px){
+  body:has(> .hp26) > .nav_wrapper,html.hp26-page body > .nav_wrapper{position:absolute;inset:0 0 auto;width:100%;background:transparent;z-index:600}
+  html.hp26-page .nav26_bar,body:has(> .hp26) .nav26_bar{height:115px;background:transparent}
+  .hp26-page .nav26_bar::after,body:has(> .hp26) .nav26_bar::after{content:"";height:1px;position:absolute;left:32px;right:32px;bottom:0;background:rgba(255,255,255,.65);pointer-events:none}
+  .hp26-page .nav26_bar .nav26_logo_img,.hp26-page .nav26_bar .nav26_emoji,.hp26-page .nav26_bar .icon_external,.hp26-page .nav26_bar .nav26_search_button,body:has(> .hp26) .nav26_bar .nav26_logo_img,body:has(> .hp26) .nav26_bar .nav26_emoji,body:has(> .hp26) .nav26_bar .icon_external,body:has(> .hp26) .nav26_bar .nav26_search_button{filter:brightness(0) invert(1)}
+  .hp26-page .nav26_bar :is(.nav26_league_text,.nav26_count,.nav26_extra,.nav26_search_input),body:has(> .hp26) .nav26_bar :is(.nav26_league_text,.nav26_count,.nav26_extra,.nav26_search_input){color:#fff}
+  .hp26-page .nav26_bar .nav26_count,body:has(> .hp26) .nav26_bar .nav26_count{font-size:12px}
+  .hp26-page .nav26_bar .nav26_search_input,body:has(> .hp26) .nav26_bar .nav26_search_input{border-color:#fff;background:transparent}
+  .hp26-page .nav26_bar .nav26_search_input::placeholder,body:has(> .hp26) .nav26_bar .nav26_search_input::placeholder{color:#fff;opacity:1}
+  .hp26-page .nav26_bar .header_dropdown.w--open{top:115px}
+}
 /* team colour layer for the featured stadium (fixed, behind the content) */
 .hp26_bg{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;pointer-events:none}
 .hp26_team{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0}
@@ -121,16 +132,19 @@ html.hp26-teamdark .hp26_uqc_at,html.hp26-teamdark .hp26_uqc_d{color:rgba(255,25
 @media (max-width:991px){
 .hp26_feat_grid{grid-template-columns:1fr;gap:40px}
 .hp26_feat_img{aspect-ratio:16/10}
-.hp26_hx{margin:8px 16px 0;height:max(520px,min((100vw - 32px) * .5647,100svh - 124px))}
-.hp26_circle{width:140px;height:140px;margin-left:-70px;font-size:36px}
+.hp26_hx{height:calc(100svh - var(--hp26-top,72px));min-height:560px}
+.hp26_htext{top:15%}
+.hp26_circle{width:116px;height:116px;font-size:30px;bottom:8%}
+.hp26_circle::before{width:12px;height:12px;top:calc(50% - 28px)}
+.hp26_circle[data-count]::after{font-size:10px}
 }
 @media (max-width:767px){
-.hp26_hx{margin:8px 12px 0;height:510px;border-radius:20px}
-.hp26_col::after{background:rgba(0,0,0,.55)}
-.hp26_htext{top:10%}
+.hp26_htext{top:15%}
 .hp26_hpre{font-size:12cqw}
 .hp26_hh1{font-size:18cqw}
-.hp26_circle{width:88px;height:88px;margin-left:-44px;font-size:22px;bottom:6%}
+.hp26_circle{width:clamp(86px,23cqw,104px);height:clamp(86px,23cqw,104px);font-size:clamp(22px,6cqw,28px);bottom:8%}
+.hp26_circle::before{width:12px;height:12px;top:calc(50% - 24px)}
+.hp26_circle[data-count]::after{font-size:10px}
 .hp26_find_head,.hp26_uq_head,.hp26_st_head{flex-direction:column;align-items:flex-start}
 .hp26_chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .hp26_chip{flex:0 0 auto}
@@ -143,16 +157,14 @@ html.hp26-teamdark .hp26_uqc_at,html.hp26-teamdark .hp26_uqc_d{color:rgba(255,25
 }
 
 .hp26_h2{font-family:"Rook Supply Treadstone Rounded",sans-serif;font-weight:400}
-.hp26_col{width:auto}
-.hp26 .hp26_intro{z-index:3;margin:0;font-weight:500;color:white;top:43%;text-shadow:0 1px 5px #000}
-.hp26 .hp26_hx{overflow:visible;z-index:5}
-.hp26_col:first-child{border-radius:var(--large-radius,24px) 0 0 var(--large-radius,24px)}
-.hp26_col:nth-child(3){border-radius:0 var(--large-radius,24px) var(--large-radius,24px) 0}
-.hp26_search{position:absolute;top:51%;width:min(540px,90%);left:50%;transform:translateX(-50%);z-index:6;color:var(--dark_gray,#181818)}
+.hp26 .hp26_intro{z-index:3;margin:0;font-weight:500;color:white;left:50%;right:auto;transform:translateX(-50%);width:min(376px,88%);text-shadow:0 1px 5px #000}
+.hp26_search{position:absolute;top:60.6%;width:min(571px,90%);left:50%;transform:translateX(-50%);z-index:6;color:var(--dark_gray,#181818)}
 .hp26_search form,.hp26_tools{display:flex;align-items:center;gap:6px}
-.hp26_search form{background:#fff;border-radius:40px;padding:6px;box-shadow:0 3px 22px #0002}
+.hp26_search form{background:#fff;border-radius:40px;padding:4px 4px 4px 16px;gap:4px;box-shadow:0 3px 22px #0002}
 .hp26_search input,.hp26_tools input{font:500 16px greycliff-cf,sans-serif;color:var(--dark_gray,#181818);flex:1;min-width:0;background:white;border:none;padding:12px 16px;border-radius:30px}
 .hp26_search button,.hp26_tools button{font:700 15px greycliff-cf,sans-serif;background:var(--dark_gray,#181818);color:white;border-radius:28px;padding:13px 20px}
+.hp26_search input{padding:0;height:40px;font-weight:500}
+.hp26_search button{height:40px;padding:0 24px;font-size:14px;white-space:nowrap;background:#000}
 .hp26_tools button[aria-pressed=false]{background:transparent;color:var(--dark_gray,#181818)}
 .hp26_tools input{border:1px solid #dedad4;max-width:460px;margin-right:auto}
 .hp26_tools{margin:20px 0 12px}
@@ -179,5 +191,5 @@ html.hp26-teamdark .hp26_uqc_at,html.hp26-teamdark .hp26_uqc_d{color:rgba(255,25
 .hp26 :focus-visible{outline:3px solid #4686d9;outline-offset:2px}
 @media(min-width:992px){
 .hp26_feat{padding:0 0 120px}.hp26_feat .hp26_feat_grid{max-width:none;padding:0;grid-template-columns:50% 1fr;gap:0}.hp26_feat_img{aspect-ratio:auto;height:calc(100vh - 4rem);margin:2rem}.hp26_feat_grid>div:last-child{padding:0 max(32px,calc((100vw - 1206px)/2 + 32px)) 0 48px}}
-@media(max-width:991px){.hp26_plan .hp26_wrap,.hp26_list{grid-template-columns:repeat(2,minmax(0,1fr))}.hp26_circle{width:116px;height:116px;margin-left:-58px}.hp26_search{top:53%}.hp26 .hp26_intro{top:41%}}
-@media(max-width:767px){.hp26 .hp26_intro{top:38%;font-size:16px;line-height:21px}.hp26_search{top:55%}.hp26_search button,.hp26_tools button{padding:12px 10px;font-size:13px}.hp26_search input,.hp26_tools input{padding:10px;font-size:16px}.hp26_circle{width:78px;height:78px;margin-left:-39px}.hp26_goods>a{width:100%}.hp26_goods>div{padding:24px}.hp26_chips{max-width:100%;gap:4px}.hp26_chip{padding:0 10px;gap:4px}.hp26_list{grid-template-columns:1fr;max-height:420px}.hp26_tools{flex-wrap:wrap}.hp26_tools input{flex-basis:100%;max-width:none}.hp26_pr{padding:12px 0}.hp26_plan .hp26_wrap{gap:8px}.hp26_pr_d{font-size:14px}.hp26_h2{overflow-wrap:anywhere}.hp26_st,.hp26_plan{padding-bottom:60px}}
+@media(max-width:991px){.hp26_plan .hp26_wrap,.hp26_list{grid-template-columns:repeat(2,minmax(0,1fr))}.hp26_search{top:52%}.hp26 .hp26_intro{top:40%}}
+@media(max-width:767px){.hp26 .hp26_intro{top:39%;font-size:16px;line-height:1.2}.hp26_search{top:52%}.hp26_search button{padding:0 12px;font-size:13px}.hp26_search input{padding:0;font-size:16px}.hp26_tools button{padding:12px 10px;font-size:13px}.hp26_tools input{padding:10px;font-size:16px}.hp26_goods>a{width:100%}.hp26_goods>div{padding:24px}.hp26_chips{max-width:100%;gap:4px}.hp26_chip{padding:0 10px;gap:4px}.hp26_list{grid-template-columns:1fr;max-height:420px}.hp26_tools{flex-wrap:wrap}.hp26_tools input{flex-basis:100%;max-width:none}.hp26_pr{padding:12px 0}.hp26_plan .hp26_wrap{gap:8px}.hp26_pr_d{font-size:14px}.hp26_h2{overflow-wrap:anywhere}.hp26_st,.hp26_plan{padding-bottom:60px}}
