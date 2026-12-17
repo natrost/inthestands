@@ -172,7 +172,6 @@ try {
     stadiumPin: '<svg viewBox="0 0 44 58" aria-hidden="true"><path d="M22 2C11 2 2 10.7 2 21.5 2 35.6 19.4 52.3 21 53.8a1.4 1.4 0 0 0 2 0C24.6 52.3 42 35.6 42 21.5 42 10.7 33 2 22 2z" fill="#181818" stroke="#fff" stroke-width="2.5"/>' +
       '<g transform="translate(10 9.5)" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M7 6.5c2 3 2 8 0 11M17 6.5c-2 3-2 8 0 11"/></g></svg>'
   };
-  var CHIP = { eat: 'Bars &amp; Restaurants', hotel: 'Lodging', see: 'Places of interest' };
   var WHAT = { eat: ' bars &amp; restaurants', hotel: ' places to stay', see: ' places of interest' };
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function typeLabel(p) { return p.type === 'eat' ? 'Bar &amp; restaurant' : p.type === 'hotel' ? 'Hotel' : esc(p.cat || 'Place of interest'); }
@@ -182,21 +181,34 @@ try {
     return d + ' to the ' + (isMLB ? 'ballpark' : 'stadium');
   }
 
-  // build the section in place of the two old ones
-  var sec = document.createElement('section');
-  sec.className = 'nb26';
-  sec.id = 'nearby';
-  // chips toggle: pick one kind, or several (e.g. bars and lodging together); All clears the selection
-  var chips = '<button type="button" class="nb26_chip" data-f="all" aria-pressed="true">All ' + places.length + '</button>';
-  if (kinds.length > 1) kinds.forEach(function (k) {
-    chips += '<button type="button" class="nb26_chip" data-f="' + k + '" aria-pressed="false"><i class="is-' + k + '"></i>' + CHIP[k] + ' ' + counts[k] + '</button>';
+  // Webflow owns the heading, filter labels and base card styles.
+  var sec = document.getElementById('nearby');
+  if (!sec) return;
+  var preview = sec.querySelector('.places_style_preview');
+  if (preview) preview.remove();
+  sec.querySelectorAll('.nb26_chip[data-f]').forEach(function (label) {
+    var key = label.dataset.f, all = key === 'all';
+    if (!all && (kinds.length < 2 || kinds.indexOf(key) === -1)) {
+      label.remove();
+      return;
+    }
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = label.className;
+    button.dataset.f = key;
+    button.setAttribute('aria-pressed', String(all));
+    if (!all) {
+      var marker = document.createElement('i');
+      marker.className = 'is-' + key;
+      button.appendChild(marker);
+    }
+    button.appendChild(document.createTextNode(label.textContent.trim() + ' ' + (all ? places.length : counts[key])));
+    label.replaceWith(button);
   });
-  sec.innerHTML =
-    '<div class="nb26_head"><h2 class="nb26_title">Places</h2><div class="nb26_chips">' + chips + '</div></div>' +
+  sec.insertAdjacentHTML('beforeend',
     '<div class="nb26_grid"><div class="nb26_list"><div class="nb26_status" aria-live="polite"></div></div>' +
     '<div class="nb26_mapwrap"><div class="nb26_map" role="region" aria-label="Map of nearby places"></div>' +
-    '<button type="button" class="nb26_redo">Search this area</button></div></div><div class="nb26_after"></div>';
-  (barsSec || lodgeSec).parentElement.insertBefore(sec, barsSec || lodgeSec);
+    '<button type="button" class="nb26_redo">Search this area</button></div></div><div class="nb26_after"></div>');
   document.documentElement.classList.add('nb26-on');
   var list = sec.querySelector('.nb26_list'), status = sec.querySelector('.nb26_status');
 
