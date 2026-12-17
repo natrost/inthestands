@@ -900,7 +900,24 @@ try {
       var ka = clean((a.querySelector('h4') || {}).textContent).toLowerCase(), kb = clean((b.querySelector('h4') || {}).textContent).toLowerCase();
       return (ka in rank ? rank[ka] : 9) - (kb in rank ? rank[kb] : 9);
     });
-    tiles.forEach(function (t) { t.classList.add('at26_card', 'at26_tile'); epw.appendChild(t); });
+    tiles.forEach(function (t) {
+      t.classList.add('at26_card', 'at26_tile');
+      // CMS rich text: bullet items begin with a bold "Allowed:", "Not allowed:" or "Note:".
+      // Enhance only explicit editorial labels; older freeform policy text remains unchanged.
+      t.querySelectorAll('.allowed_in_description li').forEach(function (li) {
+        var label = li.querySelector(':scope > strong:first-child, :scope > b:first-child');
+        if (!label) return;
+        var status = { 'allowed:': 'allow', 'not allowed:': 'deny', 'note:': 'note' }[clean(label.textContent).toLowerCase()];
+        if (!status) return;
+        li.classList.add('at26_policy_item', 'at26_policy_' + status);
+        label.classList.add('at26_policy_label');
+        var marker = el('span', 'at26_policy_mark');
+        marker.textContent = status === 'allow' ? '✓' : status === 'deny' ? '×' : '•';
+        marker.setAttribute('aria-hidden', 'true');
+        li.insertBefore(marker, li.firstChild);
+      });
+      epw.appendChild(t);
+    });
     var info = sec.querySelector('a.atg_info');
     if (info && vis(info)) info.classList.add('at26_info');
     [].slice.call(epw.children).forEach(function (c) { if (c.tagName === 'A') { c.classList.add('at26_info'); ep.appendChild(c); } });
