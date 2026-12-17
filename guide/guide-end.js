@@ -455,24 +455,23 @@ try {
     })();
   }
   // Preserve the original CMS answers and optional notes. Only offer useful disclosures.
+  // Designer owns headings and questions. Match card behavior by data-essential.
   var topics = {
-    'best way there': ["What's the best way to get there?", 'transit', 'Public transit details'],
-    'tickets': ['How do I access my tickets?'],
-    'arrive by': ['When do gates open?', 'entry_policy', 'Entry policies'],
-    'bag policy': ['What bags can I bring?', 'entry_policy', 'Full bag policy'],
-    'food & water': ['Can I bring food or water?', 'entry_policy', 'Food and drink rules'],
-    'parking': ['How much is parking?', 'driving', 'Driving and parking details']
+    transport: ['transit', 'Public transit details'],
+    tickets: [],
+    arrival: ['entry_policy', 'Entry policies'],
+    bags: ['entry_policy', 'Full bag policy'],
+    food: ['entry_policy', 'Food and drink rules'],
+    parking: ['driving', 'Driving and parking details']
   };
   var essentials = document.getElementById('essentials');
   if (essentials && !essentials.dataset.enhanced) {
     essentials.dataset.enhanced = 'true';
-    var title = essentials.querySelector('.ess26_title');
-    if (title) title.textContent = 'Gameday Essentials';
     var shown = 0;
     essentials.querySelectorAll('.ess26_card').forEach(function (card, index) {
       var label = card.querySelector('.ess26_label'), answer = card.querySelector('.ess26_answer');
-      var key = label ? label.textContent.trim().toLowerCase() : '';
-      if (['nearest airport', 'best value seats', 'closest hotel'].indexOf(key) !== -1 ||
+      var key = card.getAttribute('data-essential');
+      if (['airport', 'seats', 'hotel'].indexOf(key) !== -1 ||
           !answer || !answer.textContent.trim() || answer.classList.contains('w-dyn-bind-empty')) {
         card.hidden = true;
         return;
@@ -480,8 +479,7 @@ try {
       if (card.classList.contains('w-condition-invisible')) return;
       shown++;
       if (!Object.prototype.hasOwnProperty.call(topics, key)) return;
-      var topic = topics[key], target = topic[1] && document.getElementById(topic[1]);
-      label.textContent = topic[0];
+      var topic = topics[key], target = topic[0] && document.getElementById(topic[0]);
       var note = card.querySelector('.ess26_note');
       var panel = document.createElement('div');
       panel.className = 'ess26_detail';
@@ -492,8 +490,8 @@ try {
       if (target && target.offsetParent) {
         var link = document.createElement('a');
         link.className = 'ess26_go';
-        link.href = '#' + topic[1];
-        link.textContent = topic[2] + ' →';
+        link.href = '#' + topic[0];
+        link.textContent = topic[1] + ' →';
         link.addEventListener('click', go);
         panel.appendChild(link);
       }
@@ -501,7 +499,7 @@ try {
       var toggle = document.createElement('button');
       toggle.type = 'button';
       toggle.className = 'ess26_toggle';
-      toggle.setAttribute('aria-label', topic[0]);
+      toggle.setAttribute('aria-label', label && label.textContent.trim() || 'Show details');
       toggle.setAttribute('aria-controls', panel.id);
       toggle.setAttribute('aria-expanded', 'false');
       panel.hidden = true;
