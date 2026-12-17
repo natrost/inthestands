@@ -30,14 +30,14 @@
 .nb26_list .overview_overview{margin:0 0 8px}
 .nb26_status{font:500 14px greycliff-cf,sans-serif;color:#6b6b6b;display:flex;gap:10px;align-items:center}
 .nb26_status button{background:none;border:0;padding:0;font:700 14px greycliff-cf,sans-serif;text-decoration:underline;cursor:pointer;color:var(--ink)}
-.nb26_card{display:grid;grid-template-columns:132px 1fr;border:1px solid var(--line);transition:border-color .2s,box-shadow .2s;scroll-margin-top:90px}
+.nb26_card{border:1px solid var(--line);transition:border-color .2s,box-shadow .2s;scroll-margin-top:90px}
 .nb26_card.is-active{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
-.nb26_thumb{display:block;background-position:center;background-size:cover;background-repeat:no-repeat}
+
 .nb26_thumb.is-empty{display:flex;align-items:center;justify-content:center;background:#efe9df}
 .nb26_thumb.is-empty svg{width:36px;height:36px;opacity:.55}
 .nb26_card[data-type=eat] .nb26_thumb.is-empty{color:var(--eat)}.nb26_card[data-type=hotel] .nb26_thumb.is-empty{color:var(--hotel)}
-.nb26_body{font-family:greycliff-cf,sans-serif}
-.nb26_type{display:flex;align-items:center;gap:6px;letter-spacing:.06em}
+
+
 .nb26_type svg{width:16px;height:16px}
 .nb26_card[data-type=eat] .nb26_type{color:var(--eat)}.nb26_card[data-type=hotel] .nb26_type{color:var(--hotel)}
 .nb26_name{text-decoration:none}
@@ -66,7 +66,7 @@
 .nb26_card[data-type=see] .nb26_type,.nb26_card[data-type=see] .nb26_thumb.is-empty,.nb26_sheet_img[data-type=see],.nb26_sheet_body[data-type=see] .nb26_type{color:var(--see)}
 @media (max-width:991px){.nb26_grid{grid-template-columns:1fr}.nb26_mapwrap{order:-1;top:100px;height:42vh;z-index:3}}
 @media (max-width:767px){.nb26_mapwrap{top:97px}}
-@media (max-width:479px){.nb26_card{grid-template-columns:92px 1fr;gap:14px;padding:12px}.nb26_thumb{width:92px;height:92px;border-radius:12px}.nb26_name{font-size:17px}}
+
 /* Filter chips stay pinned under the subnav while the list scrolls; the map sticks just below them.
    The head wrapper steps aside (display:contents) so the chips can stick for the whole section.
    --nb26-sub / --nb26-chips are measured by the script at the end of this block.
