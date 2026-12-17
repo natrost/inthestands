@@ -38,6 +38,9 @@ html.hp26-page,html.hp26-page body{background:var(--sand,#faf7f2)}
 @media(min-width:992px){
   body:has(> .hp26) > .nav_wrapper,html.hp26-page body > .nav_wrapper{position:absolute;inset:0 0 auto;width:100%;background:transparent;z-index:600}
   html.hp26-page .nav26_bar,body:has(> .hp26) .nav26_bar{background:transparent}
+  /* Anchor the league dropdowns to the header, matching the guide component. */
+  .hp26-page .nav26_bar .subheader_dropdown_wrapper,body:has(> .hp26) .nav26_bar .subheader_dropdown_wrapper{position:static}
+  .hp26-page .nav26_bar .header_dropdown.w--open,body:has(> .hp26) .nav26_bar .header_dropdown.w--open{position:absolute}
   html.hp26-page body > .nav_wrapper::after,body:has(> .hp26) > .nav_wrapper::after{content:"";position:absolute;bottom:0;left:32px;right:32px;border-bottom:1px solid rgba(255,255,255,.85);pointer-events:none}
   .hp26-page .nav26_bar .nav26_logo_img,.hp26-page .nav26_bar .icon_external,.hp26-page .nav26_bar .nav26_search_button,body:has(> .hp26) .nav26_bar .nav26_logo_img,body:has(> .hp26) .nav26_bar .icon_external,body:has(> .hp26) .nav26_bar .nav26_search_button{filter:brightness(0) invert(1)}
   .hp26-page .nav26_bar :is(.nav26_league_text,.nav26_count,.nav26_extra,.nav26_search_input),body:has(> .hp26) .nav26_bar :is(.nav26_league_text,.nav26_count,.nav26_extra,.nav26_search_input){color:#fff}
