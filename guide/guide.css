@@ -19,9 +19,9 @@
 .nb26-on #BARS-RESTAURANTS,.nb26-on #LODGING{display:none}
 .nb26{width:100%;margin:24px 0 80px;scroll-margin-top:80px;--eat:#d9480f;--hotel:#1c5d99;--ink:#181818;--line:#ebe8e4}
 .nb26_head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px;flex-wrap:wrap}
-.nb26_title{font-family:"Rook Supply Treadstone Rounded",sans-serif;font-size:64px;line-height:1;letter-spacing:4px;text-transform:uppercase;margin:0;color:var(--ink)}
-.nb26_chips{display:flex;gap:8px;flex-wrap:wrap}
-.nb26_chip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:100px;border:1px solid var(--line);background:transparent;font:700 14px greycliff-cf,sans-serif;color:var(--ink);cursor:pointer}
+.nb26_title{font-family:"Rook Supply Treadstone Rounded",sans-serif}
+
+.nb26_chip{gap:8px;border:1px solid var(--line);background:transparent;font-family:greycliff-cf,sans-serif;color:var(--ink);cursor:pointer}
 .nb26_chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .nb26_chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .nb26_chip i.is-eat{background:var(--eat)}.nb26_chip i.is-hotel{background:var(--hotel)}
@@ -31,20 +31,20 @@
 .nb26_list .overview_overview{margin:0 0 8px}
 .nb26_status{font:500 14px greycliff-cf,sans-serif;color:#6b6b6b;display:flex;gap:10px;align-items:center}
 .nb26_status button{background:none;border:0;padding:0;font:700 14px greycliff-cf,sans-serif;text-decoration:underline;cursor:pointer;color:var(--ink)}
-.nb26_card{display:grid;grid-template-columns:132px 1fr;gap:20px;padding:16px;border:1px solid var(--line);border-radius:24px;transition:border-color .2s,box-shadow .2s;scroll-margin-top:90px}
+.nb26_card{display:grid;grid-template-columns:132px 1fr;border:1px solid var(--line);transition:border-color .2s,box-shadow .2s;scroll-margin-top:90px}
 .nb26_card.is-active{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
-.nb26_thumb{display:block;width:132px;height:132px;border-radius:16px;background:#ddd center/cover no-repeat}
+.nb26_thumb{display:block;background-position:center;background-size:cover;background-repeat:no-repeat}
 .nb26_thumb.is-empty{display:flex;align-items:center;justify-content:center;background:#efe9df}
 .nb26_thumb.is-empty svg{width:36px;height:36px;opacity:.55}
 .nb26_card[data-type=eat] .nb26_thumb.is-empty{color:var(--eat)}.nb26_card[data-type=hotel] .nb26_thumb.is-empty{color:var(--hotel)}
-.nb26_body{display:flex;flex-direction:column;gap:6px;min-width:0;font-family:greycliff-cf,sans-serif}
-.nb26_type{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.nb26_body{font-family:greycliff-cf,sans-serif}
+.nb26_type{display:flex;align-items:center;gap:6px;letter-spacing:.06em}
 .nb26_type svg{width:16px;height:16px}
 .nb26_card[data-type=eat] .nb26_type{color:var(--eat)}.nb26_card[data-type=hotel] .nb26_type{color:var(--hotel)}
-.nb26_name{font-size:20px;font-weight:900;line-height:1.15;color:var(--ink);text-decoration:none}
+.nb26_name{text-decoration:none}
 .nb26_name:hover{text-decoration:underline}
-.nb26_dist{font-size:14px;font-weight:500;color:#6b6b6b}
-.nb26_desc{font-size:15px;line-height:1.4;color:#333;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+
+.nb26_desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
 .nb26_links{display:flex;gap:16px;margin-top:4px;flex-wrap:wrap}
 .nb26_links a{font-size:14px;font-weight:700;color:var(--ink)}
 .nb26_mapwrap{position:sticky;top:73px;height:calc(100vh - 89px);border-radius:24px;overflow:hidden;background:#e9e5dc}
@@ -73,7 +73,8 @@
    --nb26-sub / --nb26-chips are measured by the script at the end of this block.
    On phones the chips stay on one row and swipe sideways, so they don't take two rows of screen. */
 .nb26 .nb26_head{display:contents}
-.nb26 .nb26_title{margin-bottom:12px}
+/* Hide the Designer style sample and suppress the section on empty guides. */
+#nearby .places_style_preview,html:not(.nb26-on) #nearby.nb26{display:none}
 .nb26 .nb26_chips{position:sticky;top:var(--nb26-sub,96px);z-index:6;background:#FAF7F1;padding:12px 0;margin-bottom:12px;box-shadow:0 1px 0 #EBE8E4}
 .nb26 .nb26_mapwrap{top:calc(var(--nb26-sub,96px) + var(--nb26-chips,64px))}
 @media (min-width:992px){.nb26 .nb26_mapwrap{height:calc(100vh - var(--nb26-sub,96px) - var(--nb26-chips,64px) - 16px)}}
@@ -147,7 +148,7 @@ html.nb26-lock,html.nb26-lock body{overflow:hidden}
 #essentials > .w-embed{position:absolute}
 #essentials .ess26_title{white-space:normal;overflow-wrap:anywhere}
 #essentials .ess26_grid{display:flex;flex-direction:column;gap:0}
-#essentials[hidden],#essentials [hidden],#essentials .ess26_card.w-condition-invisible,#essentials .ess26_card:has(.ess26_answer.w-dyn-bind-empty){display:none}
+#essentials[hidden],#essentials .ess26_card[hidden],#essentials [hidden],#essentials .ess26_card.w-condition-invisible,#essentials .ess26_card:has(.ess26_answer.w-dyn-bind-empty){display:none}
 #essentials .ess26_card{display:grid;position:relative;width:100%;box-sizing:border-box;grid-template-columns:minmax(0,4fr) minmax(0,5fr) 44px;column-gap:24px;align-items:center;padding:16px 0;border:0;border-top:1px solid rgba(255,255,255,.24);border-radius:0;background:none;min-height:0}
 #essentials .ess26_eyebrow{display:flex;margin:0;align-items:center;gap:12px}
 #essentials .ess26_icon{flex:none}
