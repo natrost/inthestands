@@ -217,8 +217,8 @@ html.nb26-lock,html.nb26-lock body{overflow:hidden}
    the page), subsections down the right as rows: small uppercase label on the left, the content beside it, a thin line
    between rows. */
 #GETTING_THERE.section_wrapper,#FAMILY.section_wrapper{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,910px);column-gap:48px;align-items:start}
-#GETTING_THERE > .section_heading,#FAMILY > .section_heading{grid-column:1;margin:0}
-#GETTING_THERE > .section_content,#FAMILY > .section_content{grid-column:2;min-width:0;margin-top:37px}
+#GETTING_THERE > .section_heading,#FAMILY > .section_heading{grid-column:1}
+#GETTING_THERE > .section_content,#FAMILY > .section_content{grid-column:2}
 #GETTING_THERE .main_content,#FAMILY .main_content{display:flex;flex-direction:column;gap:0}
 #GETTING_THERE .getting_there_content_wrapper,#FAMILY .getting_there_content_wrapper{position:relative;display:block;width:100%;box-sizing:border-box;margin:0;padding:var(--guide-row-spacing,32px) 0 var(--guide-row-spacing,32px) 280px;border:0;border-top:1px solid rgba(24,24,24,.15);border-radius:0;background:none;min-width:0}
 #GETTING_THERE .getting_there_content_wrapper:first-child,#FAMILY .getting_there_content_wrapper:first-child{border-top:0;padding-top:0}
@@ -236,7 +236,7 @@ html.nb26-lock,html.nb26-lock body{overflow:hidden}
 }
 @media (max-width:991px){
 #GETTING_THERE.section_wrapper,#FAMILY.section_wrapper{grid-template-columns:minmax(0,1fr);row-gap:var(--layout-gap,24px)}
-#GETTING_THERE > .section_content,#FAMILY > .section_content{grid-column:1;margin-top:0}
+#GETTING_THERE > .section_content,#FAMILY > .section_content{grid-column:1}
 #GETTING_THERE .getting_there_content_wrapper,#FAMILY .getting_there_content_wrapper{padding-left:220px}
 #GETTING_THERE .subsections_wrapper,#FAMILY .subsections_wrapper{width:180px}
 }
@@ -251,7 +251,7 @@ html.nb26-lock,html.nb26-lock body{overflow:hidden}
 #AT_THE_GAME.section_wrapper{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,910px);column-gap:48px;row-gap:0;align-items:start}
 #AT_THE_GAME > .section_content,#AT_THE_GAME .main_content,#AT_THE_GAME .ov26_atg{display:contents}
 #AT_THE_GAME > *,#AT_THE_GAME .main_content > *,#AT_THE_GAME .ov26_atg > *{grid-column:1 / -1;order:6;min-width:0}
-#AT_THE_GAME > .section_heading{grid-column:1;grid-row:1 / span 4;order:0;margin:0}
+#AT_THE_GAME > .section_heading{grid-column:1;grid-row:1 / span 4;order:0}
 #AT_THE_GAME #the_ballpark{grid-column:2;order:1;margin:37px 0 0;padding:0 0 48px}
 #AT_THE_GAME #entry_policy{grid-column:2;order:2}
 #AT_THE_GAME #seating{grid-column:2;order:3}
@@ -282,7 +282,7 @@ html.nb26-lock,html.nb26-lock body{overflow:hidden}
 }
 @media (max-width:991px){
 #AT_THE_GAME.section_wrapper{grid-template-columns:minmax(0,1fr);row-gap:0}
-#AT_THE_GAME > .section_heading{grid-column:1;grid-row:auto;margin-bottom:24px}
+#AT_THE_GAME > .section_heading{grid-column:1;grid-row:auto}
 #AT_THE_GAME #the_ballpark,#AT_THE_GAME #entry_policy,#AT_THE_GAME #seating,#AT_THE_GAME #featured_food_and_drink{grid-column:1}
 #AT_THE_GAME #the_ballpark{margin-top:0}
 #AT_THE_GAME .entry_policy_details,#AT_THE_GAME .seating_details{grid-template-columns:180px minmax(0,1fr);column-gap:40px}
@@ -302,14 +302,12 @@ html.nb26-lock,html.nb26-lock body{overflow:hidden}
 /* these three sections carried an old 32px right padding (16px left on phones) that pushed the centred column off centre */
 #GETTING_THERE.section_wrapper,#FAMILY.section_wrapper,#AT_THE_GAME.section_wrapper{padding-left:0;padding-right:0}
 #essentials .ess26_title{grid-column:1;grid-row:auto}
-#GETTING_THERE > .section_heading,#FAMILY > .section_heading,#AT_THE_GAME > .section_heading{grid-column:1;grid-row:auto;margin:0 0 80px}
+#GETTING_THERE > .section_heading,#FAMILY > .section_heading,#AT_THE_GAME > .section_heading{grid-column:1;grid-row:auto}
 #essentials .ess26_grid{grid-column:1}
-#GETTING_THERE > .section_content,#FAMILY > .section_content{grid-column:1;justify-self:center;width:100%;max-width:910px;margin-top:0}
+#GETTING_THERE > .section_content,#FAMILY > .section_content{grid-column:1}
 #AT_THE_GAME #the_ballpark,#AT_THE_GAME #entry_policy,#AT_THE_GAME #seating,#AT_THE_GAME #featured_food_and_drink{grid-column:1;justify-self:center;width:100%;max-width:910px;box-sizing:border-box}
 #AT_THE_GAME #the_ballpark{margin-top:0}
-@media (max-width:767px){
-#GETTING_THERE > .section_heading,#FAMILY > .section_heading,#AT_THE_GAME > .section_heading{margin-bottom:40px}
-}
+/* Heading margins and centered Getting There/Family content now belong to native Webflow combo classes: ov26_section_spacing and ov26_narrow. */
 /* row labels: same small uppercase label as Getting There at every size (the class gets much bigger on phones) */
 #AT_THE_GAME .entry_policy_titles{font:900 var(--guide-label-size,14px)/1.3 greycliff-cf,sans-serif;letter-spacing:0;text-transform:uppercase;margin:0}
 /* row icons (2026-12-10): Getting There, Family and Seating labels get the same 48px line icon in a ring as Essentials
