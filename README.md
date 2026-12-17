@@ -81,11 +81,20 @@ A few small style blocks still sit in other Webflow embeds on the template (nav,
 
 ### Figma full-bleed stadium hero — staging, 2026-12-17
 
-- Current staging pins: `guide.css` and `guide.js` both `92b90b36a497e1b7785d9e08a8edd84e1c21f713`, unchanged `guide-end.js` `738003fb99642f5eaebfa8e30f2df75f73a0b17a`. No production publish or merge.
+- Initial full-bleed staging pins (superseded below): `guide.css` and `guide.js` both `92b90b36a497e1b7785d9e08a8edd84e1c21f713`, unchanged `guide-end.js` `738003fb99642f5eaebfa8e30f2df75f73a0b17a`. No production publish or merge.
 - Native Webflow: revised existing `hero26_*` and `hero26.bleed26` classes for left-aligned white title, bold eyebrow, responsive spacing, full-bleed hero image, stats below the ticker, and light gallery arrows. Moved existing CMS stat wrapper after ticker (no rebinding). Added native `.hero26_dot.hero26_divider` combo to existing Team Color 1 node; CMS background remains bound. The first stats dot derives from that same color; second remains the original Team Color 2 binding. Header remains shared; desktop white-on-photo treatment is guide-scoped CSS, leaving dropdown contents unchanged. Existing gallery and carousel scripts remain unchanged.
 - Reused the existing fixed scroll photo, starting blurred/dimmed and sharpening over the scroll transition; existing Getting There sand, At the Game team color and Team Gear white fades retained. Full-width square sticky subnav in the new Figma direction. No additional image, CMS field, or library. Mobile layout values configured natively; the mobile global nav retains its previous treatment pending visual QA.
 - Desktop QA at 1363px: Cubs, San Diego FC, San Diego Wave FC display correct CMS heading, divider, colors, hero and active carousel. Cubs Color 1 #0e3386, Color 2 #cc3433; SDFC #06172b/#697b7c; Wave #0072ce/#f15a29. Cubs full-card Essentials navigation retained (6 linked cards); scroll photo reached blur 0 px, dim 0.8; next carousel arrow changed slide. MLB menu opened with readable sand background and dark labels. Long stadium name wraps naturally. Actual phone/tablet viewport QA remains pending.
 - Rollback: restore matching native classes and move the stats wrapper back inside hero content, remove divider combo from that element; restore `guide.css` to `738003fb99642f5eaebfa8e30f2df75f73a0b17a` and `guide.js` to `038eedd94d5b4bcea1cd62b687b0685bbdcd621e` together. Leave footer pin, current CMS bindings, other head/footer content and shared header intact.
+
+### Figma inset subnav, constant blur and aligned hero — staging, 2026-12-17
+
+- Current staging pins: `guide.css` and `guide.js` both `1d4c2d0070492ce59c655bc2b144ffb14076b220`, unchanged `guide-end.js` `738003fb99642f5eaebfa8e30f2df75f73a0b17a`. No production publish or merge.
+- Figma 783:1006: reused the native `subnav26` structure. 32px desktop side inset/corner radius; smaller responsive gutters. The existing scroll handler sets only `--sn-k` from the scope's position, easing to zero in the final 320px (or half a short viewport) before sticking. Supports reduced-motion preference. Existing section links, mobile menu and ticket CTA retained.
+- Background remains at 22px blur and 1.07 scale; only dim opacity transitions from .46 to .8. Sand, team-color and white fades unchanged.
+- Latest Figma 783:1003 positioning: changed only native `hero26_content` and `hero26_details` horizontal padding to `clamp(16px, 4vw, 32px)`. Title, eyebrow, stats and initial nav align to 32px desktop gutter; no CMS changes or new styles/classes/assets.
+- Desktop QA on Cubs at 1363px: 32px nav inset/radius initially, partial inset during scroll, 0px inset/radius/top when sticky, blur 22px at hero and Essentials; confirmed title and opened/capacity row align with the 32px inset nav. Phone/tablet visual QA pending.
+- Rollback this iteration: restore both CSS and JS to the initial full-bleed pin above; restore native left/right padding on `hero26_content` to 5.2% and `hero26_details` to 8%. Preserve the footer and other page code.
 
 ## home/
 
