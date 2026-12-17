@@ -30,10 +30,9 @@ Add `#map` to the URL to open straight to the map.
 
 ## guide/
 
-Stadium guide pages (`/overview/*`, the Overviews CMS template). All of the template's own code is here; Webflow only
-loads it (plus Swiper from its CDN).
+Stadium guide pages (`/overview/*`, the Overviews CMS template). Native Webflow owns the template's CMS content, layout, typography, variables and responsive styles wherever practical. This folder owns the remaining custom behavior and styles needed by that behavior.
 
-- `guide.css` — all the page styles. Last line of the template's **head** custom code, so it applies before the page paints.
+- `guide.css` — remaining custom guide styles and behavior-dependent CSS. Loaded in the template's **head** custom code, so it applies before the page paints. Avoid reintroducing overrides for native Webflow styles.
 - `guide.js` — scripts that run while the page is read. A plain `<script src>` (no `defer`) in the "ov26 page code"
   HtmlEmbed: the "More" group has to be built before Webflow's own script runs.
 - `guide-end.js` — scripts that run at the very end of the page (Places map + list, features carousel, Other Ballparks,
@@ -61,6 +60,14 @@ Template footer custom code:
 
 A few small style blocks still sit in other Webflow embeds on the template (nav, hero ticker, Essentials cards, upcoming games).
 
+### Native guide migration — staging, 2026-12-17
+
+- Branch: `cleanup/native-guide-typography`. Staging CSS pin: `4c1c54ce6b5af4da3066332759410a88b7b08418`. Prior CSS pin: `d82b7047956184b706ee653c1d23f31aaa397e18`. `guide.js` and `guide-end.js` were not changed; preserve their pins and load order. No production publish or merge was made.
+- Native `ess26_*`, `nb26_*`, and `subnav26_*` classes now own the migrated typography, Essentials row layout, Places card/thumbnail layout and sticky link sizing. Keep these properties in Designer, not duplicated in `guide.css`.
+- New scoped combos: `.section_heading.ov26_head.ov26_section_spacing` (Getting There, At the Game, Family; 80px bottom margin desktop, 40px at 767px and below); `.section_content.ov26_narrow` (Getting There and Family; 100% width, 910px max, centered, zero top margin). Other shared headings/content were deliberately not changed. External CSS retains grid placement and behavior-dependent rules.
+- Desktop staging QA: Chicago Cubs, San Diego FC, San Diego Wave FC verified on the new CSS pin; all three showed the expected 80px heading gap and 910px narrow columns. Cubs Essentials accordion opened, Places lodging filter selected, map rendered, Getting There jump link activated and scrolled to the heading. Mobile values saved in Webflow but the actual mobile viewport and 991–992px boundary remain to be tested.
+- Rollback: preserve the current Webflow styles and restore the prior CSS pin above as a reversible external CSS rollback, staging only. For an exact pre-migration layout rollback, restore the matching Webflow backup as well; never delete the new styles or overwrite other page changes without checking dependencies. The older stylesheet pin can override the native styles. Keep any other head/footer content intact.
+
 ## home/
 
 Homepage (`/`).
@@ -72,9 +79,7 @@ Homepage (`/`).
 
 ### Releasing a change
 
-Commit and push, then put the new commit hash (`git rev-parse HEAD`) in every Webflow URL for that folder (for guide/: head,
-embed and footer), then publish to the
-webflow.io staging site first and check it there before publishing to inthestands.co.
+Commit and push. For coupled CSS/JS/markup changes, pin the related resources to the tested commit together. For a CSS-only migration, update only the stylesheet pin; leave tested scripts unchanged. Publish to the webflow.io staging site first, check representative MLB, MLS and NWSL guides at desktop and mobile sizes, then obtain approval before publishing to inthestands.co.
 Pin by commit hash: jsDelivr caches each hash forever, and it can take a long time to notice new tags.
 
 `scripts/build-photos.py` rebuilds `photos.json` in the same order as each overview carousel (run it after changing stadium images).
