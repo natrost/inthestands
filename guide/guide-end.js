@@ -434,28 +434,14 @@ try {
   // Essentials cards link to the section with the full story (only when that section is on this team's page)
   var MORE = { 'best way there': 'transit', 'arrive by': 'entry_policy', 'bag policy': 'entry_policy', 'food & water': 'entry_policy',
     'parking': 'driving', 'nearest airport': 'airport', 'best value seats': 'seating', 'closest hotel': 'nearby' };
-  var bar = document.querySelector('.subnav26');
-  // land just below the sticky subnav. The click stops here so Webflow's own anchor scroll (which would put the
-  // section under the bar) doesn't also run; once the scroll stops, one nudge in case images above loaded mid-scroll.
   function go(e) {
-    var a = e.currentTarget, t = document.getElementById(a.getAttribute('href').slice(1));
-    if (!t) return;
+    var a = e.currentTarget, hash = a.getAttribute('href');
+    var target = document.getElementById(hash.slice(1));
+    // If the earlier guide script fails to load, leave the normal anchor behavior intact.
+    if (!target || typeof window.itsGuideScrollTo !== 'function') return;
     e.preventDefault();
     e.stopPropagation();
-    function gap() { return t.getBoundingClientRect().top - (bar ? bar.getBoundingClientRect().height : 0) - 16; }
-    window.scrollTo({ top: Math.max(0, window.pageYOffset + gap()), behavior: 'smooth' });
-    if (history.replaceState) history.replaceState(history.state, '', a.getAttribute('href'));
-    var last = -1, n = 0, stop = false;
-    function cancel() { stop = true; }
-    ['wheel', 'touchstart', 'keydown'].forEach(function (k) { window.addEventListener(k, cancel, { once: true, passive: true }); });
-    (function settle() {
-      setTimeout(function () {
-        if (stop || ++n > 20) return;
-        if (window.pageYOffset !== last) { last = window.pageYOffset; return settle(); }
-        var off = gap();
-        if (Math.abs(off) > 3) window.scrollTo({ top: Math.max(0, window.pageYOffset + off), behavior: 'smooth' });
-      }, 200);
-    })();
+    window.itsGuideScrollTo(target, hash);
   }
   [].forEach.call(document.querySelectorAll('#essentials .ess26_card'), function (card) {
     var label = card.querySelector('.ess26_label'), id = label && MORE[label.textContent.trim().toLowerCase()];
