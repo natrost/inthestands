@@ -104,6 +104,18 @@ A few small style blocks still sit in other Webflow embeds on the template (nav,
 - QA: all 76 guides loaded at 1440px. 74 converted with no CMS text left behind (372 cards, 40 callouts, 34 Kids free pills); Athletics and San Francisco Giants have no Family content and are unchanged. Checked visually on Cubs (dark blue), Pirates (gold, dark text), Nashville SC and Columbus Crew, plus Cubs at 375px (one column, no horizontal overflow).
 - Rollback: point `guide.css` and `guide-end.js` back to the previous pins in the entry above. Nothing else changed.
 
+### Getting There refresh — staging, 2026-12-17
+
+- Staging pins: `guide.css` and `guide-end.js` both at the commit that added this entry; unchanged `guide.js` `1d4c2d0070492ce59c655bc2b144ffb14076b220`. No production publish or merge.
+- Built by the "Getting There refresh" script at the end of `guide-end.js`; styles under "Getting There refresh" at the end of `guide.css`. No CMS or Designer changes; CMS content is moved, not copied.
+- Summary strip at the top: Transit (closest stop), Parking (cost estimate), Rideshare (first sentence) and Walk and bike (walkability, walk-from neighborhood). A trailing "(…)" in a value becomes the tile's second line. Tiles scroll to their row below the sticky subnav, like the Essentials links.
+- Rows reordered: transit, driving, rideshare, walk & bike, airport; Accessibility becomes a darker sand callout at the end. Row ids (`#transit`, `#driving`…) are unchanged, so Essentials and subnav links still land.
+- The short CMS fields move into one facts line per row with short labels (Closest stop, Lines, Parking, Walkability, Walk from). Sub-label colons are dropped.
+- Transit, Driving and Walk & bike get a Directions button (Google Maps, travel mode set) from the Overview latitude/longitude (`#nb26-lat`/`#nb26-lng`). External links show their hostname and an arrow, and open in a new tab.
+- No "Best" badge: there is no CMS field for the recommended way to get there.
+- QA: all 76 guides loaded at 1440px; every one converted with the same order, 4 tiles, 5 facts and 3 Directions buttons, and no horizontal overflow. Visually checked Cubs and Orioles (long transit values clamp to two lines in the tile) and Cubs at 375px (tiles two across). Tile jump lands 16px below the subnav.
+- Rollback: point `guide.css` and `guide-end.js` back to the Family cards pins (`6f85c673f3729d90c2bbd3ac6f260b9b489026b6`). Nothing else changed.
+
 ## home/
 
 Homepage (`/`).

@@ -729,3 +729,144 @@ try {
   sec.classList.add('fam26');
 })();
 } catch (e) { console.error(e); }
+
+try {
+/* Getting There refresh (2026-12-17): leads with the ways to get there and keeps every row the same shape.
+   - Rows go transit, driving, rideshare, walk & bike, airport; Accessibility becomes a callout at the end.
+   - A summary strip at the top shows one key fact per way to get there; each tile jumps to its row.
+   - Each row's short CMS fields (Closest stop, Parking...) move into one facts line with short labels.
+   - Transit, Driving and Walk & bike get a Directions button (Google Maps, from the Overview's latitude and
+     longitude). The external links say which site they open.
+   Webflow content is moved, not copied. Nothing changes if the section isn't there. Styles: "Getting There refresh". */
+(function () {
+  var sec = document.getElementById('GETTING_THERE');
+  if (!sec || sec.classList.contains('gt26')) return;
+  var stack = sec.querySelector('.ov26_row_stack');
+  if (!stack) return;
+  function row(id) { var r = document.getElementById(id); return r && stack.contains(r) && r.getClientRects().length ? r : null; }
+  var R = { transit: row('transit'), driving: row('driving'), rideshare: row('rideshare'), walk_bike: row('walk_bike'),
+    airport: row('airport'), accessibility: row('accessibility') };
+  if (!R.transit && !R.driving) return;
+  var SHORT = { 'closest transit stop/station': 'Closest stop', 'transit lines served': 'Lines', 'parking cost estimate': 'Parking',
+    'walkability score': 'Walkability', 'best neighborhood to walk from': 'Walk from' };
+  function clean(t) { return (t || '').replace(/\s+/g, ' ').replace(/:\s*$/, '').trim(); }
+  function esc(t) { return t.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // "$30–$50 (private lots near ballpark)" -> ["$30–$50", "private lots near ballpark"]
+  function splitParen(v) {
+    var m = v.match(/^([^()]+?)\s*\(([^()]+)\)$/);
+    return m ? [m[1], m[2]] : [v, ''];
+  }
+  var facts = {};
+  Object.keys(R).forEach(function (id) {
+    var r = R[id]; if (!r) return;
+    var items = [].filter.call(r.querySelectorAll('.getting_there_title_item:not(.vert)'), function (it) { return it.getClientRects().length; });
+    if (!items.length) return;
+    var line = document.createElement('div'); line.className = 'gt26_facts';
+    facts[id] = [];
+    items.forEach(function (it) {
+      var lab = it.querySelector('.text-block-56'); if (!lab) return;
+      var key = clean(lab.textContent).toLowerCase();
+      var val = clean([].map.call(it.children, function (c) { return c === lab ? '' : c.textContent; }).join(' '));
+      if (!val) return;
+      lab.textContent = SHORT[key] || clean(lab.textContent);
+      it.classList.add('gt26_fact');
+      line.appendChild(it);
+      facts[id].push({ key: key, val: val });
+    });
+    var label = r.querySelector('.subsections_wrapper');
+    if (line.children.length) r.insertBefore(line, label ? label.nextSibling : r.firstChild);
+    [].forEach.call(r.querySelectorAll('.gettingthere_sidebyside'), function (s) { if (!s.children.length) s.classList.add('gt26_gone'); });
+  });
+  [].forEach.call(sec.querySelectorAll('.getting_there_title_item.vert > .text-block-56, .div-block-139-copy > .text-block-56'), function (l) {
+    l.textContent = clean(l.textContent);
+  });
+  function fact(id, key) { var f = (facts[id] || []).filter(function (x) { return x.key === key; })[0]; return f ? f.val : ''; }
+
+  // Directions (Google Maps) and clearer external links
+  var lat = parseFloat((document.getElementById('nb26-lat') || {}).textContent);
+  var lng = parseFloat((document.getElementById('nb26-lng') || {}).textContent);
+  var hasLL = isFinite(lat) && isFinite(lng) && (lat || lng);
+  var MODES = { transit: ['transit', 'Transit directions'], driving: ['driving', 'Driving directions'], walk_bike: ['walking', 'Walking directions'] };
+  var ARROW = '<svg class="gt26_arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>';
+  var ROUTE = '<svg class="gt26_route" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4" cy="12" r="1.75"/><circle cx="12" cy="4" r="1.75"/><path d="M5.75 12H10a2 2 0 0 0 0-4H6a2 2 0 0 1 0-4h4.25"/></svg>';
+  Object.keys(R).forEach(function (id) {
+    var r = R[id]; if (!r) return;
+    var ext = [].filter.call(r.querySelectorAll('a.external_link'), function (a) { return a.getClientRects().length; });
+    if (!ext.length && !(hasLL && MODES[id])) return;
+    var bar = document.createElement('div'); bar.className = 'gt26_links';
+    if (hasLL && MODES[id]) {
+      var d = document.createElement('a');
+      d.className = 'gt26_dir';
+      d.href = 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lng + '&travelmode=' + MODES[id][0];
+      d.target = '_blank'; d.rel = 'noopener';
+      d.innerHTML = ROUTE + '<span>' + MODES[id][1] + '</span>';
+      bar.appendChild(d);
+    }
+    ext.forEach(function (a) {
+      var host = '';
+      try { host = new URL(a.href).hostname.replace(/^www\./, ''); } catch (e) {}
+      var txt = clean(a.textContent);
+      txt = txt.charAt(0).toUpperCase() + txt.slice(1).toLowerCase();
+      a.innerHTML = '<span>' + esc(txt) + '</span>' + (host ? '<span class="gt26_host">' + esc(host) + '</span>' : '') + ARROW;
+      if (!a.target) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.classList.add('gt26_ext');
+      bar.appendChild(a);
+    });
+    r.appendChild(bar);
+  });
+
+  // Order: the ways to get there first, then the airport, then Accessibility as a callout
+  ['transit', 'driving', 'rideshare', 'walk_bike', 'airport', 'accessibility'].forEach(function (id) { if (R[id]) stack.appendChild(R[id]); });
+  if (R.accessibility) R.accessibility.classList.add('gt26_callout');
+
+  // Summary strip
+  var bannerFirst = function (r) {
+    var rt = r && r.querySelector('.w-richtext'); if (!rt) return '';
+    var t = clean(rt.textContent), m = t.match(/^.*?[.!?](\s|$)/);
+    return (m ? m[0] : t).trim();
+  };
+  var tiles = [];
+  function tile(id, name, value, sub, prose) {
+    if (!R[id] || !(value || sub)) return;
+    tiles.push('<a class="gt26_tile" href="#' + id + '"><span class="gt26_tile_k">' + name + '</span>' +
+      '<span class="gt26_tile_v' + (prose ? ' is-prose' : '') + '">' + esc(value) + '</span>' +
+      (sub ? '<span class="gt26_tile_s">' + esc(sub) + '</span>' : '') + '</a>');
+  }
+  var stop = splitParen(fact('transit', 'closest transit stop/station'));
+  tile('transit', 'Transit', stop[0], stop[1] || fact('transit', 'transit lines served'));
+  var park = splitParen(fact('driving', 'parking cost estimate'));
+  tile('driving', 'Parking', park[0], park[1]);
+  tile('rideshare', 'Rideshare', bannerFirst(R.rideshare), '', true);
+  var walk = fact('walk_bike', 'walkability score'), from = splitParen(fact('walk_bike', 'best neighborhood to walk from'))[0];
+  tile('walk_bike', 'Walk and bike', walk, from && !/^not walkable/i.test(walk) ? 'From ' + from : '');
+  if (tiles.length > 1) {
+    var strip = document.createElement('nav'); strip.className = 'gt26_strip'; strip.setAttribute('aria-label', 'Ways to get there');
+    strip.innerHTML = tiles.join('');
+    stack.insertBefore(strip, stack.firstChild);
+    var bar = document.querySelector('.subnav26');
+    [].forEach.call(strip.querySelectorAll('a'), function (a) {
+      a.addEventListener('click', function (e) {
+        var t = document.getElementById(a.getAttribute('href').slice(1));
+        if (!t) return;
+        e.preventDefault(); e.stopPropagation();
+        function gap() { return t.getBoundingClientRect().top - (bar ? bar.getBoundingClientRect().height : 0) - 16; }
+        window.scrollTo({ top: Math.max(0, window.pageYOffset + gap()), behavior: 'smooth' });
+        if (history.replaceState) history.replaceState(history.state, '', a.getAttribute('href'));
+        var last = -1, n = 0, stopped = false;
+        ['wheel', 'touchstart', 'keydown'].forEach(function (k) { window.addEventListener(k, function () { stopped = true; }, { once: true, passive: true }); });
+        (function settle() {
+          setTimeout(function () {
+            if (stopped || ++n > 20) return;
+            if (window.pageYOffset !== last) { last = window.pageYOffset; return settle(); }
+            var off = gap();
+            if (Math.abs(off) > 3) window.scrollTo({ top: Math.max(0, window.pageYOffset + off), behavior: 'smooth' });
+          }, 200);
+        })();
+      });
+    });
+  }
+  var first = [].filter.call(stack.children, function (c) { return c.classList.contains('getting_there_content_wrapper') && c.getClientRects().length; })[0];
+  if (first) first.classList.add('gt26_first');
+  sec.classList.add('gt26');
+})();
+} catch (e) { console.error(e); }

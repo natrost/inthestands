@@ -606,3 +606,52 @@ html.atg26-dark #FAMILY.fam26 .fam26_card{background:rgba(255,255,255,.08);borde
 #FAMILY.fam26 .fam26_pill{border-radius:24px}
 #FAMILY.fam26 .ov26_row_stack{gap:40px}
 }
+
+/* Getting There refresh (2026-12-17): styles for the "Getting There refresh" script, which only takes effect once it
+   adds .gt26. Summary strip, one facts line per row, Directions and external-link buttons, Accessibility callout. */
+#GETTING_THERE.gt26 .gt26_strip{width:100%;align-self:stretch;box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:0 0 40px}
+#GETTING_THERE.gt26 .gt26_tile{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:20px;background:#fff;border:1px solid var(--darkest-sand,#ebe8e4);color:var(--dark_gray,#181818);text-decoration:none;transition:border-color .2s ease,transform .2s ease}
+#GETTING_THERE.gt26 .gt26_tile:hover,#GETTING_THERE.gt26 .gt26_tile:focus-visible{border-color:var(--dark_gray,#181818);transform:translateY(-2px);color:var(--dark_gray,#181818)}
+#GETTING_THERE.gt26 .gt26_tile_k{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+#GETTING_THERE.gt26 .gt26_tile_v{font-size:18px;font-weight:900;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#GETTING_THERE.gt26 .gt26_tile_v.is-prose{font-size:15px;font-weight:500;line-height:1.35;-webkit-line-clamp:3}
+#GETTING_THERE.gt26 .gt26_tile_s{font-size:14px;line-height:1.3;opacity:.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#GETTING_THERE.gt26 .getting_there_content_wrapper.gt26_first{border-top:0;padding-top:0}
+#GETTING_THERE.gt26 .gt26_first > .subsections_wrapper{top:0}
+#GETTING_THERE.gt26 .getting_there_content_wrapper:not(.gt26_first){border-top:1px solid rgba(24,24,24,.15);padding-top:32px}
+#GETTING_THERE.gt26 .getting_there_content_wrapper:not(.gt26_first):not(.gt26_callout) > .subsections_wrapper{top:32px}
+#GETTING_THERE.gt26 .gt26_facts{display:flex;flex-wrap:wrap;gap:12px 32px;margin:0 0 16px}
+#GETTING_THERE.gt26 .gt26_fact{display:flex;flex-direction:column;gap:2px;margin:0;min-width:0}
+#GETTING_THERE.gt26 .gt26_fact .text-block-56,#GETTING_THERE.gt26 .getting_there_title_item.vert .text-block-56,#GETTING_THERE.gt26 .div-block-139-copy .text-block-56{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin:0 0 2px}
+#GETTING_THERE.gt26 .gt26_fact > :not(.text-block-56){font-size:17.6px;font-weight:700;line-height:1.3}
+#GETTING_THERE.gt26 .getting_there_title_item.vert > :not(.text-block-56){font-size:17.6px;line-height:24px}
+#GETTING_THERE.gt26 .getting_there_title_item.vert,#GETTING_THERE.gt26 .div-block-139-copy{margin-top:16px}
+#GETTING_THERE.gt26 .gt26_gone{display:none}
+#GETTING_THERE.gt26 .gt26_links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+#GETTING_THERE.gt26 .gt26_links .external_link,#GETTING_THERE.gt26 .gt26_dir{display:inline-flex;align-items:center;gap:8px;margin:0;padding:10px 18px;border-radius:999px;font-size:15px;font-weight:700;line-height:1.2;text-decoration:none;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+#GETTING_THERE.gt26 .gt26_dir{background:var(--dark_gray,#181818);color:#fff;border:1px solid var(--dark_gray,#181818)}
+#GETTING_THERE.gt26 .gt26_dir:hover{background:#3a3a3a;color:#fff}
+#GETTING_THERE.gt26 .gt26_links .external_link{background:transparent;color:var(--dark_gray,#181818);border:1px solid rgba(24,24,24,.3)}
+#GETTING_THERE.gt26 .gt26_links .external_link:hover{border-color:var(--dark_gray,#181818);color:var(--dark_gray,#181818)}
+#GETTING_THERE.gt26 .gt26_host{font-weight:500;opacity:.6}
+#GETTING_THERE.gt26 .gt26_arrow,#GETTING_THERE.gt26 .gt26_route{width:16px;height:16px;flex:0 0 16px}
+#GETTING_THERE.gt26 .getting_there_content_wrapper.gt26_callout{margin-top:8px;border-top:0;padding:24px 24px 24px 280px;border-radius:24px;background:var(--darkest-sand,#ebe8e4)}
+#GETTING_THERE.gt26 .gt26_callout > .subsections_wrapper{top:24px;left:24px}
+#GETTING_THERE.gt26 .gt26_callout .ov26_lic{background:#fff;border-color:#fff}
+@media (min-width:992px) and (max-width:1279px){
+#GETTING_THERE.gt26 .getting_there_content_wrapper.gt26_callout{padding-left:212px}
+}
+@media (max-width:991px){
+#GETTING_THERE.gt26 .getting_there_content_wrapper.gt26_callout{padding:20px}
+#GETTING_THERE.gt26 .gt26_callout > .subsections_wrapper{top:auto;left:auto}
+}
+@media (max-width:767px){
+#GETTING_THERE.gt26 .gt26_strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:32px}
+#GETTING_THERE.gt26 .gt26_tile{padding:14px;border-radius:16px}
+#GETTING_THERE.gt26 .gt26_tile_v{font-size:16px}
+#GETTING_THERE.gt26 .gt26_tile_v.is-prose{font-size:14px}
+#GETTING_THERE.gt26 .gt26_facts{gap:12px 24px}
+#GETTING_THERE.gt26 .gt26_fact > :not(.text-block-56){font-size:16px}
+#GETTING_THERE.gt26 .gt26_links .external_link,#GETTING_THERE.gt26 .gt26_dir{font-size:14px;padding:10px 16px}
+}
+@media (prefers-reduced-motion:reduce){#GETTING_THERE.gt26 .gt26_tile{transition:none}#GETTING_THERE.gt26 .gt26_tile:hover{transform:none}}
