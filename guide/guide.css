@@ -679,14 +679,24 @@ html #AT_THE_GAME.at26 .at26_card.at26_card.at26_card.at26_card.at26_card,html #
 html.atg26-dark #AT_THE_GAME.at26 .at26_card .at_the_game_icon{filter:none}
 html.atg26-dark #AT_THE_GAME.at26 .at26_card .ov26_lic,html.atg26-dark #AT_THE_GAME.at26 .at26_card .icon_wrapper{border-color:var(--darkest-sand,#ebe8e4)}
 #AT_THE_GAME.at26 .at26_card .ov26_row_label{position:static;margin:0}
-#AT_THE_GAME.at26 .at26_entry{display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:stretch;padding:0 24px;background:#fff;border:1px solid var(--darkest-sand,#ebe8e4);border-radius:24px}
-#AT_THE_GAME.at26 .at26_tile{display:grid;grid-template-columns:minmax(144px,200px) minmax(0,1fr);gap:24px;align-items:center;padding:20px 0;border:0;border-top:1px solid var(--darkest-sand,#ebe8e4);border-radius:0;background:transparent}
-#AT_THE_GAME.at26 .at26_tile:first-child{border-top:0}
-#AT_THE_GAME.at26 .at26_entry .at26_tile + .at26_tile{border-top-color:var(--darkest-sand,#ebe8e4)}
+#AT_THE_GAME.at26 .at26_entry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch;padding:0;background:transparent;border:0}
+#AT_THE_GAME.at26 .at26_tile{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:20px 24px;border:1px solid var(--darkest-sand,#ebe8e4);border-radius:24px;background:#fff;width:auto}
+#AT_THE_GAME.at26 .at26_tile:first-child{border-top:1px solid var(--darkest-sand,#ebe8e4);padding-top:20px}
 #AT_THE_GAME.at26 .at26_tile > *{grid-column:auto !important;grid-row:auto !important;margin:0}
 #AT_THE_GAME.at26 .at26_tile{order:0 !important;grid-area:auto !important}
-#AT_THE_GAME.at26 .at26_tile .entry_policy_icon_wrapper{display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left;margin:0;width:auto}
-#AT_THE_GAME.at26 .at26_tile .allowed_in_description p{font-size:16px;line-height:1.5}
+#AT_THE_GAME.at26 .at26_tile .entry_policy_icon_wrapper{display:flex;align-items:center;justify-content:flex-start;gap:8px;text-align:left;margin:0;width:auto}
+#AT_THE_GAME.at26 .at26_tile .entry_policy_icon_wrapper .icon_wrapper{width:18px;height:18px;flex:0 0 18px;border:0;background:transparent;padding:0}
+#AT_THE_GAME.at26 .at26_tile .entry_policy_icon_wrapper .at_the_game_icon{max-width:100%;max-height:100%;height:auto;width:auto}
+#AT_THE_GAME.at26 .at26_tile .entry_policy_titles{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;opacity:.75}
+#AT_THE_GAME.at26 .at26_tile .allowed_in_description{width:100%;min-width:0}
+#AT_THE_GAME.at26 .at26_tile .allowed_in_description p,#AT_THE_GAME.at26 .at26_tile .allowed_in_description li{font-size:16px;line-height:1.45}
+#AT_THE_GAME.at26 .at26_tile .allowed_in_description ul:has(> .at26_policy_item){list-style:none;padding:0;margin:0}
+#AT_THE_GAME.at26 .at26_tile .at26_policy_item{position:relative;list-style:none;padding:0 0 0 22px;margin:0 0 5px;overflow-wrap:anywhere}
+#AT_THE_GAME.at26 .at26_tile .at26_policy_item:last-child{margin-bottom:0}
+#AT_THE_GAME.at26 .at26_tile .at26_policy_label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#AT_THE_GAME.at26 .at26_tile .at26_policy_mark{position:absolute;top:0;left:0;width:16px;text-align:center;font-weight:700;font-size:16px;line-height:1.45}
+html #AT_THE_GAME.at26 .at26_card.at26_card.at26_card.at26_card.at26_card .at26_policy_allow > .at26_policy_mark{color:#2e7d32}
+html #AT_THE_GAME.at26 .at26_card.at26_card.at26_card.at26_card.at26_card .at26_policy_deny > .at26_policy_mark{color:#c62828}
 #AT_THE_GAME.at26 .at26_info{display:inline-flex;margin-top:16px}
 #AT_THE_GAME.at26 .at26_fly{display:flex;align-items:center;gap:20px;width:100%;padding:12px 24px 12px 12px;font:inherit;text-align:left;cursor:pointer;transition:border-color .2s ease}
 #AT_THE_GAME.at26 .at26_fly:hover,#AT_THE_GAME.at26 .at26_fly:focus-visible{border-color:var(--dark_gray,#181818)}
@@ -726,7 +736,8 @@ html #AT_THE_GAME.at26 .at26_card.at26_card.at26_card.at26_card.at26_card .at26_
 #AT_THE_GAME.at26 .ov26_food_item{padding:24px;border-radius:24px}
 #AT_THE_GAME.at26 .at26_loc{display:block;margin:0 0 8px;font-size:12px;font-weight:900;letter-spacing:.06em;line-height:1.4;text-transform:uppercase;opacity:.75}
 @media (max-width:991px){
-#AT_THE_GAME.at26 .at26_entry,#AT_THE_GAME.at26 .at26_seats,#AT_THE_GAME.at26 .at26_notes{grid-template-columns:minmax(0,1fr)}
+#AT_THE_GAME.at26 .at26_seats,#AT_THE_GAME.at26 .at26_notes{grid-template-columns:minmax(0,1fr)}
+#AT_THE_GAME.at26 .at26_tile,#AT_THE_GAME.at26 .at26_tile:first-child{padding:16px 18px}
 #AT_THE_GAME.at26 #featured_food_and_drink .ov26_food{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:767px){
@@ -736,7 +747,7 @@ html #AT_THE_GAME.at26 .at26_card.at26_card.at26_card.at26_card.at26_card .at26_
 #AT_THE_GAME.at26 .at26_flytitle{font-size:17px}
 #AT_THE_GAME.at26 .at26_flysub{font-size:14px}
 #AT_THE_GAME.at26 .at26_card{padding:16px 18px}
-#AT_THE_GAME.at26 .at26_entry{padding:0 18px}
-#AT_THE_GAME.at26 .at26_tile{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px 0}
+#AT_THE_GAME.at26 .at26_entry{grid-template-columns:minmax(0,1fr)}
+#AT_THE_GAME.at26 .at26_tile{gap:10px}
 }
 @media (prefers-reduced-motion:reduce){#AT_THE_GAME.at26 .at26_chev,#AT_THE_GAME.at26 .at26_why summary svg{transition:none}}
