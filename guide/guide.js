@@ -302,7 +302,13 @@ try {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) p = p >= .5 ? 1 : 0;
     // The CSS keeps blur and scale fixed; only the dim overlay changes on scroll.
     L.style.setProperty('--bg26-dim', (.46 + .34*p).toFixed(3));
-    if (nav) { nav.style.setProperty('--sn-k', '0'); nav.style.setProperty('--sn-x', '0px'); }
+    if (nav) {
+      // Expand during the last 320px (or half a short viewport) before the scope reaches the sticky top.
+      // Measure the scope, not the sticky bar, so the progress is stable even after the bar sticks.
+      var k = ease(clamp(nav.parentElement.getBoundingClientRect().top / Math.min(vh * .5, 320)));
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) k = k > .5 ? 1 : 0;
+      nav.style.setProperty('--sn-k', k.toFixed(4));
+    }
     // fade to sand: while Getting There's top moves from 90% to 70% of the window height (2026-12-10: was 85% to 35%)
     var q = gt ? ease(clamp((vh * 0.9 - gt.getBoundingClientRect().top) / (vh * 0.2))) : 0;
     if (Math.abs(q - lastQ) > 0.001) {
