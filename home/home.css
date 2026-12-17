@@ -34,17 +34,15 @@ html.hp26-page,html.hp26-page body{background:var(--sand,#faf7f2)}
 .hp26_hpre em{font-style:italic}
 .hp26_hh1{margin:0;margin-top:-.12em;font:400 calc(173.694 * var(--u))/1 "Rook Supply Treadstone Rounded",sans-serif;text-transform:uppercase;text-align:center}
 
-/* White nav floats above Home only; the shared Webflow nav and dropdowns stay intact. */
+/* Home uses the same native header dimensions and placement as the stadium guides. Only the hero overlay treatment is page-specific. */
 @media(min-width:992px){
   body:has(> .hp26) > .nav_wrapper,html.hp26-page body > .nav_wrapper{position:absolute;inset:0 0 auto;width:100%;background:transparent;z-index:600}
-  html.hp26-page .nav26_bar,body:has(> .hp26) .nav26_bar{height:115px;background:transparent}
-  .hp26-page .nav26_bar::after,body:has(> .hp26) .nav26_bar::after{content:"";height:1px;position:absolute;left:32px;right:32px;bottom:0;background:rgba(255,255,255,.65);pointer-events:none}
+  html.hp26-page .nav26_bar,body:has(> .hp26) .nav26_bar{background:transparent}
+  html.hp26-page body > .nav_wrapper::after,body:has(> .hp26) > .nav_wrapper::after{content:"";position:absolute;bottom:0;left:32px;right:32px;border-bottom:1px solid rgba(255,255,255,.85);pointer-events:none}
   .hp26-page .nav26_bar .nav26_logo_img,.hp26-page .nav26_bar .icon_external,.hp26-page .nav26_bar .nav26_search_button,body:has(> .hp26) .nav26_bar .nav26_logo_img,body:has(> .hp26) .nav26_bar .icon_external,body:has(> .hp26) .nav26_bar .nav26_search_button{filter:brightness(0) invert(1)}
   .hp26-page .nav26_bar :is(.nav26_league_text,.nav26_count,.nav26_extra,.nav26_search_input),body:has(> .hp26) .nav26_bar :is(.nav26_league_text,.nav26_count,.nav26_extra,.nav26_search_input){color:#fff}
-  .hp26-page .nav26_bar .nav26_count,body:has(> .hp26) .nav26_bar .nav26_count{font-size:12px}
-  .hp26-page .nav26_bar .nav26_search_input,body:has(> .hp26) .nav26_bar .nav26_search_input{border-color:#fff;background:transparent}
+   .hp26-page .nav26_bar .nav26_search,body:has(> .hp26) .nav26_bar .nav26_search{border-color:rgba(255,255,255,.7)}
   .hp26-page .nav26_bar .nav26_search_input::placeholder,body:has(> .hp26) .nav26_bar .nav26_search_input::placeholder{color:#fff;opacity:1}
-  .hp26-page .nav26_bar .header_dropdown.w--open{top:115px}
 }
 /* team colour layer for the featured stadium (fixed, behind the content) */
 .hp26_bg{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;pointer-events:none}
