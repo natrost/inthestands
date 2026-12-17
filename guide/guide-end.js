@@ -871,7 +871,7 @@ try {
 })();
 } catch (e) { console.error(e); }
 
-/* At the Game editorial sequence: existing Unique carousel leads, followed by flyover, seating, food, supporters, compact entry policies. */
+/* At the Game editorial sequence: entry policies first, then existing Unique carousel, flyover, seating, food and supporters. */
 (function () {
   var sec = document.getElementById('AT_THE_GAME');
   if (!sec || sec.classList.contains('at26')) return;
@@ -998,16 +998,22 @@ try {
   var sup = document.getElementById('supporters');
   if (sup && sec.contains(sup)) wrap.appendChild(sup);
 
-  // Preserve the full-width feature carousel, including its existing event handlers and CMS content.
+  // Entry policies come first; preserve the full-width feature carousel immediately afterward.
+  // Move existing DOM nodes only, keeping their event handlers, links and CMS content.
   var feature = document.getElementById('ballpark_features');
   var lead = feature && sec.contains(feature) && feature.classList.contains('sf26-on') && vis(feature);
+  var preceding = head;
   if (lead) {
+    if (ep && ep.parentNode === wrap) {
+      var intro = el('div', 'at26_wrap at26_intro');
+      intro.appendChild(ep);
+      head.parentNode.insertBefore(intro, head.nextSibling);
+      preceding = intro;
+    }
     feature.classList.add('at26_lead');
-    head.parentNode.insertBefore(feature, head.nextSibling);
+    head.parentNode.insertBefore(feature, preceding.nextSibling);
+    preceding = feature;
   }
-  // Actual DOM order keeps anchor navigation, screen readers and keyboard navigation in sync.
-  if (ep && ep.parentNode === wrap) wrap.appendChild(ep);
-  var preceding = lead ? feature : head;
   head.parentNode.insertBefore(wrap, preceding.nextSibling);
   sec.classList.add('at26');
 })();
