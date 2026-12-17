@@ -268,7 +268,7 @@ try {
 
 try {
 /* Scroll photo (Figma 783:1003). One full-bleed photo sits behind the hero and its carousel.
-   It sharpens as the hero leaves the viewport; the intro and Essentials retain the existing dark backdrop,
+   The blur stays constant as the hero leaves the viewport; the intro and Essentials retain the dark backdrop,
    and Getting There still fades to sand. The CMS-bound eyebrow divider also supplies the primary stats dot. */
 (function () {
   var hero = document.querySelector('.hero26.bleed26'), card = hero && hero.querySelector('.hero26_card');
@@ -300,8 +300,7 @@ try {
     var vh = window.innerHeight, r = hero.getBoundingClientRect();
     var p = ease(clamp((vh - r.bottom) / (vh * 0.8)));
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) p = p >= .5 ? 1 : 0;
-    L.style.setProperty('--bg26-blur', (22 * (1-p)).toFixed(2) + 'px');
-    L.style.setProperty('--bg26-scale', (1 + .07 * (1-p)).toFixed(3));
+    // The CSS keeps blur and scale fixed; only the dim overlay changes on scroll.
     L.style.setProperty('--bg26-dim', (.46 + .34*p).toFixed(3));
     if (nav) { nav.style.setProperty('--sn-k', '0'); nav.style.setProperty('--sn-x', '0px'); }
     // fade to sand: while Getting There's top moves from 90% to 70% of the window height (2026-12-10: was 85% to 35%)
