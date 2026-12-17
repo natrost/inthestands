@@ -180,11 +180,11 @@ html.nb26-lock,html.nb26-lock body{overflow:hidden}
 /* active section: 6px dot whose top sits 8px below the link text (text box = 1em centred in the link) */
 .subnav26 .subnav26_links .subnav26_link{position:relative}
 .subnav26 .subnav26_links .subnav26_link.w--current::after{content:"";position:absolute;left:50%;top:calc(50% + .5em + 8px);width:6px;height:6px;margin-left:-3px;border-radius:50%;background:currentColor;pointer-events:none}
-/* hover: a line grows under the link from the left, and on roll-off shrinks toward the right (same as the team name
-   link). Uses ::before because ::after is the current-section dot. Replaces Webflow's plain hover underline. */
-.subnav26 .subnav26_links .subnav26_link:hover{text-decoration:none}
-.subnav26 .subnav26_links .subnav26_link::before{content:"";position:absolute;left:0;right:0;top:calc(50% + .5em + 1px);height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right center;transition:transform .3s ease;pointer-events:none}
-.subnav26 .subnav26_links .subnav26_link:hover::before,.subnav26 .subnav26_links .subnav26_link:focus-visible::before{transform:scaleX(1);transform-origin:left center}
+/* Keep the underline at a fixed 2px through enter, hold and exit. Animate width rather than a fractional-height transform layer.
+   It grows from the left and shrinks toward the right. ::after remains reserved for the active-section dot. */
+.subnav26 .subnav26_links .subnav26_link:is(:hover,:focus-visible){text-decoration:none}
+.subnav26 .subnav26_links .subnav26_link::before{content:"";position:absolute;right:0;top:calc(50% + .5em + 1px);width:0;height:2px;background:currentColor;transition:width .3s ease;pointer-events:none}
+.subnav26 .subnav26_links .subnav26_link:hover::before,.subnav26 .subnav26_links .subnav26_link:focus-visible::before{left:0;right:auto;width:100%}
 @media (prefers-reduced-motion:reduce){.subnav26 .subnav26_links .subnav26_link::before{transition:none}}
 /* phones: the subnav is just the current section's name + the dropdown; no "Jump to", team/stadium or ticket button
    in the bar. The ticket button is copied to the foot of the dropdown (script at the bottom of this embed). */
@@ -569,8 +569,8 @@ html.atg26-dark #supporters .div-block-112,html.atg26-dark #supporters .subsecti
    shrinks toward the right (transform-origin swaps sides). */
 a.subnav26_team,a.subnav26_team:hover,a.subnav26_team:focus{color:#fff;text-decoration:none;cursor:pointer}
 a.subnav26_team .subnav26_name{position:relative;align-self:flex-start}
-a.subnav26_team .subnav26_name::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right center;transition:transform .3s ease}
-a.subnav26_team:hover .subnav26_name::after,a.subnav26_team:focus-visible .subnav26_name::after{transform:scaleX(1);transform-origin:left center}
+a.subnav26_team .subnav26_name::after{content:"";position:absolute;right:0;bottom:-1px;width:0;height:2px;background:currentColor;transition:width .3s ease;pointer-events:none}
+a.subnav26_team:hover .subnav26_name::after,a.subnav26_team:focus-visible .subnav26_name::after{left:0;right:auto;width:100%}
 @media (prefers-reduced-motion:reduce){a.subnav26_team .subnav26_name::after{transition:none}}
 
 /* Family cards (2026-12-17): styles for the "Family cards" script, which only runs its changes once it adds .fam26.
