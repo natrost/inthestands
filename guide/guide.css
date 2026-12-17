@@ -664,7 +664,9 @@ html.atg26-dark #FAMILY.fam26 .fam26_card{background:rgba(255,255,255,.08);borde
 #AT_THE_GAME.at26 .at26_wrap{width:100%;max-width:1200px;margin:0 auto;box-sizing:border-box}
 #AT_THE_GAME.at26 .at26_wrap > section,#AT_THE_GAME.at26 #entry_policy,#AT_THE_GAME.at26 #seating,#AT_THE_GAME.at26 #featured_food_and_drink,#AT_THE_GAME.at26 #supporters{width:100%;max-width:none;margin-left:0;margin-right:0;justify-self:auto;box-sizing:border-box}
 #AT_THE_GAME.at26 #ballpark_features.at26_lead{margin-top:0;padding-top:0;border-top:0;max-width:none}
-#AT_THE_GAME.at26 .at26_wrap > :first-child{margin-top:0;padding-top:0;border-top:0}
+#AT_THE_GAME.at26 .at26_lead + .at26_wrap{margin-top:48px}
+@media(max-width:767px){#AT_THE_GAME.at26 .at26_lead + .at26_wrap{margin-top:32px}}
+#AT_THE_GAME.at26 .at26_wrap > :first-child,#AT_THE_GAME.at26 .at26_wrap > section[id]:first-child{margin-top:0;padding-top:0;border-top:0}
 #AT_THE_GAME.at26 #entry_policy{margin-top:40px}
 #AT_THE_GAME.at26 .at26_flysec{padding:32px 0 0}
 #AT_THE_GAME.at26 #seating,#AT_THE_GAME.at26 #featured_food_and_drink,#AT_THE_GAME.at26 #supporters{margin-top:40px}
@@ -677,6 +679,7 @@ html.atg26-dark #AT_THE_GAME.at26 .at26_card .ov26_lic,html.atg26-dark #AT_THE_G
 #AT_THE_GAME.at26 .at26_entry{display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:stretch;padding:0 24px;background:#fff;border:1px solid var(--darkest-sand,#ebe8e4);border-radius:24px}
 #AT_THE_GAME.at26 .at26_tile{display:grid;grid-template-columns:minmax(144px,200px) minmax(0,1fr);gap:24px;align-items:center;padding:20px 0;border:0;border-top:1px solid var(--darkest-sand,#ebe8e4);border-radius:0;background:transparent}
 #AT_THE_GAME.at26 .at26_tile:first-child{border-top:0}
+#AT_THE_GAME.at26 .at26_entry .at26_tile + .at26_tile{border-top-color:var(--darkest-sand,#ebe8e4)}
 #AT_THE_GAME.at26 .at26_tile > *{grid-column:auto !important;grid-row:auto !important;margin:0}
 #AT_THE_GAME.at26 .at26_tile{order:0 !important;grid-area:auto !important}
 #AT_THE_GAME.at26 .at26_tile .entry_policy_icon_wrapper{display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left;margin:0;width:auto}
