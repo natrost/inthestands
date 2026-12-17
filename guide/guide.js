@@ -241,21 +241,6 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 } catch (e) { console.error(e); }
 
-try {
-document.addEventListener('DOMContentLoaded', function () {
-  var h = document.querySelector('.hero26.bleed26'), c = h && h.querySelector('.hero26_content');
-  if (!c) return;
-  function set() {
-    // where the photo card starts: just below the opened/capacity row plus --hero26-gap (long stadium names wrap)
-    var gap = parseFloat(getComputedStyle(h).getPropertyValue('--hero26-gap')) || 96;
-    h.style.setProperty('--hero26-top', Math.round(c.getBoundingClientRect().bottom - h.getBoundingClientRect().top + gap) + 'px');
-  }
-  set();
-  window.addEventListener('resize', set);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
-});
-} catch (e) { console.error(e); }
-
 /* ========== was: "ov26 page code" embed ========== */
 
 try {
@@ -282,16 +267,17 @@ try {
 } catch (e) { console.error(e); }
 
 try {
-/* Scroll photo (2026-12, Figma 76:3). A fixed copy of the hero photo sits inside the hero (above the hero's sand, below
-   its marquee, slides and arrows). It's clipped to the hero card, then as the card nears the top it grows to the whole
-   window; the intro and Essentials scroll over it. As Getting There comes in, the photo fades to sand and that section
-   fades in. Styles: the "Scroll photo" block above. */
+/* Scroll photo (Figma 783:1003). One full-bleed photo sits behind the hero and its carousel.
+   It sharpens as the hero leaves the viewport; the intro and Essentials retain the existing dark backdrop,
+   and Getting There still fades to sand. The CMS-bound eyebrow divider also supplies the primary stats dot. */
 (function () {
   var hero = document.querySelector('.hero26.bleed26'), card = hero && hero.querySelector('.hero26_card');
   var src = card && card.querySelector('.hero26_bg'), zone = document.querySelector('.bg26_zone');
   var gt = document.getElementById('GETTING_THERE');
   var nav = document.querySelector('.subnav26_scope .subnav26');
-  if (!src || !zone || !(window.CSS && CSS.supports && CSS.supports('clip-path', 'inset(0 0 0 0 round 4px)'))) return;
+  var primary = hero && hero.querySelector('.hero26_eyebrow .hero26_dot');
+  if (primary) hero.style.setProperty('--hero26-primary', getComputedStyle(primary).backgroundColor);
+  if (!src || !zone || !src.src) return;
   var L = document.createElement('div');
   L.className = 'bg26';
   L.setAttribute('aria-hidden', 'true');
@@ -311,15 +297,13 @@ try {
   var queued = false, lastQ = -1;
   function draw() {
     queued = false;
-    var vh = window.innerHeight, vw = document.documentElement.clientWidth, r = card.getBoundingClientRect();
-    // grow: starts once the card's top reaches ~120px (just under the subnav), done 60% of a window-height later
-    var start = Math.min(120, vh * 0.15);
-    var p = ease(clamp((start - r.top) / (vh * 0.6))), k = 1 - p;
-    var rad = (parseFloat(getComputedStyle(card).borderTopLeftRadius) || 0) * k;
-    var top = Math.min(vh, Math.max(0, r.top)) * k;
-    if (nav) { nav.style.setProperty('--sn-k', k.toFixed(3)); nav.style.setProperty('--sn-x', (Math.max(0, r.left) * k).toFixed(1) + 'px'); }
-    L.style.clipPath = 'inset(' + top.toFixed(1) + 'px ' + (Math.max(0, vw - r.right) * k).toFixed(1) + 'px 0px ' +
-      (Math.max(0, r.left) * k).toFixed(1) + 'px round ' + rad.toFixed(1) + 'px ' + rad.toFixed(1) + 'px 0px 0px)';
+    var vh = window.innerHeight, r = hero.getBoundingClientRect();
+    var p = ease(clamp((vh - r.bottom) / (vh * 0.8)));
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) p = p >= .5 ? 1 : 0;
+    L.style.setProperty('--bg26-blur', (22 * (1-p)).toFixed(2) + 'px');
+    L.style.setProperty('--bg26-scale', (1 + .07 * (1-p)).toFixed(3));
+    L.style.setProperty('--bg26-dim', (.46 + .34*p).toFixed(3));
+    if (nav) { nav.style.setProperty('--sn-k', '0'); nav.style.setProperty('--sn-x', '0px'); }
     // fade to sand: while Getting There's top moves from 90% to 70% of the window height (2026-12-10: was 85% to 35%)
     var q = gt ? ease(clamp((vh * 0.9 - gt.getBoundingClientRect().top) / (vh * 0.2))) : 0;
     if (Math.abs(q - lastQ) > 0.001) {
