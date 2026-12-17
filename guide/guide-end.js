@@ -871,7 +871,7 @@ try {
 })();
 } catch (e) { console.error(e); }
 
-/* At the Game refresh (2026-12-17): one 1200px column — entry tiles, flyover bar, seating cards, food grid. */
+/* At the Game editorial sequence: existing Unique carousel leads, followed by flyover, seating, food, supporters, compact entry policies. */
 (function () {
   var sec = document.getElementById('AT_THE_GAME');
   if (!sec || sec.classList.contains('at26')) return;
@@ -948,7 +948,7 @@ try {
       var h = r.querySelector(':scope > h4'), kind = h ? h.getAttribute('data-guide-icon') || '' : '';
       var sum = r.querySelector(':scope > .bold-text');
       why(r);
-      if (kind === 'sun' || kind === 'cloud') { r.classList.add('at26_card', 'at26_note'); notes.appendChild(r); return; }
+      if (kind === 'sun' || kind === 'cloud') { r.classList.add('at26_note'); notes.appendChild(r); return; }
       r.classList.add('at26_card', 'at26_seat', 'at26_seat--' + (kind || 'x'));
       if (sum && h) {
         var seen = {}, chips = [], re = /\bsections?\s+(\d{1,3}[A-Z]?(?:\s*[-–]\s*\d{1,3}[A-Z]?)?)/gi, m;
@@ -998,6 +998,16 @@ try {
   var sup = document.getElementById('supporters');
   if (sup && sec.contains(sup)) wrap.appendChild(sup);
 
-  head.parentNode.insertBefore(wrap, head.nextSibling);
+  // Preserve the full-width feature carousel, including its existing event handlers and CMS content.
+  var feature = document.getElementById('ballpark_features');
+  var lead = feature && sec.contains(feature) && feature.classList.contains('sf26-on') && vis(feature);
+  if (lead) {
+    feature.classList.add('at26_lead');
+    head.parentNode.insertBefore(feature, head.nextSibling);
+  }
+  // Actual DOM order keeps anchor navigation, screen readers and keyboard navigation in sync.
+  if (ep && ep.parentNode === wrap) wrap.appendChild(ep);
+  var preceding = lead ? feature : head;
+  head.parentNode.insertBefore(wrap, preceding.nextSibling);
   sec.classList.add('at26');
 })();
