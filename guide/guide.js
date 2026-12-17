@@ -157,8 +157,47 @@ document.addEventListener('DOMContentLoaded', function () {
 } catch (e) { console.error(e); }
 
 try {
-/* Subnav links: scroll so the section's title lands just below the sticky subnav instead of under it
-   (Webflow's own anchor scroll puts the section at the very top of the window). */
+/* Shared anchor scrolling for the sticky subnav and Essentials cards. */
+(function () {
+  var cancelPrevious = null;
+  var cancelEvents = ['wheel', 'touchstart', 'keydown'];
+
+  window.itsGuideScrollTo = function (target, hash) {
+    if (cancelPrevious) cancelPrevious();
+    var bar = document.querySelector('.subnav26');
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var behavior = reducedMotion ? 'instant' : 'smooth';
+    function gap() {
+      return target.getBoundingClientRect().top - (bar ? bar.getBoundingClientRect().height : 0) - 16;
+    }
+    function scroll() {
+      window.scrollTo({ top: Math.max(0, window.pageYOffset + gap()), behavior: behavior });
+    }
+    scroll();
+    if (history.replaceState) history.replaceState(history.state, '', hash);
+
+    // Images may finish loading mid-scroll. Correct the offset once the scroll settles.
+    // A new anchor click or user input cancels this correction and removes all listeners.
+    var last = -1, n = 0, timer;
+    function cancel() {
+      clearTimeout(timer);
+      cancelEvents.forEach(function (type) { window.removeEventListener(type, cancel); });
+      if (cancelPrevious === cancel) cancelPrevious = null;
+    }
+    cancelPrevious = cancel;
+    cancelEvents.forEach(function (type) { window.addEventListener(type, cancel, { passive: true }); });
+    function settle() {
+      timer = setTimeout(function () {
+        if (++n > 20 || !document.contains(target)) return cancel();
+        if (window.pageYOffset !== last) { last = window.pageYOffset; return settle(); }
+        cancel();
+        if (Math.abs(gap()) > 3) scroll();
+      }, 200);
+    }
+    settle();
+  };
+})();
+
 document.addEventListener('DOMContentLoaded', function () {
   var bar = document.querySelector('.subnav26');
   if (!bar) return;
@@ -168,23 +207,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var target = id && document.getElementById(id);
     if (!target) return;
     e.preventDefault();
-    e.stopPropagation(); // keeps Webflow's own anchor scroll from running as well
-    function gap() { return target.getBoundingClientRect().top - bar.getBoundingClientRect().height - 16; }
-    window.scrollTo({ top: Math.max(0, window.pageYOffset + gap()), behavior: 'smooth' });
-    if (history.replaceState) history.replaceState(history.state, '', '#' + id);
-    // images above can finish loading mid-scroll and push the section down; once the scroll stops, nudge it into place once
-    // (skipped if the person starts scrolling themselves)
-    var last = -1, n = 0, stop = false;
-    function cancel() { stop = true; }
-    ['wheel', 'touchstart', 'keydown'].forEach(function (t) { window.addEventListener(t, cancel, { once: true, passive: true }); });
-    (function settle() {
-      setTimeout(function () {
-        if (stop || ++n > 20) return;
-        if (window.pageYOffset !== last) { last = window.pageYOffset; return settle(); }
-        var off = gap();
-        if (Math.abs(off) > 3) window.scrollTo({ top: Math.max(0, window.pageYOffset + off), behavior: 'smooth' });
-      }, 200);
-    })();
+    e.stopPropagation();
+    window.itsGuideScrollTo(target, '#' + id);
   });
 });
 } catch (e) { console.error(e); }
