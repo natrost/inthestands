@@ -147,7 +147,7 @@ html.nb26-lock,html.nb26-lock body{overflow:hidden}
 #essentials > .w-embed{position:absolute}
 #essentials .ess26_title{white-space:normal;overflow-wrap:anywhere}
 #essentials .ess26_grid{display:flex;flex-direction:column;gap:0}
-#essentials[hidden],#essentials [hidden],#essentials .ess26_card.w-condition-invisible,#essentials .ess26_card:has(.ess26_answer.w-dyn-bind-empty){display:none}
+#essentials[hidden],#essentials .ess26_card[hidden],#essentials [hidden],#essentials .ess26_card.w-condition-invisible,#essentials .ess26_card:has(.ess26_answer.w-dyn-bind-empty){display:none}
 #essentials .ess26_card{display:grid;position:relative;width:100%;box-sizing:border-box;grid-template-columns:minmax(0,4fr) minmax(0,5fr) 44px;column-gap:24px;align-items:center;padding:16px 0;border:0;border-top:1px solid rgba(255,255,255,.24);border-radius:0;background:none;min-height:0}
 #essentials .ess26_eyebrow{display:flex;margin:0;align-items:center;gap:12px}
 #essentials .ess26_icon{flex:none}
