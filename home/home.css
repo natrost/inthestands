@@ -5,8 +5,8 @@
    tabs, featured stadium,
    "what makes these places unique" carousel, plan the trip, stories. Team data comes from the nav mega menu; featured
    stadium, features and stories are read from their own pages at load. */
-html.hp26-page,html.hp26-page body{background:#faf7f2}
-.hp26{position:relative;color:#181818;font-family:greycliff-cf,sans-serif}
+html.hp26-page,html.hp26-page body{background:var(--sand,#faf7f2)}
+.hp26{position:relative;color:var(--dark_gray,#181818);font-family:greycliff-cf,sans-serif}
 .hp26 *{box-sizing:border-box}
 .hp26 a{color:inherit;text-decoration:none}
 .hp26 h1,.hp26 h2,.hp26 p{color:inherit}
@@ -19,7 +19,7 @@ html.hp26-page,html.hp26-page body{background:#faf7f2}
    under a 70% black overlay (Figma: 80%, eased so the photos read on screen); "Crafted for / GAMEDAYS" across them; a circle per league that links to its page */
 /* 2026-12-14: Figma 95:203 update: no longer full screen. A card 8px under the nav, 32px in from the sides, 24px corners,
    1376x777 at 1440 (kept to that shape, capped so it fits the window; height is set directly, since aspect-ratio + min-height forced a minimum width wider than a phone); text and circles scale with --u (1.376px on the 1376x777 Figma card; from width or height, whichever is tighter) */
-.hp26_hx{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:8px 32px 0;height:max(520px,min((100vw - 64px) * .5647,100svh - 124px));border-radius:24px;background:#181818;overflow:hidden;color:#fff;container-type:size;isolation:isolate;--u:min(.1cqw,.1771cqh)}
+.hp26_hx{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:8px 32px 0;height:max(520px,min((100vw - 64px) * .5647,100svh - 124px));border-radius:var(--large-radius,24px);background:var(--dark_gray,#181818);overflow:hidden;color:#fff;container-type:size;isolation:isolate;--u:min(.1cqw,.1771cqh)}
 .hp26_col{position:relative;overflow:hidden}
 .hp26_col img{position:absolute;top:0;left:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity .6s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .hp26_col img.is-in{opacity:1}
@@ -27,7 +27,7 @@ html.hp26-page,html.hp26-page body{background:#faf7f2}
 .hp26_col:hover::after{background:rgba(0,0,0,.55)}
 .hp26_col:hover img{transform:scale(1.04)}
 .hp26_circle{position:absolute;z-index:3;left:50%;bottom:5%;width:calc(139.5 * var(--u));height:calc(139.5 * var(--u));margin-left:calc(-69.75 * var(--u));border:1px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 calc(34.9 * var(--u))/1 "Rook Supply Treadstone Rounded",sans-serif;text-transform:uppercase;color:#fff;transition:background .25s,color .25s}
-.hp26_circle:hover,.hp26_circle:focus-visible{background:#fff;color:#181818}
+.hp26_circle:hover,.hp26_circle:focus-visible{background:#fff;color:var(--dark_gray,#181818)}
 .hp26_htext{position:absolute;z-index:2;left:0;right:0;top:4%;text-align:center;pointer-events:none}
 .hp26_hpre{margin:0;font:400 calc(96 * var(--u))/1 Thepicnicclub,"Picnic Club",serif;letter-spacing:0}
 .hp26_hpre em{font-style:italic}
@@ -40,27 +40,27 @@ html.hp26-page,html.hp26-page body{background:#faf7f2}
 .hp26_team{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0}
 
 /* find: league chips (same look as the Places filter on a guide) + the league pages' outline map */
-.hp26_find_head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:20px;flex-wrap:wrap}
+.hp26_find_head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--layout-gap,24px);margin-bottom:20px;flex-wrap:wrap}
 .hp26_hint{margin:8px 0 0;font:400 18px/24px greycliff-cf,sans-serif;color:#5d5a55}
 .hp26_chips{display:flex;gap:8px;flex-wrap:wrap}
-.hp26_chip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:100px;border:1px solid #EBE8E4;background:transparent;font:700 14px greycliff-cf,sans-serif;color:#181818;cursor:pointer;transition:border-color .2s}
-.hp26_chip:hover{border-color:#181818}
-.hp26_chip[aria-pressed="true"]{background:#181818;border-color:#181818;color:#fff}
+.hp26_chip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:100px;border:1px solid var(--darkest-sand,#EBE8E4);background:transparent;font:700 14px greycliff-cf,sans-serif;color:var(--dark_gray,#181818);cursor:pointer;transition:border-color .2s}
+.hp26_chip:hover{border-color:var(--dark_gray,#181818)}
+.hp26_chip[aria-pressed="true"]{background:var(--dark_gray,#181818);border-color:var(--dark_gray,#181818);color:#fff}
 .hp26_map{position:relative;margin-top:8px;padding:0 32px}
 .hp26_map svg{width:100%;height:auto;display:block;touch-action:pan-y;cursor:grab}
-.hp26_map .st{fill:none;stroke:#181818;stroke-width:1;stroke-linejoin:round}
+.hp26_map .st{fill:none;stroke:var(--dark_gray,#181818);stroke-width:1;stroke-linejoin:round}
 .hp26_map .ca{fill:none;stroke:#bdb8ad;stroke-width:1;stroke-dasharray:2 3}
 .hp26_map .pin{cursor:pointer;outline:none}
 .hp26_map .pin line{stroke:var(--c);stroke-width:1;opacity:.6}
 .hp26_map .pin .dot{fill:var(--c)}
-.hp26_map .pin .ring{fill:#faf7f2;stroke:var(--c);stroke-width:2.5;transition:fill .15s}
+.hp26_map .pin .ring{fill:var(--sand,#faf7f2);stroke:var(--c);stroke-width:2.5;transition:fill .15s}
 .hp26_map .pin text{font:700 7.5px greycliff-cf,sans-serif;letter-spacing:.02em;text-anchor:middle;fill:#000;pointer-events:none}
-.hp26_map .pin:hover text,.hp26_map .pin:focus text{fill:#faf7f2}
+.hp26_map .pin:hover text,.hp26_map .pin:focus text{fill:var(--sand,#faf7f2)}
 .hp26_map .pin:hover .ring,.hp26_map .pin:focus .ring{fill:var(--c)}
 .hp26_zoom{position:absolute;right:40px;top:8px;display:flex;flex-direction:column;gap:6px}
-.hp26_zoom button{width:34px;height:34px;border:1.5px solid #181818;background:#faf7f2;color:#181818;border-radius:50%;font-size:16px;line-height:1;cursor:pointer}
+.hp26_zoom button{width:34px;height:34px;border:1.5px solid var(--dark_gray,#181818);background:var(--sand,#faf7f2);color:var(--dark_gray,#181818);border-radius:50%;font-size:16px;line-height:1;cursor:pointer}
 .hp26_loading{text-align:center;padding:160px 0;color:#6b6b6b;font:400 16px greycliff-cf,sans-serif}
-.hp26_card{position:absolute;width:260px;background:#fff;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.18);overflow:hidden;pointer-events:none;opacity:0;transform:translateY(-100%) translateY(6px);transition:opacity .15s,transform .15s;z-index:5;font-family:greycliff-cf,sans-serif;color:#181818}
+.hp26_card{position:absolute;width:260px;background:#fff;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.18);overflow:hidden;pointer-events:none;opacity:0;transform:translateY(-100%) translateY(6px);transition:opacity .15s,transform .15s;z-index:5;font-family:greycliff-cf,sans-serif;color:var(--dark_gray,#181818)}
 .hp26_card.below{transform:translateY(-6px)}
 .hp26_card.is-on{opacity:1;transform:translateY(-100%)}
 .hp26_card.below.is-on{transform:none}
@@ -85,16 +85,16 @@ html.hp26-teamdark .hp26_feat,html.hp26-teamdark .hp26_feat *{color:#fff}
 
 /* unique carousel */
 .hp26_uq{padding:0 0 120px;overflow:hidden}
-.hp26_uq_head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:32px}
+.hp26_uq_head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--layout-gap,24px);margin-bottom:32px}
 .hp26_nav{display:flex;gap:12px}
-.hp26_btn{width:44px;height:44px;border:2px solid #EBE8E4;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#181818;transition:border-color .2s}
-.hp26_btn:hover{border-color:#181818}
+.hp26_btn{width:44px;height:44px;border:2px solid var(--darkest-sand,#EBE8E4);border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--dark_gray,#181818);transition:border-color .2s}
+.hp26_btn:hover{border-color:var(--dark_gray,#181818)}
 /* full browser width, loops both ways: the cards are rendered three times and the scroll jumps back by one set at the ends */
-.hp26_track{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;width:100%;padding:2px 0}
+.hp26_track{display:flex;gap:var(--layout-gap,24px);overflow-x:auto;scrollbar-width:none;width:100%;padding:2px 0}
 .hp26_track::-webkit-scrollbar{display:none}
 /* cards: photo on top, stadium in grey, title in Rook */
 .hp26_uqc{flex:0 0 360px}
-.hp26_uqc_img{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#ebe8e4}
+.hp26_uqc_img{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--darkest-sand,#ebe8e4)}
 .hp26_uqc_img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .hp26_uqc:hover img{transform:scale(1.04)}
 .hp26_uqc_at{margin:16px 0 0;font:500 14px/18px greycliff-cf,sans-serif;color:#8a867f}
@@ -111,9 +111,9 @@ html.hp26-teamdark .hp26_uqc_at,html.hp26-teamdark .hp26_uqc_d{color:rgba(255,25
 .hp26_plan .hp26_h2{margin-bottom:32px}
 
 /* stories */
-.hp26_st_head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:32px}
+.hp26_st_head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--layout-gap,24px);margin-bottom:32px}
 .hp26_st_grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.hp26_stc_img{aspect-ratio:3/2;border-radius:12px;background:#ebe8e4 center/cover no-repeat}
+.hp26_stc_img{aspect-ratio:3/2;border-radius:12px;background:var(--darkest-sand,#ebe8e4) center/cover no-repeat}
 .hp26_stc_c{margin:16px 0 0;font:500 14px/18px greycliff-cf,sans-serif;color:#8a867f}
 .hp26_stc_t{margin:4px 0 0;font:500 20px/26px greycliff-cf,sans-serif}
 .hp26_stc:hover .hp26_stc_t{text-decoration:underline}
@@ -146,14 +146,14 @@ html.hp26-teamdark .hp26_uqc_at,html.hp26-teamdark .hp26_uqc_d{color:rgba(255,25
 .hp26_col{width:auto}
 .hp26 .hp26_intro{z-index:3;margin:0;font-weight:500;color:white;top:43%;text-shadow:0 1px 5px #000}
 .hp26 .hp26_hx{overflow:visible;z-index:5}
-.hp26_col:first-child{border-radius:24px 0 0 24px}
-.hp26_col:nth-child(3){border-radius:0 24px 24px 0}
-.hp26_search{position:absolute;top:51%;width:min(540px,90%);left:50%;transform:translateX(-50%);z-index:6;color:#181818}
+.hp26_col:first-child{border-radius:var(--large-radius,24px) 0 0 var(--large-radius,24px)}
+.hp26_col:nth-child(3){border-radius:0 var(--large-radius,24px) var(--large-radius,24px) 0}
+.hp26_search{position:absolute;top:51%;width:min(540px,90%);left:50%;transform:translateX(-50%);z-index:6;color:var(--dark_gray,#181818)}
 .hp26_search form,.hp26_tools{display:flex;align-items:center;gap:6px}
 .hp26_search form{background:#fff;border-radius:40px;padding:6px;box-shadow:0 3px 22px #0002}
-.hp26_search input,.hp26_tools input{font:500 16px greycliff-cf,sans-serif;color:#181818;flex:1;min-width:0;background:white;border:none;padding:12px 16px;border-radius:30px}
-.hp26_search button,.hp26_tools button{font:700 15px greycliff-cf,sans-serif;background:#181818;color:white;border-radius:28px;padding:13px 20px}
-.hp26_tools button[aria-pressed=false]{background:transparent;color:#181818}
+.hp26_search input,.hp26_tools input{font:500 16px greycliff-cf,sans-serif;color:var(--dark_gray,#181818);flex:1;min-width:0;background:white;border:none;padding:12px 16px;border-radius:30px}
+.hp26_search button,.hp26_tools button{font:700 15px greycliff-cf,sans-serif;background:var(--dark_gray,#181818);color:white;border-radius:28px;padding:13px 20px}
+.hp26_tools button[aria-pressed=false]{background:transparent;color:var(--dark_gray,#181818)}
 .hp26_tools input{border:1px solid #dedad4;max-width:460px;margin-right:auto}
 .hp26_tools{margin:20px 0 12px}
 .hp26_status{font-size:15px;color:#625c56}
