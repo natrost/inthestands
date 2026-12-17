@@ -753,10 +753,13 @@ html #AT_THE_GAME.at26 .at26_card.at26_card.at26_card.at26_card.at26_card .at26_
 @media (prefers-reduced-motion:reduce){#AT_THE_GAME.at26 .at26_chev,#AT_THE_GAME.at26 .at26_why summary svg{transition:none}}
 
 /* Page chapters (2026-12-17): Arrive (dark) / Plan (sand) / Experience (team color) / More (white).
-   Shared parts: Family cards and food tiles share one outlined card (1px white at 20%), one At the Game subheading style,
+   Shared parts: Family cards and food tiles share one outlined card (1px white at 20%; white text on dark team colors, dark text on mid-tones), one At the Game subheading style,
    sand-bordered Places cards, and a white band for the closing chapter. */
 html #FAMILY.fam26 .fam26_card.fam26_card,html.atg26-dark #FAMILY.fam26 .fam26_card.fam26_card{background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:24px}
 html #AT_THE_GAME .ov26_food_item{background:transparent!important;border:1px solid rgba(255,255,255,.2);border-radius:24px}
+html.atg26-dark #FAMILY.fam26 .fam26_card.fam26_card.fam26_card,html.atg26-dark #FAMILY.fam26 .fam26_card.fam26_card.fam26_card *,html.atg26-dark #AT_THE_GAME .ov26_food_item.ov26_food_item,html.atg26-dark #AT_THE_GAME .ov26_food_item.ov26_food_item *{color:#fff!important}
+html:not(.atg26-dark) #FAMILY.fam26 .fam26_card.fam26_card.fam26_card,html:not(.atg26-dark) #FAMILY.fam26 .fam26_card.fam26_card.fam26_card *,html:not(.atg26-dark) #AT_THE_GAME .ov26_food_item.ov26_food_item,html:not(.atg26-dark) #AT_THE_GAME .ov26_food_item.ov26_food_item *{color:var(--dark_gray,#181818)!important}
+html.atg26-dark #FAMILY.fam26 .fam26_card.fam26_card .fam26_ic,html.atg26-dark #FAMILY.fam26 .fam26_card.fam26_card .ov26_lic{border-color:rgba(255,255,255,.3)}
 html #AT_THE_GAME h3.ov26_h4{font-size:24px;line-height:1.2;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
 html .nb26_card{border-color:var(--darkest-sand,#ebe8e4)}
 html .nb26_card:hover,html .nb26_card.is-active{border-color:var(--dark_gray,#181818)}
