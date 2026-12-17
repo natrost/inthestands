@@ -764,3 +764,8 @@ html #AT_THE_GAME h3.ov26_h4{font-size:24px;line-height:1.2;font-weight:900;text
 html .nb26_card{border-color:var(--darkest-sand,#ebe8e4)}
 html .nb26_card:hover,html .nb26_card.is-active{border-color:var(--dark_gray,#181818)}
 html #more{background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+/* Entry policy tiles use the same outlined card: white text on dark team colors, dark text on mid-tones (from the base at26_card rule).
+   The allow/deny marks take the text color so they stay readable on any team color; the ✓/✗ shapes still tell them apart. */
+html #AT_THE_GAME.at26 .at26_tile.at26_tile.at26_tile,html #AT_THE_GAME.at26 .at26_tile.at26_tile.at26_tile:first-child{background:transparent;border:1px solid rgba(255,255,255,.2)}
+html.atg26-dark #AT_THE_GAME.at26 .at26_tile.at26_card.at26_card.at26_card.at26_card.at26_card,html.atg26-dark #AT_THE_GAME.at26 .at26_tile.at26_card.at26_card.at26_card.at26_card.at26_card *{color:#fff}
+html #AT_THE_GAME.at26 .at26_tile.at26_tile.at26_card.at26_card.at26_card.at26_card.at26_card .at26_policy_item > .at26_policy_mark{color:inherit}
