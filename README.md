@@ -116,6 +116,17 @@ A few small style blocks still sit in other Webflow embeds on the template (nav,
 - QA: all 76 guides loaded at 1440px; every one converted with the same order, 4 tiles, 5 facts and 3 Directions buttons, and no horizontal overflow. Visually checked Cubs and Orioles (long transit values clamp to two lines in the tile) and Cubs at 375px (tiles two across). Tile jump lands 16px below the subnav.
 - Rollback: point `guide.css` and `guide-end.js` back to the Family cards pins (`6f85c673f3729d90c2bbd3ac6f260b9b489026b6`). Nothing else changed.
 
+### At the Game refresh and 1200px sections — staging, 2026-12-17
+
+- Staging pins: `guide.css` and `guide-end.js` both at the commit that added this entry (this also brings the earlier subnav underline fix to staging); unchanged `guide.js` `1d4c2d0070492ce59c655bc2b144ffb14076b220`. No production publish or merge.
+- Built by the "At the Game refresh" script at the end of `guide-end.js`; styles under "Section width" and "At the Game refresh" at the end of `guide.css`. No CMS or Designer changes.
+- Width: Getting There, At the Game and Family share a 1200px column (was 910px, and At the Game was a two-column layout). Getting There paragraphs stay capped at 760px for line length.
+- At the Game becomes one column (`.at26_wrap`): Entry Policy as three tiles (Bag, Food, Drinks, using the existing CMS paragraph), "View all ballpark information" below them; the flyover video collapses into a button that opens it in place; Seating as three cards (Best seats, Good value, Avoid these) with the longer text under "Why", plus Sun and Weather cards; Food and Drinks as a three-column grid with the location ("Section 37") pulled from "Location - description" into a label. "What makes it unique" is unchanged.
+- Section chips only appear where the seating summary says "section(s) N" (31 guides). Entry tiles do not split allowed/not-allowed: that needs separate CMS fields.
+- Overrides: existing At the Game rules use two IDs (`#AT_THE_GAME #entry_policy`, max-width 910px), so overrides use `#AT_THE_GAME.at26 #…`; entry rows carry Webflow grid-area and order, reset with `!important`. Cards keep dark text on dark team colors via a repeated-class selector that beats `html.atg26-dark #AT_THE_GAME *…`.
+- QA: all 76 guides at 1440px: every one converted, all three sections 1200px wide, 3 entry tiles, 3 seat cards and 2 notes each, flyover bar on the 68 guides with a video, 251 of 257 food items labelled, no overflow. Visually checked Orioles (light team color) and Nashville SC (dark), and Orioles at 375px (single column).
+- Rollback: point `guide.css` and `guide-end.js` back to the Getting There pins (`dc2a42dc202cf7d34786ff8c758906bf4fcc21f5`) — that also drops the subnav underline fix — or revert this commit and repin.
+
 ## home/
 
 Homepage (`/`).

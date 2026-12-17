@@ -870,3 +870,134 @@ try {
   sec.classList.add('gt26');
 })();
 } catch (e) { console.error(e); }
+
+/* At the Game refresh (2026-12-17): one 1200px column — entry tiles, flyover bar, seating cards, food grid. */
+(function () {
+  var sec = document.getElementById('AT_THE_GAME');
+  if (!sec || sec.classList.contains('at26')) return;
+  var head = sec.querySelector('.section_heading');
+  if (!head) return;
+  function vis(e) { return !!(e && e.getClientRects().length); }
+  function clean(t) { return (t || '').replace(/\s+/g, ' ').trim(); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; }
+  function why(row) {
+    var d = row.querySelector(':scope > .allowed_in_description');
+    if (!d || !clean(d.textContent)) return;
+    var det = el('details', 'at26_why');
+    det.appendChild(el('summary', '', '<span>Why</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>'));
+    row.insertBefore(det, d);
+    det.appendChild(d);
+  }
+  var wrap = el('div', 'at26_wrap');
+
+  var ep = document.getElementById('entry_policy');
+  var epw = ep && ep.querySelector('.entry_policy_wrapper');
+  if (epw && vis(ep)) {
+    epw.classList.add('at26_entry');
+    var tiles = [].filter.call(epw.children, function (c) { return c.classList.contains('entry_policy_details'); });
+    var rank = { bag: 0, food: 1, drinks: 2 };
+    tiles.sort(function (a, b) {
+      var ka = clean((a.querySelector('h4') || {}).textContent).toLowerCase(), kb = clean((b.querySelector('h4') || {}).textContent).toLowerCase();
+      return (ka in rank ? rank[ka] : 9) - (kb in rank ? rank[kb] : 9);
+    });
+    tiles.forEach(function (t) { t.classList.add('at26_card', 'at26_tile'); epw.appendChild(t); });
+    var info = sec.querySelector('a.atg_info');
+    if (info && vis(info)) info.classList.add('at26_info');
+    [].slice.call(epw.children).forEach(function (c) { if (c.tagName === 'A') { c.classList.add('at26_info'); ep.appendChild(c); } });
+    if (info && vis(info) && info.parentNode !== ep) ep.appendChild(info);
+    wrap.appendChild(ep);
+  }
+
+  var fly = document.getElementById('flyover');
+  var vid = fly && fly.querySelector('.flyover_video');
+  if (vid && vis(vid)) {
+    var ifr = vid.querySelector('iframe'), thumb = '';
+    try { thumb = new URL(ifr.src, location.href).searchParams.get('image') || ''; } catch (e) {}
+    if (!/^https:\/\//.test(thumb)) thumb = '';
+    var name = clean((fly.querySelector('.flyover_description') || {}).textContent);
+    var fs = el('section', 'at26_flysec');
+    var btn = el('button', 'at26_card at26_fly');
+    btn.type = 'button';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<span class="at26_thumb">' + (thumb ? '<img src="' + thumb + '" alt="">' : '') +
+      '<span class="at26_play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9l7-4.5z" fill="currentColor"/></svg></span></span>' +
+      '<span class="at26_flytext"><span class="at26_flytitle">Watch the ballpark flyover</span>' +
+      (name ? '<span class="at26_flysub"></span>' : '') + '</span>' +
+      '<svg class="at26_chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>';
+    if (name) btn.querySelector('.at26_flysub').textContent = 'A look at ' + name + ' and the area around it';
+    var panel = el('div', 'at26_flyvid');
+    panel.id = 'at26-flyvid';
+    panel.hidden = true;
+    btn.setAttribute('aria-controls', panel.id);
+    panel.appendChild(vid);
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.hidden = !open;
+    });
+    fs.appendChild(btn);
+    fs.appendChild(panel);
+    wrap.appendChild(fs);
+  }
+
+  var seat = document.getElementById('seating');
+  var sw = seat && seat.querySelector('.seating_detail_wrapper');
+  if (sw && vis(seat)) {
+    var cards = el('div', 'at26_seats'), notes = el('div', 'at26_notes');
+    [].slice.call(sw.querySelectorAll(':scope > .seating_details')).forEach(function (r) {
+      var h = r.querySelector(':scope > h4'), kind = h ? h.getAttribute('data-guide-icon') || '' : '';
+      var sum = r.querySelector(':scope > .bold-text');
+      why(r);
+      if (kind === 'sun' || kind === 'cloud') { r.classList.add('at26_card', 'at26_note'); notes.appendChild(r); return; }
+      r.classList.add('at26_card', 'at26_seat', 'at26_seat--' + (kind || 'x'));
+      if (sum && h) {
+        var seen = {}, chips = [], re = /\bsections?\s+(\d{1,3}[A-Z]?(?:\s*[-–]\s*\d{1,3}[A-Z]?)?)/gi, m;
+        while ((m = re.exec(sum.textContent)) && chips.length < 2) {
+          var v = m[1].replace(/\s*[-–]\s*/, '–');
+          if (!seen[v]) { seen[v] = 1; chips.push(v); }
+        }
+        if (chips.length) {
+          var cw = el('div', 'at26_chips');
+          chips.forEach(function (c) { var s = el('span', 'at26_chip'); s.textContent = (/–/.test(c) ? 'Sections ' : 'Section ') + c; cw.appendChild(s); });
+          r.insertBefore(cw, sum);
+        }
+      }
+      cards.appendChild(r);
+    });
+    if (cards.children.length) sw.appendChild(cards);
+    if (notes.children.length) sw.appendChild(notes);
+    sw.classList.add('at26_seating');
+    wrap.appendChild(seat);
+  }
+
+  var food = document.getElementById('featured_food_and_drink');
+  if (food && vis(food)) {
+    [].forEach.call(food.querySelectorAll('.ov26_food_item'), function (it) {
+      var p = it.querySelector('p'), h = it.querySelector('h4');
+      if (!p || !h || !p.firstChild) return;
+      var f = p.firstChild, loc = '', m;
+      if (f.nodeType === 1 && /^(EM|STRONG|B|I)$/.test(f.tagName) && f.nextSibling && f.nextSibling.nodeType === 3 &&
+          /^\s*[-–—]\s+/.test(f.nextSibling.nodeValue)) {
+        loc = clean(f.textContent);
+        f.nextSibling.nodeValue = f.nextSibling.nodeValue.replace(/^\s*[-–—]\s+/, '');
+        p.removeChild(f);
+      } else if (f.nodeType === 3 && (m = f.nodeValue.match(/^\s*([^\n]{2,60}?)\s+[-–—]\s+/))) {
+        loc = clean(m[1]);
+        f.nodeValue = f.nodeValue.slice(m[0].length);
+      }
+      if (!loc || loc.length > 60) return;
+      var t = p.firstChild;
+      if (t && t.nodeType === 3) t.nodeValue = t.nodeValue.charAt(0).toUpperCase() + t.nodeValue.slice(1);
+      var s = el('span', 'at26_loc');
+      s.textContent = loc;
+      it.insertBefore(s, h);
+    });
+    wrap.appendChild(food);
+  }
+
+  var sup = document.getElementById('supporters');
+  if (sup && sec.contains(sup)) wrap.appendChild(sup);
+
+  head.parentNode.insertBefore(wrap, head.nextSibling);
+  sec.classList.add('at26');
+})();
