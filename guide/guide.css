@@ -161,11 +161,12 @@ html.nb26-lock,html.nb26-lock body{overflow:hidden}
   #essentials .ess26_go:after{border-radius:20px}
 }
 /* subnav (Figma 76:1792): dark pill, white uppercase links; the ticket button takes the team colour (script below) */
-/* 2026-12-10: the subnav grows with the scroll photo: while the photo is still the inset card it's the rounded pill
-   (same side insets as the photo, 8px down); as the photo grows to the full window, the bar goes full width at the very
-   top. The scroll photo script sets --sn-k (1 = inset, 0 = full) and --sn-x (side inset). Without it: full width. */
-.subnav26_scope .subnav26{top:calc(8px * var(--sn-k,0));margin-left:var(--sn-x,0px);margin-right:var(--sn-x,0px);border-radius:calc(60px * var(--sn-k,0));padding-left:32px;padding-right:32px}
-@media (max-width:767px){.subnav26_scope .subnav26{padding-left:16px;padding-right:16px}}
+/* Figma 783:1006: 32px side gutters and corners while the native subnav approaches the sticky position.
+   guide.js updates --sn-k (1 = inset, 0 = full); without JS it falls back to the full-width sticky nav. */
+.subnav26_scope .subnav26{--sn-inset:32px;--sn-radius:32px;top:0;width:auto;margin-left:calc(var(--sn-inset) * var(--sn-k,0));margin-right:calc(var(--sn-inset) * var(--sn-k,0));border-radius:calc(var(--sn-radius) * var(--sn-k,0));padding-left:calc(32px + 8px * var(--sn-k,0));padding-right:calc(32px - 24px * var(--sn-k,0))}
+@media (max-width:1199px){.subnav26_scope .subnav26{--sn-inset:16px;--sn-radius:24px;padding-left:24px;padding-right:24px}}
+@media (max-width:991px){.subnav26_scope .subnav26{--sn-inset:12px;padding-left:16px;padding-right:16px}}
+@media (max-width:767px){.subnav26_scope .subnav26{--sn-inset:16px;--sn-radius:20px}}
 .subnav26.is-stuck{background-color:var(--dark_gray,#181818);box-shadow:0 4px 18px rgba(0,0,0,.12)}
 /* 2026-12-10: the top header scrolls with the page too. Undoes the head code's "pinned nav curtain" (nav fixed behind
    the page, hero pushed down 92px). The MLB/MLS/NWSL menu hangs off the header instead of the window. */
@@ -341,7 +342,7 @@ html.nb26-lock,html.nb26-lock body{overflow:hidden}
   .subnav26_jump_menu{background:var(--dark_gray,#181818);border-radius:0 0 24px 24px;box-shadow:0 12px 24px rgba(0,0,0,.25)}
   .subnav26_jump_menu a{color:#fff;border-top-color:rgba(255,255,255,.12)}
 }
-/* The fixed image is now full-bleed from the outset; gently sharpen as the hero leaves the viewport.
+/* The fixed image stays full-bleed with a constant blur and scale throughout the hero and Essentials.
    Keep the existing sand, team-color, and white fades farther down the guide. */
 .bg26{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;pointer-events:none;contain:strict;background:#172c3c}
 .bg26 img{position:absolute;top:0;left:0;width:100%;height:100%;max-width:none;object-fit:cover;filter:blur(var(--bg26-blur,22px));transform:scale(var(--bg26-scale,1.07))}
