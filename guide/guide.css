@@ -711,32 +711,41 @@ html #AT_THE_GAME.at26 .at26_card.at26_card.at26_card.at26_card.at26_card .at26_
 #AT_THE_GAME.at26 .at26_fly[aria-expanded="true"] .at26_chev{transform:rotate(180deg)}
 #AT_THE_GAME.at26 .at26_flyvid{margin-top:16px;border-radius:20px;overflow:hidden}
 #AT_THE_GAME.at26 .at26_flyvid[hidden]{display:none}
-#AT_THE_GAME.at26 .at26_seating{display:block}
-#AT_THE_GAME.at26 .at26_seats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-#AT_THE_GAME.at26 .at26_notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
-#AT_THE_GAME.at26 .at26_note{margin:0;padding:16px 0 0;border:0;border-top:1px solid rgba(24,24,24,.15);background:transparent;min-width:0}
-#AT_THE_GAME.at26 .at26_seat,#AT_THE_GAME.at26 .at26_note{display:flex;flex-direction:column;gap:10px}
-#AT_THE_GAME.at26 .at26_seat > *,#AT_THE_GAME.at26 .at26_note > *{grid-column:auto !important;grid-row:auto !important;margin:0}
-#AT_THE_GAME.at26 .at26_seat{border-top-width:6px}
-#AT_THE_GAME.at26 .at26_seat--seat{border-top-color:#2e7d32}
-#AT_THE_GAME.at26 .at26_seat--tag{border-top-color:#d18b00}
-#AT_THE_GAME.at26 .at26_seat--avoid{border-top-color:#c62828}
-#AT_THE_GAME.at26 .at26_seat .bold-text,#AT_THE_GAME.at26 .at26_note .bold-text{font-size:17.6px;font-weight:700;line-height:1.4}
-#AT_THE_GAME.at26 .at26_note .bold-text{font-size:16px}
-#AT_THE_GAME.at26 .at26_chips{display:flex;flex-wrap:wrap;gap:6px}
-#AT_THE_GAME.at26 .at26_chip{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--darkest-sand,#ebe8e4);font-size:13px;font-weight:700;line-height:1.3}
-#AT_THE_GAME.at26 .at26_why{margin-top:auto}
-#AT_THE_GAME.at26 .at26_why summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:14px;font-weight:700}
-#AT_THE_GAME.at26 .at26_why summary::-webkit-details-marker{display:none}
-#AT_THE_GAME.at26 .at26_why summary svg{width:16px;height:16px;transition:transform .2s ease}
-#AT_THE_GAME.at26 .at26_why[open] summary svg{transform:rotate(180deg)}
-#AT_THE_GAME.at26 .at26_why .allowed_in_description{margin-top:8px}
-#AT_THE_GAME.at26 .at26_why .allowed_in_description p{font-size:15px;line-height:1.5;margin:0}
+/* Seating: use the team's existing foreground and background, with open columns. */
+#AT_THE_GAME.at26 .at26_seating{display:block;--seat-rule:rgba(24,24,24,.22);--seat-space:clamp(28px,4vw,56px)}
+html.atg26-dark #AT_THE_GAME.at26 .at26_seating{--seat-rule:rgba(255,255,255,.26)}
+#AT_THE_GAME.at26 .at26_seats,#AT_THE_GAME.at26 .at26_notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+#AT_THE_GAME.at26 .at26_seats{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#AT_THE_GAME.at26 .at26_seating .seating_details{display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:100%;min-width:0;box-sizing:border-box;border:0;margin:0;padding:0;background:transparent;overflow-wrap:anywhere}
+#AT_THE_GAME.at26 .at26_seating .seating_details[hidden],#AT_THE_GAME.at26 .at26_seating .w-condition-invisible{display:none}
+#AT_THE_GAME.at26 .at26_seating .seating_details > *{position:static;margin:0;max-width:100%}
+#AT_THE_GAME.at26 .at26_seating h4.ov26_row_label{display:flex;gap:9px;font-size:14px;line-height:1.3;font-weight:800;letter-spacing:.055em;text-transform:uppercase}
+#AT_THE_GAME.at26 .at26_seating .ov26_lic{width:22px;height:22px;border:none;padding:0}
+#AT_THE_GAME.at26 .at26_seating .bold-text{font-size:21px;font-weight:800;line-height:1.24;text-wrap:pretty}
+#AT_THE_GAME.at26 .at26_seating .at26_best{padding-right:var(--seat-space);gap:20px}
+#AT_THE_GAME.at26 .at26_best .bold-text{font-size:clamp(32px,3.25vw,48px);font-weight:900;line-height:1.09;letter-spacing:-.025em;text-wrap:balance}
+#AT_THE_GAME.at26 .at26_seating .allowed_in_description{width:100%;max-width:60ch}
+#AT_THE_GAME.at26 .at26_seating .allowed_in_description p{font-size:16px;line-height:1.5}
+#AT_THE_GAME.at26 .at26_best .allowed_in_description p{font-size:18px}
+#AT_THE_GAME.at26 .at26_best + .at26_choices{border-left:1px solid var(--seat-rule);padding-left:var(--seat-space)}
+#AT_THE_GAME.at26 .at26_choices .at26_seat + .at26_seat{border-top:1px solid var(--seat-rule);margin-top:24px;padding-top:24px}
+#AT_THE_GAME.at26 .at26_notes{border-top:1px solid var(--seat-rule);margin-top:36px;padding-top:28px;gap:var(--seat-space)}
+#AT_THE_GAME.at26 .at26_note .bold-text{font-size:18px}
+#AT_THE_GAME.at26 .at26_seats > :only-child,#AT_THE_GAME.at26 .at26_notes > :only-child{grid-column:1/-1}
+@media(max-width:991px){
+#AT_THE_GAME.at26 .at26_seats{grid-template-columns:minmax(0,1fr)}
+#AT_THE_GAME.at26 .at26_seating .at26_best{padding:0;gap:14px}
+#AT_THE_GAME.at26 .at26_best + .at26_choices{border-left:0;padding-left:0;border-top:1px solid var(--seat-rule);margin-top:24px;padding-top:24px}
+}
+@media(max-width:767px){
+#AT_THE_GAME.at26 .at26_notes{grid-template-columns:minmax(0,1fr);margin-top:24px;padding-top:24px;gap:24px}
+#AT_THE_GAME.at26 .at26_best .bold-text{font-size:28px}
+#AT_THE_GAME.at26 .at26_best .allowed_in_description p{font-size:16px}
+}
 #AT_THE_GAME.at26 #featured_food_and_drink .ov26_food{grid-template-columns:repeat(2,minmax(0,1fr))}
 #AT_THE_GAME.at26 .ov26_food_item{padding:24px;border-radius:24px}
 #AT_THE_GAME.at26 .at26_loc{display:block;margin:0 0 8px;font-size:12px;font-weight:900;letter-spacing:.06em;line-height:1.4;text-transform:uppercase;opacity:.75}
 @media (max-width:991px){
-#AT_THE_GAME.at26 .at26_seats,#AT_THE_GAME.at26 .at26_notes{grid-template-columns:minmax(0,1fr)}
 #AT_THE_GAME.at26 .at26_tile,#AT_THE_GAME.at26 .at26_tile:first-child{padding:16px 18px}
 #AT_THE_GAME.at26 #featured_food_and_drink .ov26_food{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -750,7 +759,7 @@ html #AT_THE_GAME.at26 .at26_card.at26_card.at26_card.at26_card.at26_card .at26_
 #AT_THE_GAME.at26 .at26_entry{grid-template-columns:minmax(0,1fr)}
 #AT_THE_GAME.at26 .at26_tile{gap:10px}
 }
-@media (prefers-reduced-motion:reduce){#AT_THE_GAME.at26 .at26_chev,#AT_THE_GAME.at26 .at26_why summary svg{transition:none}}
+@media (prefers-reduced-motion:reduce){#AT_THE_GAME.at26 .at26_chev{transition:none}}
 
 /* Page chapters (2026-12-17): Arrive (dark) / Plan (sand) / Experience (team color) / More (white).
    Shared parts: Family cards and food tiles share one outlined card (1px white at 20%; white text on dark team colors, dark text on mid-tones), one At the Game subheading style,
