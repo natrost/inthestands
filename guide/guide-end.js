@@ -977,17 +977,18 @@ try {
     [].forEach.call(food.querySelectorAll('.ov26_food_item'), function (it) {
       var p = it.querySelector('p'), h = it.querySelector('h4');
       if (!p || !h || !p.firstChild) return;
-      var f = p.firstChild, loc = '', m;
-      if (f.nodeType === 1 && /^(EM|STRONG|B|I)$/.test(f.tagName) && !f.querySelector('a') && clean(f.textContent).length > 0 && clean(f.textContent).length <= 140 && f.nextSibling && f.nextSibling.nodeType === 3 &&
-          /^\s*[-–—]\s+/.test(f.nextSibling.nodeValue)) {
-        loc = clean(f.textContent);
-        f.nextSibling.nodeValue = f.nextSibling.nodeValue.replace(/^\s*[-–—]\s+/, '');
-        p.removeChild(f);
-      } else if (f.nodeType === 3 && (m = f.nodeValue.match(/^\s*([^\n]{2,60}?)\s+[-–—]\s+/))) {
-        loc = clean(m[1]);
-        f.nodeValue = f.nodeValue.slice(m[0].length);
-      }
-      if (!loc) return;
+      // Match the CMS location prefix even when editors format the dash separately.
+      var m = p.textContent.match(/^\s*([^\n]{2,140}?)\s+[-–—]\s+/);
+      if (!m || !clean(m[1]) || !clean(p.textContent.slice(m[0].length))) return;
+      var loc = clean(m[1]), left = m[0].length, node;
+      var walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+      while ((node = walk.nextNode()) && left > node.length) left -= node.length;
+      if (!node) return;
+      var prefix = document.createRange();
+      prefix.setStart(p, 0);
+      prefix.setEnd(node, left);
+      if (prefix.cloneContents().querySelector('a, img, video')) return;
+      prefix.deleteContents();
       var t = p.firstChild;
       if (t && t.nodeType === 3) t.nodeValue = t.nodeValue.charAt(0).toUpperCase() + t.nodeValue.slice(1);
       var s = el('span', 'at26_loc');
