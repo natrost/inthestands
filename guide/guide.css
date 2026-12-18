@@ -579,9 +579,12 @@ a.subnav26_team:hover .subnav26_name::after,a.subnav26_team:focus-visible .subna
 @media (prefers-reduced-motion:reduce){a.subnav26_team .subnav26_name::after{transition:none}}
 
 /* Family planning facts, activities and facilities. */
+#FAMILY{scroll-margin-top:80px}
+#FAMILY.fam26 .fam26_plan,#FAMILY.fam26 .fam26_grid,#FAMILY.fam26 .fam26_tip{width:100%;box-sizing:border-box;min-width:0}
 #FAMILY.fam26{--family-line:rgba(24,24,24,.22)}
 html.atg26-dark #FAMILY.fam26{--family-line:rgba(255,255,255,.25)}
-#FAMILY.fam26 .fam26_plan h3{font:900 24px/1.2 greycliff-cf,sans-serif;text-transform:uppercase;margin:0 0 24px}
+#FAMILY.fam26 .fam26_plan h3{font:900 14px/1.25 greycliff-cf,sans-serif;letter-spacing:normal;text-transform:uppercase;margin:0 0 20px;display:flex;align-items:center;gap:12px;position:static}
+#FAMILY.fam26 .fam26_plan h3 .fam26_ic{width:48px;height:48px;padding:11px}
 #FAMILY.fam26 .fam26_facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));row-gap:24px}
 #FAMILY.fam26 .fam26_fact{min-width:0;display:flex;flex-direction:column;gap:10px;padding:0 24px;border-left:1px solid var(--family-line);scroll-margin-top:88px}
 #FAMILY.fam26 .fam26_fact:first-child{border-left:none;padding-left:0}
