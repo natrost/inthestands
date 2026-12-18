@@ -690,7 +690,7 @@ html.atg26-dark #FAMILY.fam26 .fam26_card{background:rgba(255,255,255,.08);borde
 
 /* Section width (2026-12-17): Getting There, At the Game and Family share a 1200px column. */
 #GETTING_THERE .section_content.ov26_narrow,#FAMILY .section_content.ov26_narrow{max-width:1200px}
-#GETTING_THERE .section_content.ov26_narrow > .main_content{flex:1 1 100%;width:100%;max-width:100%;min-width:0}
+#GETTING_THERE .section_content.ov26_narrow > .main_content,#FAMILY .section_content.ov26_narrow > .main_content{flex:1 1 100%;width:100%;max-width:100%;min-width:0}
 #GETTING_THERE.gt26 .getting_there_content_wrapper .w-richtext,#GETTING_THERE.gt26 .getting_there_title_item.vert,#GETTING_THERE.gt26 .div-block-139-copy{max-width:760px}
 /* At the Game editorial sequence: start with compact policy rows, preserve the full-bleed Unique carousel, contrast decision cards and editorial food. */
 #AT_THE_GAME.at26{display:block}
