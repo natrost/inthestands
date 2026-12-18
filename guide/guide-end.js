@@ -1072,3 +1072,17 @@ try {
   head.parentNode.insertBefore(wrap, preceding.nextSibling);
   sec.classList.add('at26');
 })();
+
+/* Sentence-case section row titles (2026-12-17): CMS labels arrive as "public transit" or "BAG"; show "Public transit", "Bag". */
+(function () {
+  var sel = '#GETTING_THERE .ov26_row_label, #AT_THE_GAME .ov26_row_label, #FAMILY .ov26_row_label, #FAMILY .fam26_plan h3, #AT_THE_GAME .at26_tile .entry_policy_titles';
+  document.querySelectorAll(sel).forEach(function (h) {
+    for (var n = h.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType === 3 && n.textContent.trim()) {
+        var t = n.textContent.replace(/^\s+/, '').toLowerCase();
+        n.textContent = t.charAt(0).toUpperCase() + t.slice(1);
+        return;
+      }
+    }
+  });
+})();

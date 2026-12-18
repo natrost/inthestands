@@ -843,3 +843,48 @@ html.ess26-light #essentials.ess26{--ess-line:rgba(24,24,24,.15);--ess-ink:var(-
   #essentials.ess26 .ess26_card .ess26_icon{width:48px;height:48px}
   #essentials.ess26 .ess26_card .ess26_label{font-size:20px;margin-bottom:10px}
 }
+
+/* Open grids (2026-12-17), following the Essentials frame, on top of the Seating / menu / Family / route-chooser
+   layouts above: content up to 1400px aligned with the section titles; the Getting There chooser and Entry Policy
+   become open grids (no fills, hairline dividers in the text color at 22%, so they work on dark, sand and every team
+   color); row titles are 24px heavy in sentence case (guide-end.js fixes the casing) with 48px circled icons. */
+html{--og-line:color-mix(in srgb,currentColor 22%,transparent)}
+html .section_content.ov26_narrow,html #AT_THE_GAME .at26_wrap{max-width:1400px!important;width:100%!important;margin-left:0!important;margin-right:auto!important}
+/* Getting There chooser: one row of open cells; the chosen route gets a 4px bar instead of a dark fill */
+html #GETTING_THERE.gt26 .gt26_strip{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;clip-path:inset(0 0 0 2px)}
+html #GETTING_THERE.gt26 .gt26_strip>.gt26_tile.gt26_tile{background:none!important;color:inherit!important;box-shadow:none!important;border:0!important;border-left:1px solid var(--og-line)!important;border-radius:0!important;margin:0!important;padding:24px 32px 32px!important;min-height:0!important}
+html #GETTING_THERE.gt26 .gt26_strip>.gt26_tile.gt26_tile[aria-pressed="true"]{background:linear-gradient(currentColor,currentColor) top/100% 4px no-repeat!important}
+html #GETTING_THERE.gt26 .gt26_strip .gt26_tile_k{display:block;margin-bottom:40px!important;font:500 14px/1.2 greycliff-cf,sans-serif!important;letter-spacing:0!important;text-transform:none!important;opacity:.7}
+html #GETTING_THERE.gt26 .gt26_strip .gt26_tile_v,html #GETTING_THERE.gt26 .gt26_strip .gt26_tile_v.is-prose{display:block!important;margin-bottom:10px;font:900 24px/1.1 greycliff-cf,sans-serif!important;letter-spacing:0!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+html #GETTING_THERE.gt26 .gt26_strip .gt26_tile_s{font:500 16px/1.35 greycliff-cf,sans-serif!important;opacity:.8}
+html #GETTING_THERE.gt26 .gt26_strip .gt26_tile:hover .gt26_tile_v{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+/* Getting There rows: icon and title in a left column, details to the right */
+html #GETTING_THERE .ov26_guide_row{padding-left:0!important;display:grid!important;grid-template-columns:320px minmax(0,1fr)!important;column-gap:48px!important;align-items:start}
+html #GETTING_THERE .ov26_guide_row[hidden]{display:none!important}
+html #GETTING_THERE .ov26_guide_row>.ov26_row_label{grid-column:1;grid-row:1/span 9;display:flex!important;flex-direction:column;align-items:flex-start;gap:16px;position:static!important}
+html #GETTING_THERE .ov26_guide_row>:not(.ov26_row_label){grid-column:2}
+html #GETTING_THERE .gt26_fact .text-block-56{font:500 14px/1.2 greycliff-cf,sans-serif!important;text-transform:none!important;letter-spacing:0!important;opacity:.7}
+html #GETTING_THERE .gt26_callout.gt26_callout{background:none!important;border:0!important;border-top:1px solid var(--og-line)!important;border-radius:0!important;padding-left:0!important;padding-right:0!important}
+/* Entry Policy: 3 open columns */
+html #AT_THE_GAME .at26_entry{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;margin-top:24px!important;clip-path:inset(2px 0 0 2px)}
+html #AT_THE_GAME .at26_entry>.at26_tile.at26_tile.at26_tile.at26_tile{background:none!important;box-shadow:none!important;border:0!important;border-left:1px solid var(--og-line)!important;border-top:1px solid var(--og-line)!important;border-radius:0!important;margin:0!important;padding:24px 32px 32px!important;min-height:0!important}
+/* Family activities: open columns instead of outlined cards */
+html #FAMILY.fam26 .fam26_grid.fam26_activities{gap:0!important;clip-path:inset(2px 0 0 2px)}
+html #FAMILY.fam26 .fam26_grid.fam26_activities[data-count]{grid-template-columns:repeat(2,minmax(0,1fr))}
+html #FAMILY.fam26 .fam26_grid.fam26_activities[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+html #FAMILY.fam26 .fam26_grid.fam26_activities[data-count="1"]{grid-template-columns:minmax(0,1fr)}
+html #FAMILY.fam26 .fam26_activities>.fam26_card.fam26_card.fam26_card.fam26_card{background:none!important;box-shadow:none!important;border:0!important;border-left:1px solid var(--og-line)!important;border-top:1px solid var(--og-line)!important;border-radius:0!important;margin:0!important;padding:24px 32px 32px!important}
+/* Titles and icons */
+html #GETTING_THERE .ov26_row_label,html #AT_THE_GAME .ov26_row_label,html #FAMILY .ov26_row_label,html #FAMILY.fam26 .fam26_plan h3,html #AT_THE_GAME.at26 .at26_tile .entry_policy_titles{font:900 24px/1.1 greycliff-cf,sans-serif!important;letter-spacing:0!important;text-transform:none!important;opacity:1!important}
+html #GETTING_THERE .ov26_row_label.has-ic svg,html #AT_THE_GAME .ov26_row_label.has-ic svg,html #FAMILY .ov26_row_label.has-ic svg{width:48px!important;height:48px!important;padding:12px!important;border:2px solid var(--og-line)!important;border-radius:50%!important;box-sizing:border-box;flex:none}
+@media (max-width:991px){
+  html #GETTING_THERE.gt26 .gt26_strip{grid-template-columns:repeat(2,minmax(0,1fr))!important;clip-path:inset(2px 0 0 2px)}
+  html #GETTING_THERE.gt26 .gt26_strip>.gt26_tile.gt26_tile{border-top:1px solid var(--og-line)!important}
+  html #GETTING_THERE .ov26_guide_row{grid-template-columns:minmax(0,1fr)!important}
+  html #GETTING_THERE .ov26_guide_row>*{grid-column:1!important;grid-row:auto!important}
+}
+@media (max-width:600px){
+  html #GETTING_THERE.gt26 .gt26_strip,html #AT_THE_GAME .at26_entry,html #FAMILY.fam26 .fam26_grid.fam26_activities[data-count]{grid-template-columns:minmax(0,1fr)!important}
+  html #GETTING_THERE.gt26 .gt26_strip>.gt26_tile.gt26_tile,html #AT_THE_GAME .at26_entry>.at26_tile.at26_tile.at26_tile.at26_tile,html #FAMILY.fam26 .fam26_activities>.fam26_card.fam26_card.fam26_card.fam26_card{padding:20px 0!important}
+  html #GETTING_THERE.gt26 .gt26_strip .gt26_tile_k{margin-bottom:8px!important}
+}
