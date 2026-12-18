@@ -294,9 +294,9 @@ html.nb26-lock,html.nb26-lock body{overflow:hidden}
 #featured_food_and_drink{scroll-margin-top:80px}
 #featured_food_and_drink .ov26_food{display:block;width:100%;max-width:100%;min-width:0;--menu-line:rgba(24,24,24,.22)}
 html.atg26-dark #featured_food_and_drink .ov26_food{--menu-line:rgba(255,255,255,.24)}
-#featured_food_and_drink .ov26_food_item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,.9fr);gap:8px 32px;align-items:center;padding:24px 0;overflow-wrap:anywhere}
+#featured_food_and_drink .ov26_food_item{background:transparent;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,.9fr);gap:8px 32px;align-items:center;padding:24px 0;overflow-wrap:anywhere}
 #featured_food_and_drink .ov26_food_item + .ov26_food_item{border-top:1px solid var(--menu-line)}
-#featured_food_and_drink .ov26_food_item h4{grid-column:1;grid-row:1;margin:0;font-size:clamp(21px,2vw,28px);line-height:1.14;font-weight:900;letter-spacing:-.015em;text-wrap:balance}
+#featured_food_and_drink .ov26_food_item h4{display:block;grid-column:1;grid-row:1;margin:0;font-size:clamp(21px,2vw,28px);line-height:1.14;font-weight:900;letter-spacing:-.015em;text-wrap:balance}
 #featured_food_and_drink .ov26_food_item > :not(h4):not(.at26_loc){grid-column:2;margin:0;font-size:16px;line-height:1.45}
 #featured_food_and_drink .ov26_food_item .at26_loc{grid-column:3;grid-row:1;text-align:right;font-size:14px;font-weight:800;line-height:1.4;font-variant-numeric:tabular-nums;text-wrap:pretty}
 #featured_food_and_drink .ov26_food_item:not(:has(.at26_loc)) > p{grid-column:2/-1}
