@@ -880,14 +880,6 @@ try {
   function vis(e) { return !!(e && e.getClientRects().length); }
   function clean(t) { return (t || '').replace(/\s+/g, ' ').trim(); }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; }
-  function why(row) {
-    var d = row.querySelector(':scope > .allowed_in_description');
-    if (!d || !clean(d.textContent)) return;
-    var det = el('details', 'at26_why');
-    det.appendChild(el('summary', '', '<span>Why</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>'));
-    row.insertBefore(det, d);
-    det.appendChild(d);
-  }
   var wrap = el('div', 'at26_wrap');
 
   var ep = document.getElementById('entry_policy');
@@ -960,28 +952,21 @@ try {
   var seat = document.getElementById('seating');
   var sw = seat && seat.querySelector('.seating_detail_wrapper');
   if (sw && vis(seat)) {
-    var cards = el('div', 'at26_seats'), notes = el('div', 'at26_notes');
+    // Keep each Webflow summary, explanation and embedded link together.
+    var picks = el('div', 'at26_seats'), side = el('div', 'at26_choices'), notes = el('div', 'at26_notes');
     [].slice.call(sw.querySelectorAll(':scope > .seating_details')).forEach(function (r) {
-      var h = r.querySelector(':scope > h4'), kind = h ? h.getAttribute('data-guide-icon') || '' : '';
-      var sum = r.querySelector(':scope > .bold-text');
-      why(r);
-      if (kind === 'sun' || kind === 'cloud') { r.classList.add('at26_note'); notes.appendChild(r); return; }
-      r.classList.add('at26_card', 'at26_seat', 'at26_seat--' + (kind || 'x'));
-      if (sum && h) {
-        var seen = {}, chips = [], re = /\bsections?\s+(\d{1,3}[A-Z]?(?:\s*[-–]\s*\d{1,3}[A-Z]?)?)/gi, m;
-        while ((m = re.exec(sum.textContent)) && chips.length < 2) {
-          var v = m[1].replace(/\s*[-–]\s*/, '–');
-          if (!seen[v]) { seen[v] = 1; chips.push(v); }
-        }
-        if (chips.length) {
-          var cw = el('div', 'at26_chips');
-          chips.forEach(function (c) { var s = el('span', 'at26_chip'); s.textContent = (/–/.test(c) ? 'Sections ' : 'Section ') + c; cw.appendChild(s); });
-          r.insertBefore(cw, sum);
-        }
-      }
-      cards.appendChild(r);
+      if (!vis(r)) return;
+      var h = r.querySelector('h4'), kind = h && h.getAttribute('data-guide-icon');
+      var summary = r.querySelector('.bold-text'), detail = r.querySelector('.allowed_in_description');
+      if (!clean(summary && summary.textContent) && !clean(detail && detail.textContent)) { r.hidden = true; return; }
+      var note = kind === 'sun' || kind === 'cloud';
+      r.classList.add(note ? 'at26_note' : 'at26_seat');
+      if (note) notes.appendChild(r);
+      else if (kind === 'seat') { r.classList.add('at26_best'); picks.appendChild(r); }
+      else side.appendChild(r);
     });
-    if (cards.children.length) sw.appendChild(cards);
+    if (side.children.length) picks.appendChild(side);
+    if (picks.children.length) sw.appendChild(picks);
     if (notes.children.length) sw.appendChild(notes);
     sw.classList.add('at26_seating');
     wrap.appendChild(seat);
