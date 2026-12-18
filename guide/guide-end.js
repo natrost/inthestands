@@ -743,7 +743,7 @@ try {
       if (fact) facts.appendChild(fact);
     });
     var heading = document.createElement('h3');
-    heading.textContent = 'Before you go';
+    heading.innerHTML = svg('info') + 'Before you go';
     plan.appendChild(heading);
     plan.appendChild(facts);
     stack.insertBefore(plan, stack.firstChild);
