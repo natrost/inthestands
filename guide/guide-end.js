@@ -511,7 +511,7 @@ try {
     if (!shown) essentials.hidden = true;
   }
 
-  // Featured food & drinks: each name + description pair becomes a small card
+  // Featured food & drinks: group each CMS heading with its description and location
   var rt = document.querySelector('#featured_food_and_drink .w-richtext');
   if (rt && rt.querySelector(':scope > h4')) {
     rt.classList.add('ov26_food');
@@ -978,7 +978,7 @@ try {
       var p = it.querySelector('p'), h = it.querySelector('h4');
       if (!p || !h || !p.firstChild) return;
       var f = p.firstChild, loc = '', m;
-      if (f.nodeType === 1 && /^(EM|STRONG|B|I)$/.test(f.tagName) && f.nextSibling && f.nextSibling.nodeType === 3 &&
+      if (f.nodeType === 1 && /^(EM|STRONG|B|I)$/.test(f.tagName) && !f.querySelector('a') && clean(f.textContent).length > 0 && clean(f.textContent).length <= 140 && f.nextSibling && f.nextSibling.nodeType === 3 &&
           /^\s*[-–—]\s+/.test(f.nextSibling.nodeValue)) {
         loc = clean(f.textContent);
         f.nextSibling.nodeValue = f.nextSibling.nodeValue.replace(/^\s*[-–—]\s+/, '');
@@ -987,12 +987,12 @@ try {
         loc = clean(m[1]);
         f.nodeValue = f.nodeValue.slice(m[0].length);
       }
-      if (!loc || loc.length > 60) return;
+      if (!loc) return;
       var t = p.firstChild;
       if (t && t.nodeType === 3) t.nodeValue = t.nodeValue.charAt(0).toUpperCase() + t.nodeValue.slice(1);
       var s = el('span', 'at26_loc');
       s.textContent = loc;
-      it.insertBefore(s, h);
+      it.appendChild(s);
     });
     wrap.appendChild(food);
   }
