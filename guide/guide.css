@@ -769,3 +769,29 @@ html #more{background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100v
 html #AT_THE_GAME.at26 .at26_tile.at26_tile.at26_tile,html #AT_THE_GAME.at26 .at26_tile.at26_tile.at26_tile:first-child{background:transparent;border:1px solid rgba(255,255,255,.2)}
 html.atg26-dark #AT_THE_GAME.at26 .at26_tile.at26_card.at26_card.at26_card.at26_card.at26_card,html.atg26-dark #AT_THE_GAME.at26 .at26_tile.at26_card.at26_card.at26_card.at26_card.at26_card *{color:#fff}
 html #AT_THE_GAME.at26 .at26_tile.at26_tile.at26_card.at26_card.at26_card.at26_card.at26_card .at26_policy_item > .at26_policy_mark{color:inherit}
+
+/* Essentials, Figma "Essentials" frame 791:1707 (2026-12-17): open 3 × 2 grid, no card fills, thin dividers, 64px circled icon,
+   24px heavy question, 16px answer + note as one sentence. Dividers are drawn on every cell's top/left edge and the outer
+   edge is clipped, so they stay correct however many cards a guide shows. Text follows the background: white on the dark
+   hero, dark once the sand fades in (html.ess26-light). */
+#essentials.ess26{--ess-line:rgba(255,255,255,.2);--ess-ink:#fff;padding-bottom:96px}
+html.ess26-light #essentials.ess26{--ess-line:rgba(24,24,24,.15);--ess-ink:var(--dark_gray,#181818)}
+#essentials.ess26 .ess26_grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;overflow:hidden}
+#essentials.ess26 .ess26_card.ess26_card{position:relative;flex-direction:column;justify-content:flex-start;gap:64px;min-height:0;height:auto;margin:-1px 0 0 -1px;padding:24px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-top:1px solid var(--ess-line);border-left:1px solid var(--ess-line);border-radius:0;box-shadow:none;color:var(--ess-ink);transition:color .35s,border-color .35s}
+#essentials.ess26 .ess26_card.ess26_card:has(.ess26_go:hover){background:none}
+#essentials.ess26 .ess26_card .ess26_icon{border-color:color-mix(in srgb,var(--ess-ink) 20%,transparent);color:var(--ess-ink)}
+#essentials.ess26 .ess26_card .ess26_text{display:block}
+#essentials.ess26 .ess26_card .ess26_label{margin:0 0 16px;font:900 24px/1 greycliff-cf,sans-serif;letter-spacing:0;text-transform:none;color:var(--ess-ink);opacity:1}
+#essentials.ess26 .ess26_card .ess26_answer,#essentials.ess26 .ess26_card .ess26_note{display:inline;margin:0;padding:0;font:500 16px/1.35 greycliff-cf,sans-serif;color:var(--ess-ink);opacity:1}
+#essentials.ess26 .ess26_card .ess26_answer:not(:last-child)::after{content:". "}
+#essentials.ess26 .ess26_go:before{content:none}
+#essentials.ess26 .ess26_go:after{border-radius:0}
+#essentials.ess26 .ess26_card:has(.ess26_go:hover) .ess26_label{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+@media (max-width:991px){#essentials.ess26 .ess26_grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:600px){
+  #essentials.ess26{padding-bottom:64px}
+  #essentials.ess26 .ess26_grid{grid-template-columns:minmax(0,1fr)!important}
+  #essentials.ess26 .ess26_card.ess26_card{flex-direction:row;align-items:flex-start;gap:20px;padding:24px 0}
+  #essentials.ess26 .ess26_card .ess26_icon{width:48px;height:48px}
+  #essentials.ess26 .ess26_card .ess26_label{font-size:20px;margin-bottom:10px}
+}
