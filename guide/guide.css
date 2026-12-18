@@ -712,6 +712,7 @@ html #AT_THE_GAME.at26 .at26_card.at26_card.at26_card.at26_card.at26_card .at26_
 #AT_THE_GAME.at26 .at26_flyvid{margin-top:16px;border-radius:20px;overflow:hidden}
 #AT_THE_GAME.at26 .at26_flyvid[hidden]{display:none}
 /* Seating: use the team's existing foreground and background, with open columns. */
+#AT_THE_GAME #seating{scroll-margin-top:80px}
 #AT_THE_GAME.at26 .at26_seating{display:block;--seat-rule:rgba(24,24,24,.22);--seat-space:clamp(28px,4vw,56px)}
 html.atg26-dark #AT_THE_GAME.at26 .at26_seating{--seat-rule:rgba(255,255,255,.26)}
 #AT_THE_GAME.at26 .at26_seats,#AT_THE_GAME.at26 .at26_notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
