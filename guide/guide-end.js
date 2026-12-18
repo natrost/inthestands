@@ -755,7 +755,7 @@ try {
 try {
 /* Getting There refresh (2026-12-17): leads with the ways to get there and keeps every row the same shape.
    - Rows go transit, driving, rideshare, walk & bike, airport; Accessibility becomes a callout at the end.
-   - A summary strip at the top shows one key fact per way to get there; each tile jumps to its row.
+   - A summary strip at the top shows one key fact per way to get there; buttons filter the existing rows in place.
    - Each row's short CMS fields (Closest stop, Parking...) move into one facts line with short labels.
    - Transit, Driving and Walk & bike get a Directions button (Google Maps, from the Overview's latitude and
      longitude). The external links say which site they open.
@@ -849,43 +849,73 @@ try {
   };
   var tiles = [];
   function tile(id, name, value, sub, prose) {
-    if (!R[id] || !(value || sub)) return;
-    tiles.push('<a class="gt26_tile" href="#' + id + '"><span class="gt26_tile_k">' + name + '</span>' +
-      '<span class="gt26_tile_v' + (prose ? ' is-prose' : '') + '">' + esc(value) + '</span>' +
-      (sub ? '<span class="gt26_tile_s">' + esc(sub) + '</span>' : '') + '</a>');
+    if (!R[id]) return;
+    tiles.push('<button type="button" class="gt26_tile" aria-pressed="false" aria-controls="' + id + '"><span class="gt26_tile_k">' + name + '</span>' +
+      '<span class="gt26_tile_v' + (prose ? ' is-prose' : '') + '">' + esc(value || sub || 'View details') + '</span>' +
+      (sub && value ? '<span class="gt26_tile_s">' + esc(sub) + '</span>' : '') + '</button>');
   }
   var stop = splitParen(fact('transit', 'closest transit stop/station'));
   tile('transit', 'Transit', stop[0], stop[1] || fact('transit', 'transit lines served'));
   var park = splitParen(fact('driving', 'parking cost estimate'));
-  tile('driving', 'Parking', park[0], park[1]);
+  tile('driving', 'Driving &amp; parking', park[0], park[1]);
   tile('rideshare', 'Rideshare', bannerFirst(R.rideshare), '', true);
   var walk = fact('walk_bike', 'walkability score'), from = splitParen(fact('walk_bike', 'best neighborhood to walk from'))[0];
   tile('walk_bike', 'Walk and bike', walk, from && !/^not walkable/i.test(walk) ? 'From ' + from : '');
   if (tiles.length > 1) {
-    var strip = document.createElement('nav'); strip.className = 'gt26_strip'; strip.setAttribute('aria-label', 'Ways to get there');
-    strip.innerHTML = tiles.join('');
-    stack.insertBefore(strip, stack.firstChild);
-    var bar = document.querySelector('.subnav26');
-    [].forEach.call(strip.querySelectorAll('a'), function (a) {
-      a.addEventListener('click', function (e) {
-        var t = document.getElementById(a.getAttribute('href').slice(1));
-        if (!t) return;
-        e.preventDefault(); e.stopPropagation();
-        function gap() { return t.getBoundingClientRect().top - (bar ? bar.getBoundingClientRect().height : 0) - 16; }
-        window.scrollTo({ top: Math.max(0, window.pageYOffset + gap()), behavior: 'smooth' });
-        if (history.replaceState) history.replaceState(history.state, '', a.getAttribute('href'));
-        var last = -1, n = 0, stopped = false;
-        ['wheel', 'touchstart', 'keydown'].forEach(function (k) { window.addEventListener(k, function () { stopped = true; }, { once: true, passive: true }); });
-        (function settle() {
-          setTimeout(function () {
-            if (stopped || ++n > 20) return;
-            if (window.pageYOffset !== last) { last = window.pageYOffset; return settle(); }
-            var off = gap();
-            if (Math.abs(off) > 3) window.scrollTo({ top: Math.max(0, window.pageYOffset + off), behavior: 'smooth' });
-          }, 200);
-        })();
+    var chooser = document.createElement('div');
+    chooser.className = 'gt26_chooser';
+    chooser.setAttribute('role', 'group');
+    chooser.setAttribute('aria-label', 'Ways to get there');
+    var advice = document.querySelector('#essentials [data-essential="transport"] .ess26_answer');
+    var intro = document.createElement('div');
+    intro.className = 'gt26_intro';
+    if (advice && clean(advice.textContent) && !advice.closest('[hidden],.w-condition-invisible,.w-dyn-bind-empty')) {
+      intro.innerHTML = '<div><span class="gt26_tile_k">Our pick</span><p>' + esc(advice.textContent.trim()) + '</p></div>';
+    }
+    var all = document.createElement('button');
+    all.type = 'button'; all.className = 'gt26_all'; all.textContent = 'Show all';
+    intro.appendChild(all);
+    chooser.appendChild(intro);
+    var strip = document.createElement('div');
+    strip.className = 'gt26_strip'; strip.innerHTML = tiles.join('');
+    chooser.appendChild(strip);
+    stack.insertBefore(chooser, stack.firstChild);
+    var buttons = [].slice.call(strip.querySelectorAll('button'));
+    var ids = buttons.map(function (btn) { return btn.getAttribute('aria-controls'); });
+    all.setAttribute('aria-controls', ids.join(' '));
+    function selectRoute(id) {
+      var firstShown = true;
+      all.setAttribute('aria-pressed', String(!id));
+      buttons.forEach(function (btn, n) {
+        var active = ids[n] === id, panel = R[ids[n]];
+        btn.setAttribute('aria-pressed', String(active));
+        panel.hidden = !!id && !active;
+        panel.classList.toggle('gt26_first', !panel.hidden && firstShown);
+        if (!panel.hidden) firstShown = false;
       });
+    }
+    chooser.addEventListener('click', function (event) {
+      var btn = event.target.closest('button');
+      if (!btn) return;
+      var id = btn === all ? '' : btn.getAttribute('aria-controls');
+      selectRoute(id);
+      if (ids.indexOf(location.hash.slice(1)) >= 0) history.replaceState(history.state, '', '#GETTING_THERE');
     });
+    // Reveal the destination before the existing Essentials scroll handler measures it.
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href^="#"]');
+      if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      var id = link.hash.slice(1);
+      if (ids.indexOf(id) >= 0) selectRoute(id);
+    }, true);
+    window.addEventListener('hashchange', function () {
+      var id = location.hash.slice(1);
+      if (ids.indexOf(id) >= 0) {
+        selectRoute(id);
+        R[id].scrollIntoView({block:'start'});
+      }
+    });
+    selectRoute('');
   }
   var first = [].filter.call(stack.children, function (c) { return c.classList.contains('getting_there_content_wrapper') && c.getClientRects().length; })[0];
   if (first) first.classList.add('gt26_first');
