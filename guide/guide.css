@@ -228,7 +228,7 @@ html.nb26-lock,html.nb26-lock body{overflow:hidden}
 #GETTING_THERE > .section_content,#FAMILY > .section_content{grid-column:1}
 }
 /* At the Game (2026-12-10): same list layout as Getting There. Title on the left (scrolls with the page, not sticky); down the right:
-   the flyover, Entry Policy rows, Seating rows, Featured food tiles (white). The "What makes … unique" carousel runs
+   the flyover, Entry Policy rows, Seating rows, Featured food menu. The "What makes … unique" carousel runs
    full width under it all. The wrappers
    (.section_content, .main_content, .ov26_atg) are flattened so every block sits in the section's own grid. */
 #AT_THE_GAME.section_wrapper{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,910px);column-gap:48px;row-gap:0;align-items:start}
@@ -255,8 +255,6 @@ html.nb26-lock,html.nb26-lock body{overflow:hidden}
 #AT_THE_GAME .entry_policy_details .w-richtext > :first-child,#AT_THE_GAME .seating_details .w-richtext > :first-child{margin-top:0}
 #AT_THE_GAME .entry_policy_details .w-richtext > :last-child,#AT_THE_GAME .seating_details .w-richtext > :last-child{margin-bottom:0}
 #AT_THE_GAME .entry_policy_wrapper > a{align-self:flex-start;margin-top:24px}
-/* Featured food: tiles stay, on white */
-#AT_THE_GAME .ov26_food_item{background:#fff}
 @media (min-width:992px) and (max-width:1279px){
 #AT_THE_GAME .entry_policy_details,#AT_THE_GAME .seating_details{grid-template-columns:180px minmax(0,1fr);column-gap:32px}
 }
@@ -292,12 +290,21 @@ html.nb26-lock,html.nb26-lock body{overflow:hidden}
 #GETTING_THERE .subsections_wrapper.has-ic,#FAMILY .subsections_wrapper.has-ic,#AT_THE_GAME .seating_details > h4.has-ic{display:flex;align-items:center;gap:12px}
 @media (max-width:767px){.ov26_lic{width:40px;height:40px;padding:9px}}
 #AT_THE_GAME .the_ballpark,#AT_THE_GAME .flyover{margin:0;padding:0;min-width:0}
-/* Featured food & drinks: small cards (width capped so the phone's sideways row stays inside its card) */
-#featured_food_and_drink .ov26_food{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;width:100%;max-width:100%;min-width:0}
+/* CMS concessions menu. Each row keeps its name, description and optional location. */
+#featured_food_and_drink{scroll-margin-top:80px}
+#featured_food_and_drink .ov26_food{display:block;width:100%;max-width:100%;min-width:0;--menu-line:rgba(24,24,24,.22)}
+html.atg26-dark #featured_food_and_drink .ov26_food{--menu-line:rgba(255,255,255,.24)}
+#featured_food_and_drink .ov26_food_item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,.9fr);gap:8px 32px;align-items:center;padding:24px 0;overflow-wrap:anywhere}
+#featured_food_and_drink .ov26_food_item + .ov26_food_item{border-top:1px solid var(--menu-line)}
+#featured_food_and_drink .ov26_food_item h4{grid-column:1;grid-row:1;margin:0;font-size:clamp(21px,2vw,28px);line-height:1.14;font-weight:900;letter-spacing:-.015em;text-wrap:balance}
+#featured_food_and_drink .ov26_food_item > :not(h4):not(.at26_loc){grid-column:2;margin:0;font-size:16px;line-height:1.45}
+#featured_food_and_drink .ov26_food_item .at26_loc{grid-column:3;grid-row:1;text-align:right;font-size:14px;font-weight:800;line-height:1.4;font-variant-numeric:tabular-nums;text-wrap:pretty}
+#featured_food_and_drink .ov26_food_item:not(:has(.at26_loc)) > p{grid-column:2/-1}
+@media(max-width:767px){
+#featured_food_and_drink .ov26_food_item{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:20px 0}
+#featured_food_and_drink .ov26_food_item .at26_loc{text-align:left;order:1;margin-top:4px}
+}
 #featured_food_and_drink .ov26_food::before,#featured_food_and_drink .ov26_food::after{display:none;content:none}
-.ov26_food_item{padding:16px;border-radius:16px;background:#F1ECE3}
-.ov26_food_item h4{margin:0 0 6px;font-size:22px}
-.ov26_food_item p{margin:0;font-size:14px;line-height:1.45}
 /* Team Gear: one row of four; Other Ballparks: one sideways-scrolling row */
 #the_gear .collection-list-11{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 #the_gear .collection-item-11,#the_gear .gear_image_wrapper{width:auto;height:auto}
@@ -307,8 +314,6 @@ html.nb26-lock,html.nb26-lock body{overflow:hidden}
 #OTHER_BALLPARK .collection-list-5{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;padding-bottom:8px}
 #OTHER_BALLPARK .collection-item-8{flex:0 0 260px}
 @media (max-width:767px){
-#featured_food_and_drink .ov26_food{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
-.ov26_food_item{flex:0 0 75%;scroll-snap-align:start}
 #the_gear .collection-list-11{display:flex;overflow-x:auto}
 #the_gear .collection-item-11{flex:0 0 45%}
 #OTHER_BALLPARK .collection-item-8{flex-basis:220px}
@@ -360,7 +365,7 @@ html.ess26-light #essentials .ess26_title{color:var(--dark_gray,#181818)}
 /* At the Game team colour (2026-12-10): the sand behind the page fades to team colour 1 (the eyebrow dot) as At the Game
    comes in after Places, and back to sand before Family. Built by the "At the Game team colour" script as .bg26_team in
    the scroll photo layer. On a dark team colour, html.atg26-dark switches the section to white text and light lines;
-   the food tiles and the white link button keep dark text. */
+   the white link buttons keep dark text. */
 .bg26_team{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0}
 #AT_THE_GAME,#AT_THE_GAME *{transition:color .35s,border-color .35s}
 html.atg26-dark #AT_THE_GAME *:not(.ov26_food_item):not(.ov26_food_item *):not(.external_link):not(.external_link *){color:#fff}
@@ -743,15 +748,10 @@ html.atg26-dark #AT_THE_GAME.at26 .at26_seating{--seat-rule:rgba(255,255,255,.26
 #AT_THE_GAME.at26 .at26_best .bold-text{font-size:28px}
 #AT_THE_GAME.at26 .at26_best .allowed_in_description p{font-size:16px}
 }
-#AT_THE_GAME.at26 #featured_food_and_drink .ov26_food{grid-template-columns:repeat(2,minmax(0,1fr))}
-#AT_THE_GAME.at26 .ov26_food_item{padding:24px;border-radius:24px}
-#AT_THE_GAME.at26 .at26_loc{display:block;margin:0 0 8px;font-size:12px;font-weight:900;letter-spacing:.06em;line-height:1.4;text-transform:uppercase;opacity:.75}
 @media (max-width:991px){
 #AT_THE_GAME.at26 .at26_tile,#AT_THE_GAME.at26 .at26_tile:first-child{padding:16px 18px}
-#AT_THE_GAME.at26 #featured_food_and_drink .ov26_food{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:767px){
-#AT_THE_GAME.at26 #featured_food_and_drink .ov26_food{display:flex}
 #AT_THE_GAME.at26 .at26_fly{gap:14px;padding:10px 16px 10px 10px}
 #AT_THE_GAME.at26 .at26_thumb{flex-basis:112px}
 #AT_THE_GAME.at26 .at26_flytitle{font-size:17px}
@@ -763,10 +763,9 @@ html.atg26-dark #AT_THE_GAME.at26 .at26_seating{--seat-rule:rgba(255,255,255,.26
 @media (prefers-reduced-motion:reduce){#AT_THE_GAME.at26 .at26_chev{transition:none}}
 
 /* Page chapters (2026-12-17): Arrive (dark) / Plan (sand) / Experience (team color) / More (white).
-   Shared parts: Family cards and food tiles share one outlined card (1px white at 20%; white text on dark team colors, dark text on mid-tones), one At the Game subheading style,
+   Shared parts: Family cards use an outline (1px white at 20%; white text on dark team colors, dark text on mid-tones), one At the Game subheading style,
    sand-bordered Places cards, and a white band for the closing chapter. */
 html #FAMILY.fam26 .fam26_card.fam26_card,html.atg26-dark #FAMILY.fam26 .fam26_card.fam26_card{background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:24px}
-html #AT_THE_GAME .ov26_food_item{background:transparent!important;border:1px solid rgba(255,255,255,.2);border-radius:24px}
 html.atg26-dark #FAMILY.fam26 .fam26_card.fam26_card.fam26_card,html.atg26-dark #FAMILY.fam26 .fam26_card.fam26_card.fam26_card *,html.atg26-dark #AT_THE_GAME .ov26_food_item.ov26_food_item,html.atg26-dark #AT_THE_GAME .ov26_food_item.ov26_food_item *{color:#fff!important}
 html:not(.atg26-dark) #FAMILY.fam26 .fam26_card.fam26_card.fam26_card,html:not(.atg26-dark) #FAMILY.fam26 .fam26_card.fam26_card.fam26_card *,html:not(.atg26-dark) #AT_THE_GAME .ov26_food_item.ov26_food_item,html:not(.atg26-dark) #AT_THE_GAME .ov26_food_item.ov26_food_item *{color:var(--dark_gray,#181818)!important}
 html.atg26-dark #FAMILY.fam26 .fam26_card.fam26_card .fam26_ic,html.atg26-dark #FAMILY.fam26 .fam26_card.fam26_card .ov26_lic{border-color:rgba(255,255,255,.3)}
