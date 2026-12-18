@@ -611,10 +611,7 @@ try {
 } catch (e) { console.error(e); }
 
 try {
-/* Family cards (2026-12-17): turns the Family rows into cards. Each rich-text paragraph becomes a card; a bold lead
-   ("Nursing:") becomes its title and picks its icon. "Tip:"-style leads become a sand callout. Ticketing's
-   "Kids free:" moves up to a pill above the rows. Webflow content is moved, not copied, so links keep working.
-   Nothing changes if the section isn't there. Styles: "Family cards". */
+/* Family: group existing CMS nodes by purpose, preserving links and optional content. */
 (function () {
   var sec = document.getElementById('FAMILY');
   if (!sec || sec.classList.contains('fam26')) return;
@@ -687,7 +684,11 @@ try {
     body.appendChild(item.node); c.appendChild(body);
     return c;
   }
-  var pill = null;
+  var plan = document.createElement('div');
+  plan.className = 'fam26_plan';
+  var facts = document.createElement('div');
+  facts.className = 'fam26_facts';
+  var factOrder = ['ticket','stroller','bag','food'];
   var rows = [].slice.call(stack.querySelectorAll('.getting_there_content_wrapper'));
   rows.forEach(function (row) {
     if (!shown(row)) return;
@@ -706,15 +707,24 @@ try {
     var grid = document.createElement('div'); grid.className = 'fam26_grid';
     var tips = [];
     items.forEach(function (it) {
-      if (!pill && it.title && /^kids( are)? free$/i.test(it.title)) {
-        pill = document.createElement('div'); pill.className = 'fam26_pill';
-        pill.innerHTML = svg('ticket') + '<span class="fam26_pill_txt"><strong>Kids free</strong> </span>';
-        var span = pill.querySelector('.fam26_pill_txt');
-        while (it.node.firstChild) span.appendChild(it.node.firstChild);
+      var title = it.title || '';
+      var key = /^kids( are)? free$/i.test(title) ? 'ticket' : /^strollers?($| *\()/i.test(title) ? 'stroller' :
+        /^(diaper )?bags?$/i.test(title) ? 'bag' : /^(outside )?food$/i.test(title) || (fallback === 'food' && !title && items.length === 1) ? 'food' : '';
+      if (key && !facts.querySelector('[data-topic="' + key + '"]')) {
+        if (!title) it.title = 'Food';
+        var fact = cardEl(it, key);
+        fact.className = 'fam26_fact';
+        fact.dataset.topic = key;
+        facts.appendChild(fact);
+        if (items.length === 1 && row.id && (fallback === 'food' || fallback === 'ticket')) {
+          fact.id = row.id; row.removeAttribute('id');
+        }
         return;
       }
       if (it.title && TIP.test(it.title)) { tips.push(tipEl(it)); return; }
-      grid.appendChild(cardEl(it, fallback));
+      var item = cardEl(it, fallback);
+      if (fallback === 'info') item.className = 'fam26_facility' + (it.title ? '' : ' fam26_plain');
+      grid.appendChild(item);
     });
     var n = grid.children.length;
     grid.setAttribute('data-count', n);
@@ -723,9 +733,21 @@ try {
     if (n) row.appendChild(grid);
     tips.forEach(function (t) { row.appendChild(t); });
     row.classList.add('fam26_row');
+    if (fallback === 'info') grid.classList.add('fam26_directory');
+    if (fallback === 'star') grid.classList.add('fam26_activities');
   });
-  if (!stack.querySelector('.fam26_row') && !pill) return;
-  if (pill) stack.insertBefore(pill, stack.firstChild);
+  if (!stack.querySelector('.fam26_row') && !facts.children.length) return;
+  if (facts.children.length) {
+    factOrder.forEach(function (key) {
+      var fact = facts.querySelector('[data-topic="' + key + '"]');
+      if (fact) facts.appendChild(fact);
+    });
+    var heading = document.createElement('h3');
+    heading.textContent = 'Before you go';
+    plan.appendChild(heading);
+    plan.appendChild(facts);
+    stack.insertBefore(plan, stack.firstChild);
+  }
   sec.classList.add('fam26');
 })();
 } catch (e) { console.error(e); }
