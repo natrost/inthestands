@@ -578,8 +578,40 @@ a.subnav26_team .subnav26_name::after{content:"";position:absolute;right:0;botto
 a.subnav26_team:hover .subnav26_name::after,a.subnav26_team:focus-visible .subnav26_name::after{left:0;right:auto;width:100%}
 @media (prefers-reduced-motion:reduce){a.subnav26_team .subnav26_name::after{transition:none}}
 
-/* Family cards (2026-12-17): styles for the "Family cards" script, which only runs its changes once it adds .fam26.
-   Cards are a light wash of the text colour, so they read on both the light and dark team colours. */
+/* Family planning facts, activities and facilities. */
+#FAMILY.fam26{--family-line:rgba(24,24,24,.22)}
+html.atg26-dark #FAMILY.fam26{--family-line:rgba(255,255,255,.25)}
+#FAMILY.fam26 .fam26_plan h3{font:900 24px/1.2 greycliff-cf,sans-serif;text-transform:uppercase;margin:0 0 24px}
+#FAMILY.fam26 .fam26_facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));row-gap:24px}
+#FAMILY.fam26 .fam26_fact{min-width:0;display:flex;flex-direction:column;gap:10px;padding:0 24px;border-left:1px solid var(--family-line);scroll-margin-top:88px}
+#FAMILY.fam26 .fam26_fact:first-child{border-left:none;padding-left:0}
+#FAMILY.fam26 .fam26_fact:last-child{padding-right:0}
+#FAMILY.fam26 .fam26_fact .fam26_title{font-size:22px}
+#FAMILY.fam26 .fam26_fact .fam26_ic{width:36px;height:36px;padding:7px}
+#FAMILY.fam26 .fam26_body{overflow-wrap:anywhere;min-width:0}
+#FAMILY.fam26 .fam26_grid.fam26_directory{display:flex;flex-direction:column;gap:0}
+#FAMILY.fam26 .fam26_facility{display:grid;grid-template-columns:32px minmax(140px,22%) minmax(0,1fr);gap:16px;align-items:start;padding:18px 0}
+#FAMILY.fam26 .fam26_facility + .fam26_facility{border-top:1px solid var(--family-line)}
+#FAMILY.fam26 .fam26_facility .fam26_ic{width:28px;height:28px;padding:3px;border:0}
+#FAMILY.fam26 .fam26_facility .fam26_title{margin:0;font-size:18px;line-height:1.4}
+#FAMILY.fam26 .fam26_facility.fam26_plain .fam26_body{grid-column:1/-1}
+#FAMILY.fam26 .fam26_grid.fam26_activities[data-count]{grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr))}
+#FAMILY.fam26 .fam26_activities .fam26_title{font-size:clamp(24px,2.2vw,32px);line-height:1.1}
+#FAMILY.fam26 .fam26_activities .fam26_card .fam26_ic{display:none}
+#FAMILY.fam26 .fam26_activities .fam26_body{max-width:72ch}
+@media(max-width:1080px){
+#FAMILY.fam26 .fam26_facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+#FAMILY.fam26 .fam26_fact:nth-child(odd){padding-left:0;border-left:none}
+#FAMILY.fam26 .fam26_fact:only-child{grid-column:1/-1}
+}
+@media(max-width:767px){
+#FAMILY.fam26 .fam26_facts,#FAMILY.fam26 .fam26_grid.fam26_activities[data-count]{grid-template-columns:1fr}
+#FAMILY.fam26 .fam26_facts{gap:0}
+#FAMILY.fam26 .fam26_facts .fam26_fact{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 14px;border-left:0;padding:16px 0}
+#FAMILY.fam26 .fam26_fact + .fam26_fact{border-top:1px solid var(--family-line)}
+#FAMILY.fam26 .fam26_fact .fam26_body,#FAMILY.fam26 .fam26_facility .fam26_body{grid-column:2}
+#FAMILY.fam26 .fam26_facility{grid-template-columns:28px minmax(0,1fr);gap:4px 12px}
+}
 #FAMILY.fam26 .fam26_src,#FAMILY.fam26 .fam26_empty{display:none}
 #FAMILY.fam26 .ov26_row_stack{gap:48px}
 #FAMILY.fam26 .getting_there_content_wrapper.fam26_row{display:flex;flex-direction:column;gap:16px;padding:0;border-top:0;position:static}
@@ -596,19 +628,11 @@ a.subnav26_team:hover .subnav26_name::after,a.subnav26_team:focus-visible .subna
 #FAMILY.fam26 .fam26_tip .fam26_ic{border-color:var(--darkest-sand,#ebe8e4)}
 #FAMILY.fam26 .fam26_tip .fam26_body{align-self:center}
 html #FAMILY.fam26 .fam26_tip.fam26_tip.fam26_tip,html #FAMILY.fam26 .fam26_tip.fam26_tip.fam26_tip *{color:var(--dark_gray,#181818)}
-#FAMILY.fam26 .fam26_pill{display:flex;width:fit-content;max-width:100%;box-sizing:border-box;align-items:center;gap:12px;margin:0;padding:8px 20px 8px 8px;border-radius:999px;background:var(--dark_gray,#181818);font-size:16px;line-height:1.35}
-#FAMILY.fam26 .fam26_pill.fam26_pill,#FAMILY.fam26 .fam26_pill.fam26_pill *{color:#fff}
-#FAMILY.fam26 .fam26_pill .fam26_ic{width:36px;height:36px;padding:8px;border-color:rgba(255,255,255,.3)}
-#FAMILY.fam26 .fam26_pill strong{font-weight:900;margin-right:4px}
-html.atg26-dark #FAMILY.fam26 .fam26_pill{background:#fff}
-html.atg26-dark #FAMILY.fam26 .fam26_pill.fam26_pill,html.atg26-dark #FAMILY.fam26 .fam26_pill.fam26_pill *{color:var(--dark_gray,#181818)}
-html.atg26-dark #FAMILY.fam26 .fam26_pill .fam26_ic{border-color:var(--darkest-sand,#ebe8e4)}
 html.atg26-dark #FAMILY.fam26 .fam26_card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
 @media (max-width:767px){
 #FAMILY.fam26 .fam26_grid,#FAMILY.fam26 .fam26_grid[data-count]{grid-template-columns:minmax(0,1fr);gap:12px}
 #FAMILY.fam26 .fam26_card{padding:20px;border-radius:20px}
 #FAMILY.fam26 .fam26_tip{padding:16px 20px;border-radius:20px}
-#FAMILY.fam26 .fam26_pill{border-radius:24px}
 #FAMILY.fam26 .ov26_row_stack{gap:40px}
 }
 
