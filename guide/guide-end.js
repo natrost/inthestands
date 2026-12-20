@@ -411,7 +411,7 @@ try {
 } catch (e) { console.error(e); }
 
 try {
-/* Page layout (2026-12): a short intro with "Read more", "More →" links from the Essentials cards to the full detail,
+/* Page layout (2026-12): a short intro with "Read more", expandable Essentials with links to the full detail,
    and Featured Food & Drinks as a row of small cards. Styles are in the head ("ov26" block). */
 (function () {
   // intro: the first paragraph, clamped to three lines, until "Read more"
@@ -431,9 +431,6 @@ try {
     });
   }
 
-  // Essentials cards link to the section with the full story (only when that section is on this team's page)
-  var MORE = { 'best way there': 'transit', 'arrive by': 'entry_policy', 'bag policy': 'entry_policy', 'food & water': 'entry_policy',
-    'parking': 'driving', 'nearest airport': 'airport', 'best value seats': 'seating', 'closest hotel': 'nearby' };
   var bar = document.querySelector('.subnav26');
   // land just below the sticky subnav. The click stops here so Webflow's own anchor scroll (which would put the
   // section under the bar) doesn't also run; once the scroll stops, one nudge in case images above loaded mid-scroll.
@@ -457,18 +454,65 @@ try {
       }, 200);
     })();
   }
-  [].forEach.call(document.querySelectorAll('#essentials .ess26_card'), function (card) {
-    var label = card.querySelector('.ess26_label'), id = label && MORE[label.textContent.trim().toLowerCase()];
-    var target = id && document.getElementById(id);
-    if (!target || !target.offsetParent) return;
-    var a = document.createElement('a');
-    a.className = 'ess26_go';
-    a.href = '#' + id;
-    a.innerHTML = 'More <span aria-hidden="true">→</span>';
-    a.setAttribute('aria-label', 'More about ' + label.textContent.trim().toLowerCase());
-    a.addEventListener('click', go);
-    card.appendChild(a);
-  });
+  // Preserve the original CMS answers and optional notes. Only offer useful disclosures.
+  var topics = {
+    'best way there': ["What's the best way to get there?", 'transit', 'Public transit details'],
+    'tickets': ['How do I access my tickets?'],
+    'arrive by': ['When do gates open?', 'entry_policy', 'Entry policies'],
+    'bag policy': ['What bags can I bring?', 'entry_policy', 'Full bag policy'],
+    'food & water': ['Can I bring food or water?', 'entry_policy', 'Food and drink rules'],
+    'parking': ['How much is parking?', 'driving', 'Driving and parking details']
+  };
+  var essentials = document.getElementById('essentials');
+  if (essentials && !essentials.dataset.enhanced) {
+    essentials.dataset.enhanced = 'true';
+    var title = essentials.querySelector('.ess26_title');
+    if (title) title.textContent = 'Gameday Essentials';
+    var shown = 0;
+    essentials.querySelectorAll('.ess26_card').forEach(function (card, index) {
+      var label = card.querySelector('.ess26_label'), answer = card.querySelector('.ess26_answer');
+      var key = label ? label.textContent.trim().toLowerCase() : '';
+      if (['nearest airport', 'best value seats', 'closest hotel'].indexOf(key) !== -1 ||
+          !answer || !answer.textContent.trim() || answer.classList.contains('w-dyn-bind-empty')) {
+        card.hidden = true;
+        return;
+      }
+      if (card.classList.contains('w-condition-invisible')) return;
+      shown++;
+      if (!Object.prototype.hasOwnProperty.call(topics, key)) return;
+      var topic = topics[key], target = topic[1] && document.getElementById(topic[1]);
+      label.textContent = topic[0];
+      var note = card.querySelector('.ess26_note');
+      var panel = document.createElement('div');
+      panel.className = 'ess26_detail';
+      panel.id = 'ess26-detail-' + index;
+      if (note && !note.matches('.w-dyn-bind-empty,.w-condition-invisible') && note.textContent.trim() &&
+          note.textContent.trim() !== answer.textContent.trim()) panel.appendChild(note);
+      else if (note) note.hidden = true;
+      if (target && target.offsetParent) {
+        var link = document.createElement('a');
+        link.className = 'ess26_go';
+        link.href = '#' + topic[1];
+        link.textContent = topic[2] + ' →';
+        link.addEventListener('click', go);
+        panel.appendChild(link);
+      }
+      if (!panel.childElementCount) return;
+      var toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'ess26_toggle';
+      toggle.setAttribute('aria-label', topic[0]);
+      toggle.setAttribute('aria-controls', panel.id);
+      toggle.setAttribute('aria-expanded', 'false');
+      panel.hidden = true;
+      toggle.addEventListener('click', function () {
+        panel.hidden = !panel.hidden;
+        toggle.setAttribute('aria-expanded', String(!panel.hidden));
+      });
+      card.append(toggle, panel);
+    });
+    if (!shown) essentials.hidden = true;
+  }
 
   // Featured food & drinks: each name + description pair becomes a small card
   var rt = document.querySelector('#featured_food_and_drink .w-richtext');
