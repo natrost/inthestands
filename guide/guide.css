@@ -665,7 +665,7 @@ html.atg26-dark #FAMILY.fam26 .fam26_card{background:rgba(255,255,255,.08);borde
 #GETTING_THERE.gt26 .gt26_tile_head .gt26_short_icon{width:40px;height:40px;padding:9px;border-color:var(--gt-line);color:inherit}
 #GETTING_THERE.gt26 .gt26_tile_k{font-size:14px;font-weight:700;line-height:1.2}
 #GETTING_THERE.gt26 .gt26_tile_v{font:900 clamp(20px,2vw,27px)/1.08 greycliff-cf,sans-serif;letter-spacing:-.01em}
-#GETTING_THERE.gt26 .gt26_tile_s{font-size:15px;line-height:1.3;color:inherit;opacity:.85}
+#GETTING_THERE.gt26 .gt26_tile_s{font-size:15px;font-weight:500;line-height:1.3;color:inherit;opacity:.85}
 #GETTING_THERE.gt26 .gt26_short_arrow{width:20px;height:20px;flex:0 0 20px}
 #GETTING_THERE.gt26 .gt26_tile > .gt26_short_arrow{position:absolute;right:20px;bottom:18px}
 #GETTING_THERE.gt26 .gt26_tile:hover .gt26_tile_v{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
