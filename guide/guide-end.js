@@ -857,6 +857,20 @@ try {
   }
   function tile(id, value, sub) {
     if (!R[id]) return;
+    // Keep unusually long CMS values in their detailed sections. Prefer exact, short clauses to ellipses.
+    var fallback = {transit:'Transit options',driving:'Parking options',rideshare:'Rideshare tips',walk_bike:'Walking & biking'};
+    if (value && value.length > 48) {
+      var clauses = value.split(/;\s+/);
+      if (clauses.length > 1 && clauses[0].length <= 48) {
+        value = clauses.shift();
+        var remaining = clauses.join('; ');
+        sub = [remaining,sub].filter(Boolean).join(' · ');
+      } else {
+        sub = value.length <= 90 ? value : sub;
+        value = fallback[id];
+      }
+    }
+    if (sub && sub.length > 90) sub = '';
     var a = document.createElement('a'); a.className = 'gt26_tile'; a.href = '#' + id;
     var head = document.createElement('span'); head.className = 'gt26_tile_head';
     addIcon(head,id);
