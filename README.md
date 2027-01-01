@@ -63,12 +63,12 @@ A few small style blocks still sit in other Webflow embeds on the template (nav,
 
 ## home/
 
-Homepage (`/`).
+Edit Home → Home — Gameday guides in Webflow Designer. Keep editorial copy, links, images and section structure there. Update the featured guide photo, alt text, title, description and destination together. Preserve interaction IDs and classes.
 
-- `home.css` — loaded from Home's head custom code (last line).
-- `markup.html` — a copy of the page markup. The markup itself stays in the HtmlEmbed on Home (Webflow needs it in the page);
-  edit it there and update this copy.
-- `home.js` — loaded at the end of that HtmlEmbed with a plain `<script src>`, after the markup.
+- `markup.html` preserves the previous embed for rollback only. Do not paste it alongside the native page.
+- `home.css` supplies responsive and interactive styling via the Home head. Check existing Webflow classes before adding overrides.
+- `home.js` loads from the embed after the native sections. It handles rotating hero images, search, map/list filters, Standouts and Stories. Review city aliases and map coordinates when guides change.
+- Pin both assets to the same commit. Check desktop and mobile search, combined leagues, map/list switching and editorial links on staging.
 
 ### Releasing a change
 
